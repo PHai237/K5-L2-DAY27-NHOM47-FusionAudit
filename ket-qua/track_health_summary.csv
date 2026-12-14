@@ -1,0 +1,5 @@
+seq,tracks,label_instances,speed_min_ms,speed_max_ms,max_l_mean_m,max_size_cv,max_yaw_jump_deg,median_of_track_medians_px,max_track_median_residual_px,tracks_without_residual
+sequence_01,10,200,0.36,13.36,4.9,0.1111,0.0,3.1,4.6,0
+sequence_02,10,200,0.41,13.06,4.63,0.0,0.0,2.5,4.6,0
+sequence_03,10,200,0.42,12.88,4.79,0.021,180.0,2.1,6.6,0
+sequence_04,11,208,0.0,13.14,9.5,0.0,0.0,2.45,8.5,1

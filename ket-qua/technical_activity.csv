@@ -1,0 +1,12 @@
+recorded_at_gmt7,event,role_owner,actor,evidence,status,member_confirmation
+2026-12-14T15:31:08+07:00,read_requirements,Chung,Codex,"README/RULES/RUBRIC/CHECKPOINTS/SUBMISSION, Day27 docs and existing results reviewed",done,
+2026-12-14T15:31:08+07:00,measure_practice,Hải,Codex,"local/build_practice_evidence.py: 41 track /808 instances,240 camera-frame,12 summaries, no rule calls",done,
+2026-12-14T15:31:08+07:00,packages,Hải,Codex,"01 reused,02-04 built with original script; all4 CRC/byte/sidecar verified",done,
+2026-12-14T15:31:08+07:00,proposals,Dương,Codex,Separate YAML and9 key proposals; applied thresholds unchanged,proposed_unconfirmed,
+2026-12-14T15:31:08+07:00,QC6_prepare,Hạ,Codex,12 chua_kiem/Hold rows; check_qc6 structure returned no issues; no confirmed/false counts,pending_manual,
+2026-12-14T15:31:08+07:00,draft_report_slides,Hùng,Codex,Group report and5 draft PDF pages; no final present.pdf,draft_unconfirmed,
+2026-12-14T15:31:08+07:00,environment_read_only,Hải,Codex,check_setup --data data --cvat-url localhost8080 exit1: server2.83.0 below2.84.0; no restart/upgrade,blocked,
+2026-12-14T15:31:08+07:00,checkpoint_team,Hải,Codex,labkit --checkpoint team exit1: real observation in TEAM pending,blocked,
+2026-12-14T15:31:08+07:00,checkpoint_thresholds,Hải,Codex,labkit --checkpoint thresholds exit1: T1 and6 official threshold reasons missing,blocked_expected,
+2026-12-14T15:31:08+07:00,submission_structure_audit,Hùng,Codex,labkit --checkpoint submit exit1:17 issues including gated outputs and personal placeholders; no holdout execution,incomplete_expected,
+2026-12-14T15:31:08+07:00,activity_receipt,Hùng,Codex,"These are technical receipts recorded now, not invented image openings or earlier event timestamps",recorded,

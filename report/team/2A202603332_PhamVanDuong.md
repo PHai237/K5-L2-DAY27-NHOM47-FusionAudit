@@ -5,7 +5,7 @@
 - Họ tên: Phạm Văn Dương
 - MSSV: 2A202603332
 - Email: ...
-- Bí danh & vai trò trong nhóm: P3 · Trưởng nhật ký kiêm Điều phối (`audit_log.csv`, quỹ 30 lượt, giữ giờ, 5 slide, báo cáo nhóm)
+- Bí danh & vai trò trong nhóm: P2 · Trưởng guideline (đề xuất ngưỡng và lý do từ số liệu)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 

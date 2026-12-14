@@ -1,0 +1,14 @@
+# CODEX HO TRO DUONG - DE XUAT, CHUA DUOC NHOM XAC NHAN, KHONG PHAI NGUONG AP DUNG/KHOA.
+# Evidence: practice_track_evidence.csv, practice_camera_frame.csv, guideline.md.
+calib_deg: 0.5          # tiêu chí lô cố định của đề, không phải biến tối ưu
+calib_min_frames: 3     # lý do: cam03 seq01 vượt 0.5° liên tục 12 frame (8-19); 11 camera còn lại không vượt. Giữ 3 để tránh một-frame, chưa chứng minh tối ưu.
+moving_px: 6.0          # lý do: 11 camera ngoài seq03/cam05 có gap cực đại 4.482197 px; seq03/cam05 có gap >6 trong 10 frame (0-9), cực đại 13.788112 px. Chưa xác nhận bằng mắt.
+moving_speed_ms: 1.0    # lý do: 25/41 track có tốc độ trung vị <=0.75 m/s, 16/41 >=6.77 m/s; 1 nằm trong khoảng trống, phân nhóm theo nhãn chưa phải quan sát.
+size_cv: 0.05           # lý do: 40/41 track có độ lệch dims so 3 frame đầu <=0.043520; seq01/3 đạt 0.25. Rule dùng 2*0.05=0.10; CV health là đại lượng khác.
+yaw_jump_deg: 120       # lý do: 40/41 track max yaw jump 0°, seq03/2 đạt 180° tại frame 6; giữ mặc định giữa hai nhóm, chưa có mẫu quay đầu để kiểm tổng quát.
+v_max_car_ms: 50        # lý do: 39/41 track có max tốc độ bước <=14.067279 m/s, seq03/4 và /6 đạt 84.458270 và 84.443851 ở 11-12; giữ ngưỡng bảo thủ mặc định, chưa xác nhận ID swap.
+no_support_frames: 3    # lý do: seq04/90 có 0 điểm hỗ trợ 8 frame liên tiếp (4-11), 40 track còn lại luôn >=336 điểm; giữ yêu cầu 3 frame, chưa có mẫu rơi điểm thoáng qua.
+min_points: 10         # lý do: khoảng cách quan sát 0 so với >=336 điểm sau lọc sàn như rule gốc; 10 là mặc định chưa được kiểm độ nhạy trên vật xa/che khuất.
+match_gate_px: 120     # giữ gate gốc để tái lập phép đo; không tối ưu theo đối sánh 2D giả lập
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

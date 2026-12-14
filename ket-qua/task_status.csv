@@ -1,0 +1,7 @@
+checkpoint,status,evidence,human_confirmation,technical_assistance
+T1,manual_blocked,"CVAT2.83.0 <2.84; 4 ZIP prepared, TEAM observation missing",human_observation_pending,Codex
+T2,proposed_pending,health 41/808 verified; quantitative proposal separate; applied file unchanged,group_threshold_approval_pending,Codex
+T3,not_run,no flags files; no checked/correct; audit has header only,after_T1_T2,Codex
+T4,locked_not_accessed,no lock tag; no actual holdout access in this run,after_valid_lock_and_coach_permission,Codex
+T5,draft_pending,12 QC6 pending Hold; group report/draft PDF; missing final present.pdf and personal answers,human_QC_pending,Codex
+T6,pending,no final presentation or individual LMS submission evidence,human_submission_pending,Codex

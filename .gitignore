@@ -21,6 +21,14 @@ coach_*
 __pycache__/
 .venv/
 
+# Secrets, coach-only folders and local Python caches
+.env
+.env.*
+coach/
+answer_key*
+.pytest_cache/
+*.py[cod]
+
 # Public PandaSet CVAT captures for the README (no VinFast data)
 !docs/images/cvat/mot-frame-cvat-3d.png
 !docs/images/cvat/ba-camera-cung-thoi-diem.png

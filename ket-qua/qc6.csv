@@ -1,0 +1,13 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_01,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_01,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_02,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_02,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_02,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_03,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_03,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_03,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_04,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_04,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_04,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"

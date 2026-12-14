@@ -1,0 +1,5 @@
+seq,required_json,label_frames,lidar_pcd,cam01_jpg,cam03_jpg,cam05_jpg,verified_files,missing_files,extra_files,hash_mismatches,structure_ok
+sequence_01,3,20,20,20,20,20,83,0,0,0,yes
+sequence_02,3,20,20,20,20,20,83,0,0,0,yes
+sequence_03,3,20,20,20,20,20,83,0,0,0,yes
+sequence_04,3,20,20,20,20,20,83,0,0,0,yes

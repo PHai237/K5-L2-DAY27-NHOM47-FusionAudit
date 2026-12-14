@@ -5,7 +5,7 @@
 - Họ tên: Nguyễn Nhật Hạ
 - MSSV: 2A202603325
 - Email: ...
-- Bí danh & vai trò trong nhóm: P4 · Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số)
+- Bí danh & vai trò trong nhóm: P3 · Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 

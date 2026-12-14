@@ -1,0 +1,13 @@
+seq,cam,valid_residual_frames,frames_with_both_proxy_groups,max_median_residual_deg,max_deg_frame,max_moving_minus_parked_px,max_gap_frame,longest_deg_above_fixed05,longest_gap_above_template6
+sequence_01,cam01,20,20,0.202489,9,2.216328,10,0,0
+sequence_01,cam03,20,20,1.161413,8,3.845261,18,12,0
+sequence_01,cam05,20,20,0.213503,16,2.438785,7,0,0
+sequence_02,cam01,20,20,0.18107,18,2.323205,8,0,0
+sequence_02,cam03,20,20,0.206198,1,4.482197,1,0,0
+sequence_02,cam05,20,20,0.236877,1,4.320665,1,0,0
+sequence_03,cam01,20,20,0.152232,5,1.477972,1,0,0
+sequence_03,cam03,20,20,0.153314,13,2.168894,18,0,0
+sequence_03,cam05,20,20,0.378682,2,13.788112,3,0,10
+sequence_04,cam01,20,20,0.235392,14,4.026596,16,0,0
+sequence_04,cam03,20,20,0.181785,12,3.23099,16,0,0
+sequence_04,cam05,20,20,0.253869,6,2.869137,2,0,0

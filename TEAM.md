@@ -3,37 +3,56 @@
 ## Thông tin nhóm
 
 - Tên nhóm (mã nhóm): NHOM47
-- Lớp / Level: L2
-- Nhánh thực hiện: A (Cơ bản — chỉ chỉnh ngưỡng)
-- Repo nhóm: `K5-L2-DAY27-NHOM47-FusionAudit` — https://github.com/PHai237/K5-L2-DAY27-NHOM47-FusionAudit
-- Lead repo: Phạm Văn Dương (P3). Phân công chi tiết: [PHAN-CONG.md](PHAN-CONG.md)
+- Lớp / Level: VinUni AI20K · K5 · Level 2 (L2)
+- Nhánh thực hiện: A (Cơ bản), chuẩn bị theo giới hạn chỉ chỉnh ngưỡng; nhóm chốt tại T1.
+- Repo nhóm: [PHai237/K5-L2-DAY27-NHOM47-FusionAudit](https://github.com/PHai237/K5-L2-DAY27-NHOM47-FusionAudit)
+- Trưởng nhóm: Phạm Hải (GitHub `PHai237`).
 
 ## Thành viên
 
-Dùng cột `Bí danh` (`P1` … `P4`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Nhóm 4 người. Họ tên, MSSV, STT và GitHub lấy từ `TEAM.md` của repo Day 26 tại `../K5-L2-DAY26-NHOM47-Sequence-Tracking-ID/TEAM.md`. Email chưa được cung cấp, từng thành viên tự bổ sung. Phân công dưới đây dành cho Day 27, chưa phải xác nhận phần việc đã làm. Dùng bí danh khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
-| STT | Họ tên | MSSV | GitHub | Bí danh | Vai trò | Máy CVAT |
-| --: | ------ | ---- | ------ | ------- | ------- | -------- |
-|   1 | Phạm Hải | 2A202604047 | `PHai237` | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) | `sequence_01` |
-|   2 | Lê Trần Phi Hùng | 2A202603353 | `hung-1503` | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) | `sequence_02` |
-|   3 | Phạm Văn Dương | 2A202603332 | `pvd2201` | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) kiêm Điều phối (giữ giờ, 5 slide, báo cáo nhóm) — lead | `sequence_03` |
-|   4 | Nguyễn Nhật Hạ | 2A202603325 | `hanguyen1406` | P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số) | `sequence_04` |
+| STT | Họ tên | MSSV | Email | GitHub | Bí danh | Vai trò |
+| --: | ------ | ---- | ----- | ------ | ------- | ------- |
+| 1 | Phạm Hải | 2A202604047 | | PHai237 | P1 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+| 2 | Phạm Văn Dương | 2A202603332 | | pvd2201 | P2 | Trưởng guideline (chốt `thresholds.yaml`, lý do từ phân bố cả 4 sequence) |
+| 3 | Nguyễn Nhật Hạ | 2A202603325 | | hanguyen1406 | P3 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có số và bằng chứng) |
+| 4 | Lê Trần Phi Hùng | 2A202603353 | | hung-1503 | P4 | Trưởng nhật ký kiêm Điều phối (`audit_log.csv`, quỹ 30 lượt, giữ giờ, 5 slide và báo cáo nhóm) |
 
-Một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký (P3) là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng. `sequence_05` (hold-out) nạp trên máy P2.
+Theo yêu cầu cập nhật ngày 14/12/2026, Codex hỗ trợ tập trung phần kỹ thuật của cả bốn vai trên máy hiện tại; không yêu cầu Dương, Hạ, Hùng chạy Agent hoặc thao tác máy khác. Phân vai học tập vẫn giữ nguyên. Bảng dưới là trách nhiệm theo vai, không xác nhận từng người đã trực tiếp chạy hoặc quan sát. Chưa thay đổi/nạp task CVAT. Không chia sẻ tài khoản CVAT; Hùng vẫn giữ sổ audit duy nhất sau khi có quan sát thật.
+
+| Sequence thực hành | Vai thành viên theo phân công, kỹ thuật Codex hỗ trợ tập trung |
+| --- | --- |
+| sequence_01 | Phạm Hải (P1) |
+| sequence_02 | Phạm Văn Dương (P2) |
+| sequence_03 | Nguyễn Nhật Hạ (P3) |
+| sequence_04 | Lê Trần Phi Hùng (P4) |
+
+Mỗi người dùng CVAT local và tài khoản riêng. Holdout chưa phân máy, chưa được chạy.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-P1 điền sau khi mở job `D27-NHOM47-seq01` trên CVAT (lượt làm quen, không tính quỹ).
+Chưa thực hiện: đã giải nén và kiểm cấu trúc gói thực hành 01–04; CVAT local đã phản hồi nhưng server v2.83.0 thấp hơn yêu cầu ≥2.84.0 của đề. Chưa tạo task hoặc quan sát ảnh. Giữ các ô dưới đây để nhóm tự ghi sau khi quan sát; checkpoint `team` chưa hoàn tất.
 
-- Xe đỗ track: (chờ T1)
-- Xe chạy track: (chờ T1)
-- Nhân chứng đang bất đồng (nếu có): (chờ T1)
+- Xe đỗ track: ...
+- Xe chạy track: ...
+- Nhân chứng đang bất đồng (nếu có): ...
 
 ## Cá nhân
 
-Báo cáo cá nhân đã tạo sẵn, mỗi người tự điền phần của mình:
+Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
 
-- `report/team/2A202604047_PhamHai.md`
-- `report/team/2A202603353_LeTranPhiHung.md`
-- `report/team/2A202603332_PhamVanDuong.md`
-- `report/team/2A202603325_NguyenNhatHa.md`
+- [Phạm Hải](report/team/2A202604047_PhamHai.md)
+- [Phạm Văn Dương](report/team/2A202603332_PhamVanDuong.md)
+- [Nguyễn Nhật Hạ](report/team/2A202603325_NguyenNhatHa.md)
+- [Lê Trần Phi Hùng](report/team/2A202603353_LeTranPhiHung.md)
+
+Các tệp cá nhân hiện là mẫu, chưa có đóng góp hoặc câu trả lời Exit ticket được xác nhận.
+
+## Sử dụng AI
+
+Đã dùng Codex để đọc hướng dẫn, chuẩn bị hồ sơ và kiểm tra kỹ thuật theo yêu cầu setup. Ngày 14/12/2026, người dùng xác nhận trong hội thoại: “Đã được coach cho phép” dùng AI trên mã nguồn và số liệu Day 27. Không đưa ảnh vào AI, không trả lời Exit ticket thay thành viên.
+
+Phiên tiếp tục đã chạy script gốc sinh bảng sức khỏe practice 01–04 và tóm tắt số liệu để nhóm xem; chưa chốt ngưỡng hoặc xác nhận cờ. Cách kiểm gợi ý: đối chiếu CSV với script gốc, kiểm hash nguồn, kiểm ZIP đóng gói và đối chiếu hướng dẫn. Nhóm vẫn phải kiểm lại trên CVAT. Xem [trạng thái T1](ket-qua/t1_status.md) và [hồ sơ setup](SETUP_DAY27.md).
+
+Phiên tập trung tiếp theo đã chuẩn bị thêm phép đo practice, ngưỡng đề xuất chưa áp dụng, QC6 chờ kiểm và báo cáo nháp. Nguồn gốc công việc và trạng thái xác nhận xem [coordination.md](ket-qua/coordination.md). Chưa có thành viên xác nhận nội dung ngưỡng, quan sát CVAT hoặc quyết định QC; quyền AI là xác nhận của người dùng trong hội thoại, không phải chữ ký của thành viên.

@@ -5,7 +5,7 @@
 - Họ tên: Lê Trần Phi Hùng
 - MSSV: 2A202603353
 - Email: ...
-- Bí danh & vai trò trong nhóm: P2 · Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp)
+- Bí danh & vai trò trong nhóm: P4 · Trưởng nhật ký kiêm Điều phối (audit, ngân sách, báo cáo và slide)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
