@@ -1,4 +1,4 @@
-# CODEX HO TRO DUONG - DE XUAT, CHUA DUOC NHOM XAC NHAN, KHONG PHAI NGUONG AP DUNG/KHOA.
+# CODEX HO TRO DUONG - DE XUAT. Duong (P2) da duyet giu nguyen 14/12/2026 va ap dung vao thresholds.yaml (chua khoa lock-d27).
 # Evidence: practice_track_evidence.csv, practice_camera_frame.csv, guideline.md.
 calib_deg: 0.5          # tiêu chí lô cố định của đề, không phải biến tối ưu
 calib_min_frames: 3     # lý do: cam03 seq01 vượt 0.5° liên tục 12 frame (8-19); 11 camera còn lại không vượt. Giữ 3 để tránh một-frame, chưa chứng minh tối ưu.

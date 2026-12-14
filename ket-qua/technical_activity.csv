@@ -18,3 +18,4 @@ recorded_at_gmt7,event,role_owner,actor,evidence,status,member_confirmation
 2026-12-14T16:26:24+07:00,cvat_packages_rebuilt,Hải,Claude (máy Dương),"build_cvat_task.py ra ../d27-cvat/seq01..04.zip: 140 entry/gói, 80/80 media trùng byte với data/; hash ZIP khác bản máy Hải do nén",done,
 2026-12-14T16:26:24+07:00,health_reproduced,Hải,Claude (máy Dương),labkit --health 01..04 trên máy Dương cho track_health_0N.csv giống hệt bản đã commit (git diff rỗng),done,
 2026-12-14T16:26:24+07:00,check_setup,Hải,Claude (máy Dương),"check_setup --data data --cvat-url: chỉ còn lỗi CVAT 2.83.0 <2.84; không tạo task, không ghi CVAT",blocked,
+2026-12-14T16:35:50+07:00,thresholds_applied,Dương,Claude (máy Dương),"Dương xác nhận trong hội thoại: giữ nguyên toàn bộ đề xuất; giá trị thresholds.yaml trùng thresholds_proposed.yaml, calib_deg 0.5",approved_by_member,Dương (P2)
