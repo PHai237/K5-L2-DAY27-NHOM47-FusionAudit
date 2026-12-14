@@ -2,7 +2,7 @@ key,proposed_value,reason,proposed_by,role_owner,member_confirmation,status
 calib_deg,0.5,"tiêu chí lô cố định của đề, không phải biến tối ưu",Codex,Dương,,proposed_not_applied
 calib_min_frames,3,"lý do: cam03 seq01 vượt 0.5° liên tục 12 frame (8-19); 11 camera còn lại không vượt. Giữ 3 để tránh một-frame, chưa chứng minh tối ưu.",Codex,Dương,,proposed_not_applied
 moving_px,6.0,"lý do: 11 camera ngoài seq03/cam05 có gap cực đại 4.482197 px; seq03/cam05 có gap >6 trong 10 frame (0-9), cực đại 13.788112 px. Chưa xác nhận bằng mắt.",Codex,Dương,,proposed_not_applied
-moving_speed_ms,1.0,"lý do: 25/41 track có tốc độ trung vị <=0.75 m/s, 16/41 >=6.77 m/s; 1 nằm trong khoảng trống, phân nhóm theo nhãn chưa phải quan sát.",Codex,Dương,,proposed_not_applied
+moving_speed_ms,1.0,"lý do: 25/41 track có tốc độ trung vị <=0.75 m/s, 16/41 >=6.77 m/s; không track nào trong khoảng (0.75, 6.77), 1.0 nằm trong khoảng trống; phân nhóm theo nhãn chưa phải quan sát.",Codex,Dương,,proposed_not_applied
 size_cv,0.05,lý do: 40/41 track có độ lệch dims so 3 frame đầu <=0.043520; seq01/3 đạt 0.25. Rule dùng 2*0.05=0.10; CV health là đại lượng khác.,Codex,Dương,,proposed_not_applied
 yaw_jump_deg,120,"lý do: 40/41 track max yaw jump 0°, seq03/2 đạt 180° tại frame 6; giữ mặc định giữa hai nhóm, chưa có mẫu quay đầu để kiểm tổng quát.",Codex,Dương,,proposed_not_applied
 v_max_car_ms,50,"lý do: 39/41 track có max tốc độ bước <=14.067279 m/s, seq03/4 và /6 đạt 84.458270 và 84.443851 ở 11-12; giữ ngưỡng bảo thủ mặc định, chưa xác nhận ID swap.",Codex,Dương,,proposed_not_applied

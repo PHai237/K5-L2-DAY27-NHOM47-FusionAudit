@@ -10,3 +10,6 @@ recorded_at_gmt7,event,role_owner,actor,evidence,status,member_confirmation
 2026-12-14T15:31:08+07:00,checkpoint_thresholds,Hải,Codex,labkit --checkpoint thresholds exit1: T1 and6 official threshold reasons missing,blocked_expected,
 2026-12-14T15:31:08+07:00,submission_structure_audit,Hùng,Codex,labkit --checkpoint submit exit1:17 issues including gated outputs and personal placeholders; no holdout execution,incomplete_expected,
 2026-12-14T15:31:08+07:00,activity_receipt,Hùng,Codex,"These are technical receipts recorded now, not invented image openings or earlier event timestamps",recorded,
+2026-12-14T15:40:06+07:00,env_check_duong_machine,Hải,Claude (máy Dương),"GET /api/server/about trả 2.83.0 (<2.84.0); không có data/ và ../d27-cvat/ trên máy này; không đổi/restart CVAT",blocked,
+2026-12-14T15:40:06+07:00,verify_proposal_numbers,Dương,Claude (máy Dương),"Đối chiếu lại số trong thresholds_proposed.yaml với practice_track_evidence/practice_camera_frame/track_health: khớp; sửa cụm '1 nằm trong khoảng trống' ở moving_speed_ms (25+16=41, khoảng (0.75,6.77) trống)",proposed_unconfirmed,
+2026-12-14T15:40:06+07:00,checkpoint_readonly,Hùng,Claude (máy Dương),"labkit team/thresholds/flags đều exit1 (T1 '...', thresholds.yaml mẫu, chưa có flags_0N); tests/test_labkit.py fail vì test đọc TEAM.md mẫu đã được điền, pass trên dea0e81",incomplete_expected,
