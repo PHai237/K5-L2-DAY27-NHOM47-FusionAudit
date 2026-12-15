@@ -2,7 +2,7 @@
 
 Phụ trách: Hải/script, Dương/ngưỡng, Hạ/QC, Hùng/nhật ký. Quan sát trực tiếp hiện có do Hải (P1) cung cấp.
 
-Đã tiếp nhận bổ sung của Hải cho các cảnh cũ: không thấy đảo hướng track2, không đổi chỗ track4/6, viền chiếu cam05 của track1/8 trùng, và box track5 seq04 quá dài. Audit giữ21/30 lượt (seq01=8,seq03=10,seq04=3), tối đa3/track. Cả8cờ đã xem mẫu;5 cờ đúng (size_drift, size_plausible, no_support và 2 implied_speed),3cờ còn bất đồng/chưa chốt. Chưa xác nhận cờ sai. Ngưỡng và dữ liệu giữ nguyên; chưa lock, holdout, commit hoặc push.
+Đã tiếp nhận bổ sung của Hải cho các cảnh cũ: không thấy đảo hướng track2, không đổi chỗ track4/6, viền chiếu cam05 của track1/8 trùng, và box track5 seq04 quá dài. Audit giữ21/30 lượt (seq01=8,seq03=10,seq04=3), tối đa3/track. Cả8cờ đã xem mẫu;5 cờ đúng (size_drift, size_plausible, no_support và 2 implied_speed),3cờ còn bất đồng/chưa chốt. Chưa xác nhận cờ sai. Ngưỡng và dữ liệu giữ nguyên. T3 sau đó đã khóa/push e28db0c, holdout chạy một lần; xem mục cập nhật bên dưới.
 
 | Loại cờ | Tổng | Đã xem mẫu | Đúng | Sai | Chưa chốt |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -37,12 +37,24 @@ Không yêu cầu người xem thay câu trả lời cho khớp script. Đã đ�
 
 Audit21dòng gồm6LiDAR-only (cam trống),2camera-only và13cảLiDAR/camera. Có15lượt ảnh camera theo track-frame được báo xem;6lượt LiDAR-only tính bảo thủ vào quỹ. T1/frame0 miễn quỹ ghi riêng. Seq01=8/10,seq03=10/10,seq04=3/10; tối đa3/track. Bổ sung bằng chữ cho cảnh cũ không thêm dòng audit hoặc giả lượt xem mới.
 
-team/thresholds/flags đạt cấu trúc; hồ sơ T3 đã ghi nhận các mẫu và giới hạn, chưa khóa. Ngưỡng Dương duyệt tại bc9bb04 giữ nguyên; seq02 không có cờ chưa chứng minh sạch. Quyết định nhóm và việc khóa theo đề chưa hoàn tất. Holdout chưa đọc/chạy. Submit còn thiếu holdout và 4 báo cáo cá nhân/Exit ticket. present.pdf có 5 slide trạng thái hiện tại, ghi rõ chưa có kết quả holdout hoặc cờ sai được xác nhận; nội dung cần cập nhật khi có bằng chứng mới.
+team/thresholds/flags đạt cấu trúc; T3 đã khóa tại e28db0c, giữ3Hold có giới hạn. Ngưỡng Dương duyệt tại bc9bb04 giữ nguyên; seq02 không có cờ chưa chứng minh sạch. Đã có quyền khóa và xử lý holdout sau khi xác minh remote; không giả phê duyệtQC của từng thành viên. Holdout đã chạy một lần; submit còn4báo cáo cá nhân/Exit ticket. present.pdf có 5 slide trạng thái hiện tại, ghi rõ chưa có kết quả holdout hoặc cờ sai được xác nhận; nội dung cần cập nhật khi có bằng chứng mới.
 
 Nguồn: audit_log.csv; t3_seq01_lidar_observations.json; t3_cam03_frame8_observation.json; t3_remaining_qc_observations.json (phiếu gốc); t3_qc_clarification.json (bổ sung nguyên văn); qc_evidence_status.csv.
 
 ## Đối chiếu bổ sung trước khóa
 
-Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. Chưa khóa, tạo tag, commit, push hoặc chạy holdout.
+Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. T3 đã khóa/push tại e28db0c; holdout đã chạy đúng một lần sau khi xác minh tag remote. Chi tiết ở holdout_summary.md.
 
-Căn cứ mới: practice_reconciliation.md và practice_reconciliation.csv (30dòng). Các JSON phiếu/đối thoại ban đầu được giữ nguyên, không thêm lượt hoặc tạo quan sát mới. Hai cờimplied_speed chuyển sang xác nhận do phép đo liên tục ID bổ sung;3cờ còn Hold có giới hạn rõ ràng. Chưa có quyết định nhóm hoặc quyền tạo lock mới.
+Căn cứ mới: practice_reconciliation.md và practice_reconciliation.csv (30dòng). Các JSON phiếu/đối thoại ban đầu được giữ nguyên, không thêm lượt hoặc tạo quan sát mới. Hai cờimplied_speed chuyển sang xác nhận do phép đo liên tục ID bổ sung;3cờ còn Hold có giới hạn rõ ràng. Đã có quyền tạo lock theo lock_authorization.json; không giả xác nhậnQC của cả nhóm.
+
+## Cập nhật T4 sau khóa
+
+T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script.
+
+| Loại cờ holdout | Camera/track | Khoảng frame | Giá trị gốc | Xác nhận |
+| --- | --- | --- | --- | --- |
+| calib_step | cam01 | 12–19 | 0,75 độ quy đổi | Chưa kiểm CVAT |
+| implied_speed | track3 | 14–15 | 95m/s | Chưa kiểm CVAT |
+| implied_speed | track8 | 14–15 | 91m/s | Chưa kiểm CVAT |
+
+Không gộp3cờholdout chưaquan sát vào precisionpractice. Practice5đúng/3Hold vàaudit21giữnguyên; khôngsửa ngưỡng saukhóa.

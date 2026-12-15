@@ -14,6 +14,6 @@
 - Hải thấy seq01/track3 box quá dài ở10so9 và seq04/track5 quá dài ở0. Track90 ở4/11 cóbox không cóđiểm. Tất cả lời gốc có trongJSONquan sát, không phải lời của các thành viên khác.
 - Dương đã duyệt ngưỡng tại bc9bb04. Không có phê duyệt QC cá nhân của Hạ hoặc xác nhận đã nộpLMS của bất kỳ người nào để điền thay.
 - Kết quả kỹ thuật hiện tại:41track/808bản ghi,8cờ đãxem mẫu,5đúng/3Hold; quỹ21/30,max10/sequence,max3/track. Hai speedflags xácnhận từđối chiếu tọa độ,không gán thành Hải thấyIDswap.
-- Chưa có kếtquảholdout;không có cờsai chắc chắn hoặc recall/gold. PDFchỉ dùng bảng/chữ,không ảnh dữliệu.
+- Holdout đã chạy một lần sau khóa,ra3cờ tự độngchưaCVAT (xemholdout_summary.md);không có cờsai chắc chắn hoặc recall/gold. PDFchỉ dùng bảng/chữ,không ảnh dữliệu.
 
 Không chép bảng này thành lời “em đã trực tiếp thực hiện” nếu thành viên chưa thực hiện. Email chưa được cung cấp; không bịa. Không điền hoặc gỡ placeholder chỉ để checkerpass.

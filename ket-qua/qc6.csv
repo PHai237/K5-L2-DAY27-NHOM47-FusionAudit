@@ -11,3 +11,6 @@ sequence_03,cam05,,chua_kiem,,,,Hold,"Mẫu viền track1/8 trùng0/10 còn bấ
 sequence_04,cam01,,chua_kiem,,,,Hold,"Track90 frame4/11 có box không có điểm mây; no_support đúng ở mẫu, chưa xác nhận ghost/FOV/che khuất hoặc LBL/MDL."
 sequence_04,cam03,,chua_kiem,,,,Hold,Chưa có quan sát camera này trong QC hiện tại; kiểm bằng chứng trước Release hoặc quy nguyên nhân.
 sequence_04,cam05,,chua_kiem,,,,Hold,"Hải xác nhận track5 quá dài tại0; đề nghị Rework nhãn riêng track5/0–19 (LBL), khoảng từ metadata. Camera vẫn Hold vì chưa kiểm toàn camera/phê duyệt nhóm."
+sequence_05,cam01,,chua_kiem,,,,Hold,Cờ tự động calib_step cam01/12–19 và speed track3/8 tại14→15 chưa được kiểmCVAT; đối chiếu ảnh/điểm/hộp trước xác nhận nguyên nhân. Không chạy lại holdout.
+sequence_05,cam03,,chua_kiem,,,,Hold,"Chưa quan sát camera này trên holdout; không gọi sạch từ việc không có cờcamera. Hai cờspeed là cấp track, chưa nhân vào camera. Không chạy lại holdout."
+sequence_05,cam05,,chua_kiem,,,,Hold,"Chưa quan sát camera này trên holdout; không gọi sạch từ việc không có cờcamera. Hai cờspeed là cấp track, chưa nhân vào camera. Không chạy lại holdout."

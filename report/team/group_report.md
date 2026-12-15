@@ -1,50 +1,59 @@
-# Báo cáo nhóm · Day27
+# Báo cáo nhóm · Day27 Fusion Audit
 
-> Đối chiếu trước khóa 2026-12-15T19:42:10+07:00: Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. Chưa khóa, tạo tag, commit, push hoặc chạy holdout. Chi tiết: practice_reconciliation.md. Các số3đúng/5Hold ở mốc trước được thay bằng5đúng/3Hold sau phép đo bổ sung.
-
-
-NHOM47 · VinUni AI20K K5 Level2. Họ tên/MSSV ở [TEAM.md](../../TEAM.md).
+NHOM47 · VinUni AI20K K5 Level 2. Danh sách họ tên/MSSV trong TEAM.md.
 
 ## Phân công và nguồn xác nhận
 
-| Thành viên | Phụ trách |
+| Thành viên | Phần phụ trách |
 | --- | --- |
-| Phạm Hải | Script, kiểm số liệu và Git |
-| Phạm Văn Dương | Guideline và ngưỡng |
-| Nguyễn Nhật Hạ | QC và đề nghị bàn giao |
-| Lê Trần Phi Hùng | Audit, điều phối, báo cáo và slide |
+| Phạm Hải | Script, kiểm số liệu, Git và kết quả kỹ thuật |
+| Phạm Văn Dương | Guideline, ngưỡng và căn cứ định lượng |
+| Nguyễn Nhật Hạ | QC, phân loại nguyên nhân và điều kiện bàn giao |
+| Lê Trần Phi Hùng | Nhật ký, điều phối, báo cáo và slide |
 
-Tên trong bảng là trách nhiệm. Các quan sát trực tiếp hiện có do Hải/P1 cung cấp; chưa có xác nhận QC của Hạ/cả nhóm hoặc câu trả lời Exit ticket của từng người.
+Đây là phân công trách nhiệm, không phải chữ ký xác nhận đã trực tiếp thực hiện mọi thao tác. Các quan sát hiện có do Hải/P1 cung cấp. Chưa có phê duyệt QC của cả nhóm hoặc câu trả lời Exit ticket của từng người để ghi thay.
 
-## Số liệu và ngưỡng
+## Practice và ngưỡng
 
-Practice01–04 có41track/808bản ghi cuboid: 10/200,10/200,10/200,11/208. Bốn health CSV giữ nguyên. Bảng số liệu chi tiết có41dòng track và240dòng camera×frame. Dương đã duyệt thresholds.yaml tại bc9bb04; calib_deg=0,5 cố định, chưa có khóa ngưỡng. Không thay ngưỡng sau quan sát.
+Đã kiểm 41 track/808 bản ghi cuboid của sequence01–04, lần lượt 10/200,10/200,10/200,11/208. Bốn bảng track_health được giữ nguyên; bảng chi tiết có41dòng track và240dòng camera×frame. Dương đã duyệt thresholds.yaml tại bc9bb04; calib_deg=0,5 cố định theo đề.
 
-## Kết quả kiểm và quan sát
+T1 có ghi nhận của Hải cho track1/7 tại frame0: track1 cam01/05 trùng,cam03 chưa rõ; track7 cả3camera trùng,LiDAR lệch Top/Side. Chọn nhóm chậm/nhanh theo tốc độ nhãn, không tuyên bố đã nhìn thấy chuyển động từ ảnh tĩnh. Các lời gốc nằm trong t1_observation.json và cácJSONquan sát T3.
 
-Practice đã kiểm 41 track/808 bản ghi. Đã xem mẫu cả 8 cờ, xác nhận 5 cờ và giữ 3 cờ Hold (calibration, sync, yaw). Audit21/30 lượt, seq01=8/10, seq03=10/10, seq04=3/10, tối đa3/track. Hai implied_speed được xác nhận từ đứt quãng tọa độ nhãn và đối chiếu chéo, không ghi thành quan sát đổi ID của Hải. Ngưỡng gốc Dương duyệt giữ nguyên. Chưa có tag, commit, push mới hoặc truy cập holdout.
-
-| Sequence | Cờ | Xác nhận hiện tại |
+| Practice | Số cờ | Xác nhận hiện tại |
 | --- | ---: | --- |
-| 01 | 2 | size_drift đúng; calibration Hold |
-| 02 | 0 | Không cócờ theo ngưỡng, chưa chứngminh sạch |
-| 03 | 4 | 2implied_speed đúng ởphạmvi quỹđạo nhãn đứtquãng; sync/yaw Hold |
-| 04 | 2 | size_plausible đúng; no_support đúng ởphạmvi thiếuđiểm, chưa ghost |
+| 01 | 2 | size_drift track3 đúng; calib_step cam03 Hold |
+| 02 | 0 | Không có cờ theo ngưỡng, chưa chứng minh sạch |
+| 03 | 4 | Hai implied_speed đúng ở phạm vi quỹ đạo nhãn đứt quãng; moving_only/yaw_flip Hold |
+| 04 | 2 | size_plausible track5 đúng; no_support track90 đúng ở phạm vi thiếu điểm |
 
-Hải xácnhận boxseq01/track3 quá dài từframe10 (+25%length từnhãn),seq04/track5 quá dài tại0 (length9,50m từnhãn),track90 khôngcóđiểm ở4/11 (metadata0điểm/8frame4–11). Bốn câu bổsung báo khôngthấy đảo hướng,không đổi chỗ,viềnchiếu trùng vàboxtrack5 quá dài; lời gốc giữ nguyên.
+Hải thấy boxtrack3 seq01 quá dài ởframe10 so9; nhãn length4,351687→5,439609m (+25%),w/h không đổi. Hải xác nhận track5 seq04 quá dài tại0; nhãn length9,50m ở0–19. Track90 ở4/11 có hộp nhưng không có điểm, phù hợp metadata0điểm sau lọc sàn ở8frame4–11; chưa đủ kết luận ghost/FOV/che khuất hoặc LBL/MDL.
 
-Đối chiếu mới xácnhận cùngIDtrack4/6 dịch8,445827/8,444385m trong0,1s, ứng84,458270/84,443851m/s. Nối chéo sangIDkia tại12 chỉ0,099048/0,061242m: bằngchứng sốliệu sai liên tụcID. Xácnhận2cờimplied_speed vàLBL theo rubric;IDswap là suy luận sốliệu,khôngphải lờiHải đãnhìn thấy. Thínghiệm cuboidquay180độ cùngpose giữ nguyên8đỉnh,sai khác<1e-10m;khôngthấy viềnđảo chưa bácbỏ bước yaw. Chưa cógold hoặc3cờsensor/yaw đượcchốt.
+Hải bổ sung không thấy đảo hướng track2,không đổi chỗ track4/6 và viền chiếu cam05 track1/8 trùng. Các lời này được giữ nguyên. Đối chiếu số liệu mới cho thấy cùngIDtrack4/6 dịch8,445827/8,444385m trong0,1s, ứng84,458270/84,443851m/s. Nối chéo sangIDkia ở12 chỉ0,099048/0,061242m: bằng chứng sai liên tục quỹ đạo nhãn, phù hợp giả thuyết IDswap. Hai cờspeed được xác nhận bằng số liệu; không ghi rằng Hải đã quan sát thấy đổi ID. Thí nghiệm cùngpose quayyaw180độ giữ nguyên tập8đỉnh (sai khác<1e-10m), nên đường bao không tự chứng minh hướng đầu–đuôi.
 
-Precision riêng implied_speed2/2;size_drift,size_plausible,no_support mỗi loại1/1. Toàn bộ5đúng/8đãxemmẫu,3Hold;chưa côngbốprecision hoànchỉnh hoặc coiHold làsai. Không cógold đểtínhrecall. Các phépđo trongpractice_reconciliation.csv có30dòng;ngưỡng/đầu vào khôngđổi.
+Tổng8cờ đã xem mẫu:5đúng,3Hold. Precision riêng implied_speed2/2; size_drift,size_plausible,no_support mỗi loại1/1 ở phạm vi đã nêu. Không có precision hoàn chỉnh toàn bộ hoặc gold để tính recall. Ba Hold giữ giới hạn trong check_report.md; không tạo cờ sai để đủ slide.
 
-## QC và bàn giao
+## Khóa T3 và chạy holdout
 
-QC6 có12dòng camera×sequence, vẫn Hold với điều kiện riêng. Bằng chứng một track không được nhân thành lỗi3camera. Đề nghị Rework seq01/track3/10–19,seq04/track5/0–19 vàbướctrack4/6seq03 tại11→12, LBL; khoảng lấy từ metadata, người xem không tuyên bố đã kiểm mọi frame. Track90 giữ Hold nguyên nhân; chưa kết luận ghost hoặc LBL/MDL. Cam03/seq01 vàsync/yaw seq03 còn bấtđồng;2cờspeed xácnhận bằngsốliệu. Chi tiết ở decision.md vàqc_evidence_status.csv.
+User đã cho phép commit/push/tag và xử lý holdout sau khi xác minh khóa remote. Commit e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b chứa hồ sơ T1–T3,tag lock-d27 trỏ đúng commit. Nhánh và tag remote đã được kiểm khớp trước khi mở ZIP. Ngưỡng giữ SHA-256 ada78680cf2fd811286013995d2d5b8b1c1979c4884b88d3267f1eec6988e23a.
 
-## Audit, checkpoint và hồ sơ còn thiếu
+Script gốc chạy sequence05 đúng một lần sau khóa:20frame,10track/200bản ghi;3cờ tự động,exit0 và checkpoint holdout đạt. Biên nhận trong holdout_run_receipt.json; không chạy lại hoặc chỉnh ngưỡng sau khi xem kết quả.
 
-Audit có21dòng:6LiDAR-only cam trống,2camera-only và13cảhai. Có15lượt ảnh theo track-frame được báo xem;6LiDAR-only vẫn tính bảo thủ. T1/frame0 miễn quỹ ghi riêng. Bốn câu bổ sung không thêm lượt. Seq03 đủ10/10; tối đa3/track, toàn nhóm21/30.
+| Cờ holdout | Camera/track | Khoảng frame | Giá trị gốc |
+| --- | --- | --- | --- |
+| calib_step | cam01 | 12–19 | 0,75 độ quy đổi |
+| implied_speed | track3 | 14–15 | 95m/s |
+| implied_speed | track8 | 14–15 | 91m/s |
 
-team/thresholds/flags đạt cấu trúc; chưa có lock-d27. Holdout chưa đọc, giải nén hoặc chạy. Submit cònthiếu flags_holdout.csv và4báocáocánhân/Exit ticket. Cópresent.pdf5slide trạngthái,ghi rõ chưa cóholdout/cờsai xácnhận; từng thành viên phải tự nộp link fork trên LMS. Không có bằng chứng nộpLMS hoặc phê duyệt nhóm để ghi thay.
+Chưa quan sát CVAT holdout. checked/correct để trống, không xác nhận3cờ này đúng hoặc gán nguyên nhân từ riêng đầu ra script. Không gộp vào precisionpractice,không có recall/gold holdout. Không đọc hoặc đưa ảnh vào công cụ phân tích.
 
-CVAT2.85.0: seq01 task114/job103, seq03 task115/job104, seq04 task116/job105 đã kiểm payload. Không sửa CVAT/Docker/WSL hoặc BuildPhase/Day26 trong phiênQC. Không sửa code/test gốc, tạo tag, commit hoặc push mới.
+## QC, nhật ký và bàn giao
+
+QC6 có15dòng camera×sequence, đềuHold với điều kiện mở lại, gồm3camera seq05 chưa được quan sát. Bằng chứng một track không được nhân thành lỗi cả3camera. Đề nghị Rework LBL đúngnhãn seq01/track3/10–19,seq04/track5/0–19 vàbước nối track4/6 seq03 tại11→12; khoảng từ metadata, không giả đã xem mọi frame. Chưa có phê duyệt nhóm hoặc sửa nhãn. Track90 và các cờ chưa rõ giữHold theo điều kiện trong decision.md.
+
+Audit21lượt bảo thủ:6LiDAR-only cam trống,2camera-only và13cảhai. Có15lượt ảnh theo track-frame được báo xem;6LiDAR-only vẫn tính vào quỹ. T1/frame0 miễn quỹ ghi riêng. Seq01=8/10,seq03=10/10,seq04=3/10,tối đa3/track. Bổ sung bằng chữ và kết quả holdout không tạo lượt/quan sát mới. Quỹ còn9lượt nếu nhóm thực sự kiểm thêm.
+
+## Hồ sơ và giới hạn còn lại
+
+team/thresholds/flags/holdout đạt kiểm tra cấu trúc. present.pdf có5slide với kết quả thật, không ảnh dữ liệu; slide2 ghi rõ chưa có cờ sai chắc chắn. submit còn4báo cáo cá nhân có placeholder và3câu Exit ticket mỗi người. Các tệp này giữ nguyên để từng người tự hoàn thiện; không xóa placeholder hoặc bịa câu trả lời để ép pass. Phê duyệt QC,thuyết trình và từng người tự nộp URL fork trên LMS chưa được xác nhận.
+
+CVAT2.85.0 có task114/job103 seq01,task115/job104 seq03,task116/job105 seq04 đã kiểm payload. Phiên khóa/T4 không thay đổi hoặc khởi động lại CVAT,Docker,WSL hay ảnh hưởng BuildPhase/Day26. Logic/test gốc không sửa. Test gốc còn giới hạn fixtureTEAM tên mẫu sau cá nhân hóa; không sửa test để ép pass. Tag lock-d27 giữ nguyên khi nhánh nhận commit kết quả sau T4.

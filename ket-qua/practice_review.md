@@ -1,5 +1,8 @@
 # Phân tích dữ liệu practice · NHOM47
 
+> Trạngtháihiệntại sauT4: T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script. QC6có15Hold;chi tiếtmới ởholdout_summary.md vàpost_holdout_status.md. Những đoạnchuẩnbị/chưa-khóa bên dưới làlịch sử,mốcảnh/quan sátkhôngđổi.
+
+
 Phụ trách số liệu và script: **Hải**. Phụ trách ngưỡng: **Dương**. Phụ trách QC: **Hạ**. Tổng hợp hồ sơ: **Hùng**.
 
 Bản tổng hợp gồm số đo từ dữ liệu practice và kết quả script gốc. Các cờ chưa được xác nhận đúng/sai; chưa có kết luận Release/Rework cuối.

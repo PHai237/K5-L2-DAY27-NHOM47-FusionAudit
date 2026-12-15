@@ -1,0 +1,57 @@
+{
+  "schema": "NHOM47-once-only-holdout-v1",
+  "started_at": "2026-12-15T20:00:01+07:00",
+  "status": "PASS_once_only_completed",
+  "locked_commit": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b",
+  "tag": "lock-d27",
+  "verified_remote_refs": {
+    "refs/heads/main": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b",
+    "refs/tags/lock-d27": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b"
+  },
+  "thresholds_sha256": "ada78680cf2fd811286013995d2d5b8b1c1979c4884b88d3267f1eec6988e23a",
+  "archive_metadata_inspection_after_remote_lock": true,
+  "script_invocations": 1,
+  "images_sent_or_inspected": false,
+  "original_code_verified_by_canonical_git_blobs": true,
+  "archive_sha256": "21804093beea0e147c4a07a706ca7f20bae288dd4d7fa575ed76de1833c0792d",
+  "archive_entries": 83,
+  "extracted_at": "2026-12-15T20:00:01+07:00",
+  "script_started_at": "2026-12-15T20:00:01+07:00",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/fusion_checks_l2.py",
+    "--seq",
+    "data/sequence_05",
+    "--thresholds",
+    "ket-qua/thresholds.yaml",
+    "--out",
+    "ket-qua/flags_holdout.csv"
+  ],
+  "script_finished_at": "2026-12-15T20:00:02+07:00",
+  "script_exit_code": 0,
+  "script_output": "sequence_05: 3 flags -> ket-qua/flags_holdout.csv",
+  "finished_at": "2026-12-15T20:00:02+07:00",
+  "flags_sha256": "ce6487f69e9eca6cb0b5c95f2936fe99d534343726dd9d67a7030a9a00c18b9f",
+  "flags_count": 3,
+  "flags_by_rule": {
+    "calib_step": 1,
+    "implied_speed": 2
+  },
+  "source_frames": 20,
+  "source_tracks": 10,
+  "source_instances": 200,
+  "holdout_checkpoint": {
+    "exit_code": 0,
+    "output": "Đủ cấu trúc hồ sơ ở mốc holdout. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+  },
+  "practice_outputs_and_thresholds_unchanged": true,
+  "manual_QC": "not_performed",
+  "audit_rows_added": 0,
+  "infrastructure_changed": false,
+  "labels_changed": false,
+  "flags_sha256_semantics": "Original script output bytes in the Windows working tree",
+  "flags_canonical_LF_sha256": "054ef48e980fe72e73244c7f66ade51bcb2b3c61150b31042bcfddd55af3bace",
+  "flags_canonical_git_blob_sha1": "f6b44e0cfd8c8034cfb1012bb4c09d31feb8482e"
+}

@@ -1,9 +1,7 @@
-# Điều phối · NHOM47
+# Điều phối hiện tại · NHOM47
 
-Practice đã kiểm 41 track/808 bản ghi. Đã xem mẫu cả 8 cờ, xác nhận 5 cờ và giữ 3 cờ Hold (calibration, sync, yaw). Audit21/30 lượt, seq01=8/10, seq03=10/10, seq04=3/10, tối đa3/track. Hai implied_speed được xác nhận từ đứt quãng tọa độ nhãn và đối chiếu chéo, không ghi thành quan sát đổi ID của Hải. Ngưỡng gốc Dương duyệt giữ nguyên. Chưa có tag, commit, push mới hoặc truy cập holdout.
+T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script.
 
-Hải phụ trách kỹ thuật, Dương phụ trách guideline/ngưỡng, Hạ phụ trách QC, Hùng phụ trách nhật ký/báo cáo. Các quan sát được lưu dưới tên người thực sự gửi là Hải/P1. Không ghi thành viên khác đã quan sát hoặc phê duyệt.
+Hải giữscript/Git, Dương giữguideline/ngưỡng,Hạ giữQC,Hùng giữaudit/báocáo/slide. Toàn bộ kỹthuật tập trung trênmộtmáy theoquyền đãcấp;không yêu cầu thànhviên chạyAgentriêng. Quan sátthực tế doHải gửi,không giảđónggóp hoặcphêduyệt.
 
-Các việc tập trung trên một máy đã có:30dòng đối chiếu số liệu,8cờ xem mẫu,21audit,QC6 vàquyết định theo phạmvi,5slidePDF,tài liệu thamchiếu cánhân vàbộ tệp/hashtrước khóa. Bốn câu hỏi quan sát đã trảlời đủ. Không giao thêm Agent hoặc yêu cầu thànhviên chạy riêng.
-
-Chặng tiếp theo: nhóm xét3Hold vàđề nghịRework nhãn; quyềncommit/push/tagtrước khóa;holdout mộtlần saukhóa hợp lệ; cậpnhậtPDF bằngkếtquả thật;4báocáocánhân/Exit ticket vàLMS. Các nội dung cá nhân không thể xácnhận bằngphâncông.
+Đãxong kỹthuậtđượcphép:4healthCSV/8cờpractice,30dòngđốichiếu,21audit,commit/push/tagT3 vàxácminhremote,holdoutchạyđúng1lầnra3cờ,QC6/decision/PDF/báocáocậpnhật. Còn4báocáocánhân/Exit ticket,nhóm xétQC vàLMS;những phần này khôngthểđiềnthay.

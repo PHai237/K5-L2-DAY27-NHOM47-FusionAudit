@@ -55,4 +55,6 @@ Các tệp cá nhân hiện là mẫu, chưa có đóng góp hoặc câu trả l
 
 ## Kết quả hiện có
 
-Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. Chưa khóa, tạo tag, commit, push hoặc chạy holdout.
+T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script.
+
+Practice5đúng/3Hold,holdout3cờchưaCVAT;QC6=15Hold;PDF5slidecậpnhật. Bốn báocáocánhân/Exit ticket vẫnđểthànhviên tựhoànthiện.

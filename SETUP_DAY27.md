@@ -1,5 +1,8 @@
 # Setup Day27 · NHOM47 · 15/12/2026
 
+> Trạngtháihiệntại sauT4: T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script. QC6có15Hold;chi tiếtmới ởholdout_summary.md vàpost_holdout_status.md. Những đoạnchuẩnbị/chưa-khóa bên dưới làlịch sử,mốcảnh/quan sátkhôngđổi.
+
+
 VinUni AI20K K5 Level2 · repo PHai237/K5-L2-DAY27-NHOM47-FusionAudit.
 
 Phụ trách: Hải/script, dữ liệu và Git; Dương/guideline/ngưỡng; Hạ/QC; Hùng/nhật ký, điều phối, báo cáo và slide. Họ tên/MSSV được đối chiếu với TEAM Day26; email còn để thành viên bổ sung.

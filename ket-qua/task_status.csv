@@ -1,7 +1,7 @@
 checkpoint,status,evidence,human_confirmation
 T1,observation_recorded_structure_pass,Hai reports track1 cam01/05 aligned cam03 unclear; track7 all cameras aligned LiDAR Top/Side mismatch; low/high speed selection from labels; team exit0,Hai_P1_actual_text_report_with_stated_limitations
 T2,approved_applied_structure_pass,health41tracks/808instances; Duong approved thresholds; thresholds exit0,threshold_approved_by_Duong_P2
-T3,8sampled_5true_3Hold_prelock_review_ready,21audit unchanged;30numeric reconciliation rows;2speed flags confirmed label discontinuity;calibration/sync/yaw Hold;no false flag invented,Hải actual observations preserved;new speed confirmation numeric;group acceptance pending
-T4,locked_not_accessed,no lock tag; no actual holdout access in this run,after_valid_lock_and_coach_permission
-T5,draft_pending,12 QC6 pending Hold; group report/draft PDF; missing final present.pdf and personal answers,human_QC_pending
+T3,locked_pushed_5true_3Hold,lock-d27=e28db0c;remote branch/tag matched before holdout;21audit preserved,Explicit user authorization in lock_authorization.json; no fabricated member QC approval
+T4,completed_one_run_structure_pass_manual_QC_pending,"20frames/10tracks/200instances;3flags:calibcam01/12-19,speedtrack3/8at14-15;one original script invocation",No manual holdout observation claimed
+T5,technical_files_ready_personal_reports_pending,QC6=15Hold;decision and5slidePDF updated;4personal reports still templates,Group QC and individual answers pending
 T6,pending,no final presentation or individual LMS submission evidence,human_submission_pending

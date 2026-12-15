@@ -1,13 +1,14 @@
 {
-  "recorded_at": "2026-12-15T19:45:04+07:00",
+  "recorded_at": "2026-12-15T20:04:23+07:00",
   "path": "ket-qua/present.pdf",
   "pages": 5,
-  "content_status": "current_practice_status_not_completed_lab",
-  "holdout_slide": "explicitly_no_result_yet",
+  "content_status": "practice_and_actual_holdout_results_personal_reports_pending",
+  "holdout_slide": "actual_3flags_after_single_locked_run",
   "true_flags": 5,
   "unresolved_flags": 3,
   "confirmed_false_flags": 0,
   "dataset_images": 0,
-  "limitation": "Slide2 has no confirmed false flag; slide4 has no holdout result. Must update only when actual evidence exists.",
-  "group_approval_received": false
+  "limitation": "Slide2 has no confirmed false flag; QC/group approval and individual answers pending.",
+  "group_approval_received": false,
+  "holdout_receipt": "holdout_run_receipt.json"
 }

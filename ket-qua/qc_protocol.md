@@ -1,5 +1,8 @@
 # Quy trình QC · Hạ phụ trách
 
+> Trạngtháihiệntại sauT4: T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script. QC6có15Hold;chi tiếtmới ởholdout_summary.md vàpost_holdout_status.md. Những đoạnchuẩnbị/chưa-khóa bên dưới làlịch sử,mốcảnh/quan sátkhôngđổi.
+
+
 Đã kiểm 41 track/808 bản ghi practice. Cả 8 cờ đã được xem mẫu: 5 cờ xác nhận đúng và 3 cờ giữ Hold (calibration, sync, yaw). Audit giữ 21/30 lượt: seq01=8, seq03=10, seq04=3; tối đa 3/track. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ nhãn và phép đối chiếu chéo; không ghi thành quan sát đổi ID của Hải. Chưa có cờ sai chắc chắn, chưa khóa hoặc chạy holdout.
 
 QC6 có 12 dòng camera×sequence practice, vẫn `chua_kiem/Hold` ở phạm vi toàn camera với điều kiện mở lại riêng. Đây là mức độ bao phủ kiểm tra, không khẳng định mọi camera hỏng. Cờ ở cấp track không được nhân vào cả ba camera; vì vậy số cờ và nguyên nhân camera còn trống khi chưa được xác nhận.

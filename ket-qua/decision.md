@@ -33,6 +33,19 @@ QC6 theo camera vẫn12Hold: các mẫu chưa đủ Release toàn camera. Các c
 
 ## Đối chiếu số liệu mới
 
-Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. Chưa khóa, tạo tag, commit, push hoặc chạy holdout.
+Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. T3 đã khóa/push tại e28db0c; holdout đã chạy đúng một lần sau khi xác minh tag remote. Chi tiết ở holdout_summary.md.
 
 Đề nghị Rework bổ sung ởtrack4/6 seq03 tại bước11→12 dựa phép nối chéo số liệu (practice_reconciliation.md), chưa có phê duyệt nhóm hoặc thay đổi nhãn. Bảng phạm vi track phía trên được cập nhật;3cờ sensor/yaw còn Hold. QC6 vẫn12Hold vì thiếu kiểm toàn camera, không nhân cờtrack vào3camera.
+
+## Holdout sau khóa hợp lệ
+
+T3 đã commit/push và gắn tag `lock-d27` tại `e28db0c`. Trước khi mở ZIP, nhánh và tag remote được xác minh cùng trỏ đúng commit; SHA-256 ngưỡng khớp bản khóa. Script gốc đã chạy holdout đúng một lần: 20 frame, 10 track/200 bản ghi, xuất 3 cờ tự động; checkpoint holdout đạt. Chưa quan sát CVAT holdout, không xác nhận đúng/sai hoặc nguyên nhân từ riêng kết quả script.
+
+| Loại cờ holdout | Camera/track | Khoảng frame | Giá trị gốc | Xác nhận |
+| --- | --- | --- | --- | --- |
+| calib_step | cam01 | 12–19 | 0,75 độ quy đổi | Chưa kiểm CVAT |
+| implied_speed | track3 | 14–15 | 95m/s | Chưa kiểm CVAT |
+| implied_speed | track8 | 14–15 | 91m/s | Chưa kiểm CVAT |
+
+
+Quyết định hiện tại cho seq05: Hold đúngcam01/12–19 đểkiểmcalibration vàđúngtrack3/8 tại14→15 đểkiểmquỹđạo, chưa gánnguyênnhânđãxácnhận. Cam03/cam05 cũngHold ởphạmvi chưa kiểmtoàncamera. QC6mới có15dòng; khôngsuy toànsequence hỏng hoặc sạch. Không sửa nhãn hoặc chạy lại holdout.

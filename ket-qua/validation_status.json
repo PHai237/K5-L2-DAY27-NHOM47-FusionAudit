@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-15T19:45:04+07:00",
+  "recorded_at": "2026-12-15T20:04:23+07:00",
   "responsible": "Hải",
   "scope": "practice numeric data and repository validation only",
   "overall_lab_complete": false,
@@ -33,7 +33,7 @@
   },
   "confirmed_flags": 5,
   "audit_rows": 21,
-  "QC6_pending_Hold_rows": 12,
+  "QC6_pending_Hold_rows": 15,
   "structure_checks": {
     "thresholds": [],
     "flags": [],
@@ -53,9 +53,13 @@
       "exit_code": 0,
       "output": "Đủ cấu trúc hồ sơ ở mốc flags. Coach chấm nội dung, labkit chỉ soát hồ sơ."
     },
+    "holdout": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc holdout. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
     "submit": {
       "exit_code": 1,
-      "output": "✗ thiếu hoặc trống flags_holdout.csv\n✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+      "output": "✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
     }
   },
   "original_test": {
@@ -85,13 +89,12 @@
   "original_requirements_scripts_tests_unchanged": true,
   "protected_numeric_results_unchanged": true,
   "human_T1_form_saved": false,
-  "holdout_accessed": false,
-  "tags_commits_pushes_created": false,
+  "holdout_accessed": true,
+  "tags_commits_pushes_created": true,
   "remaining": [
-    "Group accepts3Hold and Rework proposals;explicit permission for reviewed commit/push/taglock",
-    "Valid remote lock before authorized one-time holdout",
-    "Actual holdout and later evidence added to current PDF",
-    "Four personal reports/Exit tickets and individual LMS submission"
+    "Four personal reports and3Exit ticket answers each",
+    "Group review of Hold/Rework and presentation;slide2 lacks confirmed false flag",
+    "Individual LMS submissions"
   ],
   "previous_validation_recorded_at": "2026-12-15T15:47:28+07:00",
   "T1_observation_recorded": true,
@@ -145,8 +148,14 @@
   "no_support_confirmed_scope": "lack of supporting points at sampled frames4/11; ghost/root cause unresolved",
   "qc_four_clarifications_received": true,
   "present_pdf_exists": true,
-  "present_pdf_status": "5pages_current_practice_status_holdout_and_false_flag_explicitly_unavailable",
+  "present_pdf_status": "5pages_actual_practice_and_holdout_results",
   "personal_reports_unchanged": true,
   "numeric_reconciliation_rows": 30,
-  "speed_confirmation_basis": "numeric_label_discontinuity_and_cross_association_not_human_observed_swap"
+  "speed_confirmation_basis": "numeric_label_discontinuity_and_cross_association_not_human_observed_swap",
+  "locked_commit": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b",
+  "lock_tag": "lock-d27",
+  "lock_remote_verified_before_holdout": true,
+  "holdout_script_invocations": 1,
+  "holdout_flags": 3,
+  "holdout_manual_QC": false
 }

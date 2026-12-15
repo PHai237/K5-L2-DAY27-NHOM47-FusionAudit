@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-12-15T20:04:23+07:00",
+  "locked_commit": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b",
+  "holdout_script_invocations": 1,
+  "holdout_flags": 3,
+  "holdout_checked_flags": 0,
+  "practice_checked_flags": 8,
+  "practice_confirmed_true": 5,
+  "practice_Hold": 3,
+  "audit_rows": 21,
+  "QC6_rows": 15,
+  "QC6_Hold": 15,
+  "checkpoints": {
+    "team": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc team. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "thresholds": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc thresholds. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "flags": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc flags. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "holdout": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc holdout. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "submit": {
+      "exit_code": 1,
+      "output": "✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+    }
+  },
+  "personal_reports_unchanged": true,
+  "overall_lab_complete": false,
+  "infrastructure_changed": false,
+  "threshold_changed_after_lock": false,
+  "tag_moved": false
+}
