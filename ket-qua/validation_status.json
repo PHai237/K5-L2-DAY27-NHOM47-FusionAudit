@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-15T20:04:23+07:00",
+  "recorded_at": "2026-12-15T20:49:33+07:00",
   "responsible": "Hải",
   "scope": "practice numeric data and repository validation only",
   "overall_lab_complete": false,
@@ -58,8 +58,8 @@
       "output": "Đủ cấu trúc hồ sơ ở mốc holdout. Coach chấm nội dung, labkit chỉ soát hồ sơ."
     },
     "submit": {
-      "exit_code": 1,
-      "output": "✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc submit. Coach chấm nội dung, labkit chỉ soát hồ sơ."
     }
   },
   "original_test": {
@@ -92,9 +92,8 @@
   "holdout_accessed": true,
   "tags_commits_pushes_created": true,
   "remaining": [
-    "Four personal reports and3Exit ticket answers each",
-    "Group review of Hold/Rework and presentation;slide2 lacks confirmed false flag",
-    "Individual LMS submissions"
+    "Group/member review and presentation as applicable; do not fabricate signatures or observations",
+    "Individual LMS submissions and confirmation"
   ],
   "previous_validation_recorded_at": "2026-12-15T15:47:28+07:00",
   "T1_observation_recorded": true,
@@ -149,7 +148,7 @@
   "qc_four_clarifications_received": true,
   "present_pdf_exists": true,
   "present_pdf_status": "5pages_actual_practice_and_holdout_results",
-  "personal_reports_unchanged": true,
+  "personal_reports_unchanged": false,
   "numeric_reconciliation_rows": 30,
   "speed_confirmation_basis": "numeric_label_discontinuity_and_cross_association_not_human_observed_swap",
   "locked_commit": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b",
@@ -157,5 +156,11 @@
   "lock_remote_verified_before_holdout": true,
   "holdout_script_invocations": 1,
   "holdout_flags": 3,
-  "holdout_manual_QC": false
+  "holdout_manual_QC": false,
+  "individual_reports_content_status": "4complete_text_drafts_pending_member_review",
+  "individual_reports_confirmed": [],
+  "individual_reports_exit_ticket_answers": "drafts_not_member_confirmed",
+  "repository_structure_ready": true,
+  "current_report_text_accepted_for_publication_by_user": true,
+  "individual_reports_publication_authorized": true
 }

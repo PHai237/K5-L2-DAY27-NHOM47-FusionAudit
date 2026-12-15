@@ -28,13 +28,14 @@
       "output": "Đủ cấu trúc hồ sơ ở mốc holdout. Coach chấm nội dung, labkit chỉ soát hồ sơ."
     },
     "submit": {
-      "exit_code": 1,
-      "output": "✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc submit. Coach chấm nội dung, labkit chỉ soát hồ sơ."
     }
   },
-  "personal_reports_unchanged": true,
+  "personal_reports_unchanged": false,
   "overall_lab_complete": false,
   "infrastructure_changed": false,
   "threshold_changed_after_lock": false,
-  "tag_moved": false
+  "tag_moved": false,
+  "individual_reports_status": "drafted_pending_member_review"
 }

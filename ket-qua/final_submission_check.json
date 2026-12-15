@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-12-15T20:49:33+07:00",
+  "publication_authorized_by_user": true,
+  "report_text_accepted_for_publication": true,
+  "author_identity": "existing repository Git configuration; no member signatures or author overrides",
+  "locked_commit": "e28db0ca9398eb6e0cbeeb795a0b40eb23238a2b",
+  "thresholds_sha256": "ada78680cf2fd811286013995d2d5b8b1c1979c4884b88d3267f1eec6988e23a",
+  "holdout_original_script_invocations": 1,
+  "holdout_flags": 3,
+  "audit_rows": 21,
+  "QC6_rows": 15,
+  "checkpoints": {
+    "team": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc team. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "thresholds": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc thresholds. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "flags": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc flags. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "holdout": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc holdout. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "submit": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc submit. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    }
+  },
+  "original_logic_and_tests_changed": false,
+  "practice_and_thresholds_changed": false,
+  "CVAT_Docker_WSL_changed": false,
+  "individual_member_signatures_claimed": false,
+  "LMS_submission_confirmed": false,
+  "limitation": "Structural checks pass; unchanged original test fixture issue, QC Hold conditions and missing confirmed false-flag example remain documented."
+}

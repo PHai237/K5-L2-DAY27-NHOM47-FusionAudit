@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-15T20:46:45+07:00",
+  "requested_by_user": true,
+  "scope": "Draft writing for all four members using shared evidence and technical study answers",
+  "files": [
+    "report/team/2A202604047_PhamHai.md",
+    "report/team/2A202603332_PhamVanDuong.md",
+    "report/team/2A202603325_NguyenNhatHa.md",
+    "report/team/2A202603353_LeTranPhiHung.md"
+  ],
+  "identity_and_observation_facts_preserved": true,
+  "exit_ticket_answers": "drafted_for_review_not_member_confirmed",
+  "member_review_confirmations": [],
+  "email_status": "not_provided_not_inferred",
+  "shared_group_examples_not_fabricated_personal_experiences": true,
+  "structural_submit_pass": true,
+  "full_lab_complete": false,
+  "publication": "explicitly_authorized_by_user",
+  "source_evidence": [
+    "TEAM.md",
+    "threshold_proposals.csv",
+    "audit_log.csv",
+    "t3_qc_clarification.json",
+    "practice_reconciliation.csv",
+    "holdout_run_receipt.json"
+  ],
+  "publication_authorized_at": "2026-12-15T20:49:33+07:00",
+  "publication_request": "nah đủ rồi, commit push đi cho xong lab 27",
+  "requester_accepts_current_text_for_publication": true,
+  "individual_member_signatures_claimed": false,
+  "note": "User approved publishing current text; individual confirmations and LMS remain unverified."
+}

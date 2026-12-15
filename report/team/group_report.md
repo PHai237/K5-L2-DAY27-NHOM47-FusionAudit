@@ -54,6 +54,6 @@ Audit21lượt bảo thủ:6LiDAR-only cam trống,2camera-only và13cảhai. C�
 
 ## Hồ sơ và giới hạn còn lại
 
-team/thresholds/flags/holdout đạt kiểm tra cấu trúc. present.pdf có5slide với kết quả thật, không ảnh dữ liệu; slide2 ghi rõ chưa có cờ sai chắc chắn. submit còn4báo cáo cá nhân có placeholder và3câu Exit ticket mỗi người. Các tệp này giữ nguyên để từng người tự hoàn thiện; không xóa placeholder hoặc bịa câu trả lời để ép pass. Phê duyệt QC,thuyết trình và từng người tự nộp URL fork trên LMS chưa được xác nhận.
+team/thresholds/flags/holdout đạt kiểm tra cấu trúc. present.pdf có5slide với kết quả thật, không ảnh dữ liệu; slide2 ghi rõ chưa có cờ sai chắc chắn. Theo yêu cầu hỗ trợ viết,4báo cáo cá nhân đã có bản nháp theo phân công, bằng chứng chung và3câu Exit ticket mỗi người. submit đạt cấu trúc. Các bản chưa được từng thành viên xác nhận; cần rà soát/chỉnh lại trước khi nộp, không coi ví dụ nhóm là trải nghiệm trực tiếp của người chưa quan sát. Phê duyệt QC,thuyết trình và từng người tự nộp URL fork trên LMS chưa được xác nhận.
 
 CVAT2.85.0 có task114/job103 seq01,task115/job104 seq03,task116/job105 seq04 đã kiểm payload. Phiên khóa/T4 không thay đổi hoặc khởi động lại CVAT,Docker,WSL hay ảnh hưởng BuildPhase/Day26. Logic/test gốc không sửa. Test gốc còn giới hạn fixtureTEAM tên mẫu sau cá nhân hóa; không sửa test để ép pass. Tag lock-d27 giữ nguyên khi nhánh nhận commit kết quả sau T4.
