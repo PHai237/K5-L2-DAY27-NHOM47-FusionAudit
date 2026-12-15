@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHOM47 · Ghi nhận T1</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;background:#f3f5f8;color:#182536;margin:0}main{max-width:1000px;margin:24px auto;padding:0 20px 40px}section{background:white;border:1px solid #d8dfe8;border-radius:12px;padding:22px;margin:18px 0}h1,h2{line-height:1.25}h1{font-size:28px}h2{font-size:21px;margin-top:0}a{color:#0758b9}button,.button{display:inline-block;border:0;border-radius:7px;padding:11px 16px;background:#095bb7;color:white;font:inherit;text-decoration:none;cursor:pointer}label{display:block;font-weight:600;margin-top:16px}input[type=text],textarea,select{box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #a7b4c4;border-radius:6px;margin-top:5px}textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}.note{color:#4b586a;font-size:14px}.status{padding:10px;background:#eaf1fa}pre{white-space:pre-wrap;word-break:break-word}button.secondary{background:#47576a;margin-left:8px}li{margin:8px 0}@media(max-width:650px){.row{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>NHOM47 · Bạn quan sát, Codex tổng hợp báo cáo</h1>
+<p><strong>T1: sequence 01 · task 114 · job 103 · frame 0.</strong> Task đã có 10 track/200 cuboid, không cần import lại.</p>
+<p class="note">Đây là gói practice mô phỏng (synthetic kit), không phải cảnh xe quay ngoài đường. Vẫn so điểm LiDAR, cuboid và hình xe trong ảnh mô phỏng. Ảnh PandaSet có xe thật trong README là minh họa riêng.</p>
+<a class="button" href="http://localhost:8080/tasks/114/jobs/103?frame=0" target="cvatD27" rel="noopener">Mở CVAT tại frame 0</a>
+<section>
+<h2>Chuẩn bị khung xem trong CVAT</h2>
+<ol>
+<li>Đăng nhập nếu CVAT yêu cầu. Kiểm ô frame hiển thị <strong>0</strong>; nếu UI cũ, Ctrl+F5.</li>
+<li>Giữ khung LiDAR 3D. Nếu chưa có khung camera, bấm dấu <strong>+</strong> có tooltip <strong>Add context image</strong> trong vùng bố trí canvas. Có thể bấm thêm để có ba khung.</li>
+<li>Trong từng khung camera, bấm <strong>bánh răng</strong> ở đầu khung, chọn lần lượt <strong>cam01.jpg, cam03.jpg, cam05.jpg</strong>. Nếu dùng một khung, đổi camera bằng bánh răng để xem lần lượt; không cần mở thêm job.</li>
+<li>Chọn cuboid của một xe đỗ và một xe chạy. Trong bảng thuộc tính của đối tượng, đọc giá trị <strong>track_id</strong>. Không mặc định số thứ tự đối tượng trên UI là track_id nguồn.</li>
+<li>So ba thứ: <strong>điểm LiDAR có nằm trong cuboid không</strong>; <strong>hình chiếu cuboid có ôm thân xe trên ảnh không</strong>; xe đỗ và xe chạy có lệch giống nhau không. Chỉ quan sát, không kéo/sửa cuboid hoặc calibration.</li>
+</ol>
+<p class="note">Các tên nút đã đối chiếu source CVAT v2.85.0. Công cụ agent không điều khiển được bố trí khung của trình duyệt đang đăng nhập; bạn cần chọn ba camera trong CVAT. Agent không xem ảnh.</p>
+</section>
+<section>
+<h2>Điền điều bạn thực sự thấy</h2>
+<p>Không cần đoán nguyên nhân gốc hoặc đo pixel ở T1. Nếu chưa rõ, ghi “chưa rõ” và nêu thiếu gì. Nếu không có lệch, ghi điều đó đúng như bạn quan sát.</p>
+<form id="form">
+<label for="reviewer">Người trực tiếp xem</label>
+<select id="reviewer"><option value="">Chọn người thực sự quan sát</option><option value="P1">P1 · Hải</option><option value="P2">P2 · Dương</option><option value="P3">P3 · Hạ</option><option value="P4">P4 · Hùng</option></select>
+<div class="row">
+<div><label for="parked">Xe đỗ: track_id</label><input id="parked" type="text" autocomplete="off" placeholder="Đọc thuộc tính track_id trong CVAT"></div>
+<div><label for="moving">Xe chạy: track_id</label><input id="moving" type="text" autocomplete="off" placeholder="Đọc thuộc tính track_id trong CVAT"></div>
+</div>
+<label for="cam01">cam01: ảnh, điểm LiDAR và cuboid khớp/lệch/chưa rõ?</label>
+<textarea id="cam01" placeholder="Ghi điều bạn thấy cho xe đỗ và xe chạy; nếu lệch, mô tả lệch sang đâu và nguồn nào chưa khớp."></textarea>
+<label for="cam03">cam03: ảnh, điểm LiDAR và cuboid khớp/lệch/chưa rõ?</label>
+<textarea id="cam03" placeholder="Mô tả quan sát thật; không cần đặt mã lỗi LBL/MDL/SNS/PRC lúc này."></textarea>
+<label for="cam05">cam05: ảnh, điểm LiDAR và cuboid khớp/lệch/chưa rõ?</label>
+<textarea id="cam05" placeholder="Không đo được thì không điền số pixel; không nhìn rõ thì ghi chưa rõ."></textarea>
+<label style="font-weight:400"><input id="observed" type="checkbox"> Tôi trực tiếp quan sát frame 0 và nội dung trên là ghi nhận của tôi.</label>
+<p><button type="button" id="save">Lưu ghi nhận JSON trên máy</button><button type="button" id="copy" class="secondary">Tạo nội dung để gửi Codex</button></p>
+<p id="message" class="status" aria-live="polite">Chưa lưu hoặc xác nhận quan sát nào.</p>
+<pre id="output"></pre>
+</form>
+<p class="note">Trang này không gửi dữ liệu ra Internet, không đọc ảnh, không ghi vào TEAM và không tự tạo nhận xét. Khi bạn bấm Lưu ở địa chỉ 127.0.0.1, nội dung chữ được gửi đến máy chủ trên chính máy bạn và lưu trong local của repo. Khi mở file trực tiếp, trình duyệt tải JSON xuống máy. Không nhập mật khẩu CVAT vào phiếu này.</p>
+</section>
+<section><h2>Sau khi ghi xong</h2>
+<ol><li>Bấm <strong>Lưu ghi nhận JSON trên máy</strong> rồi nhắn Codex “đã lưu phiếu T1”. Khi mở qua địa chỉ 127.0.0.1, phiếu lưu trực tiếp vào thư mục local của repo. Nếu mở file HTML trực tiếp, giữ tên <code>D27_NHOM47_T1_OBSERVATION.json</code> trong Downloads. Hoặc dùng nội dung chữ được tạo bên trên để gửi trong chat.</li><li>Codex sẽ đọc đúng phiếu này, đưa ghi nhận của bạn vào TEAM, chạy checkpoint team/thresholds và các bước kỹ thuật T3 được phép.</li><li>Chưa mở các sequence/frame khác lúc này. Sau khi có flags, nhóm chọn ảnh xác nhận trong quỹ 30/10/3. Lượt làm quen frame 0 seq01 này được miễn quỹ theo sổ lệnh gốc.</li></ol>
+</section>
+</main>
+<script>
+'use strict';
+const ids=['reviewer','parked','moving','cam01','cam03','cam05'];
+function collect(){
+ const values=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value.trim()]));
+ return {schema:'NHOM47-T1-v1',recorded_at:new Date().toISOString(),source:'human_entered_local_form',task_id:114,job_id:103,frame:0,...values,direct_observation_confirmed:document.getElementById('observed').checked};
+}
+function describe(v){return `Người xem: ${v.reviewer || '(chưa chọn)'}; seq01, frame 0\nXe đỗ track: ${v.parked || '(chưa ghi)'}\nXe chạy track: ${v.moving || '(chưa ghi)'}\ncam01: ${v.cam01 || '(chưa ghi)'}\ncam03: ${v.cam03 || '(chưa ghi)'}\ncam05: ${v.cam05 || '(chưa ghi)'}\nTrực tiếp quan sát: ${v.direct_observation_confirmed ? 'đã xác nhận bởi người nhập' : 'chưa xác nhận'}`;}
+document.getElementById('copy').onclick=()=>{const v=collect();document.getElementById('output').textContent=describe(v);document.getElementById('message').textContent='Chọn phần chữ bên dưới, Ctrl+C rồi gửi Codex; không gửi ảnh.';};
+document.getElementById('save').onclick=async()=>{
+ const v=collect();
+ if(!ids.every(id=>v[id])||!v.direct_observation_confirmed){document.getElementById('message').textContent='Hãy điền đủ các ô và xác nhận trực tiếp quan sát. Chưa rõ thì ghi chưa rõ; đừng đoán.';return;}
+ if(v.parked===v.moving){document.getElementById('message').textContent='Hai track đang trùng nhau. Kiểm lại lựa chọn trong CVAT trước khi lưu.';return;}
+ if(location.hostname==='127.0.0.1' && location.protocol==='http:'){
+  try{
+   const response=await fetch('/observation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
+   if(!response.ok)throw new Error('save failed');
+   document.getElementById('output').textContent=describe(v);
+   document.getElementById('message').textContent='Đã lưu phiếu vào local/t1_human_observation.json trên máy. Nhắn Codex “đã lưu phiếu T1”.';return;
+  }catch(error){document.getElementById('message').textContent='Chưa lưu được. Giữ nguyên các ô, dùng nút tạo nội dung để gửi Codex hoặc thử lại khi máy chủ local đang chạy.';return;}
+ }
+ const blob=new Blob([JSON.stringify(v,null,2)+'\n'],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='D27_NHOM47_T1_OBSERVATION.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ document.getElementById('output').textContent=describe(v);
+ document.getElementById('message').textContent='Đã yêu cầu trình duyệt lưu JSON. Kiểm Downloads rồi nhắn Codex “đã lưu phiếu T1”.';
+};
+</script>
+</html>

@@ -19,7 +19,7 @@ Nhóm 4 người. Họ tên, MSSV, STT và GitHub lấy từ `TEAM.md` của rep
 | 3 | Nguyễn Nhật Hạ | 2A202603325 | | hanguyen1406 | P3 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có số và bằng chứng) |
 | 4 | Lê Trần Phi Hùng | 2A202603353 | | hung-1503 | P4 | Trưởng nhật ký kiêm Điều phối (`audit_log.csv`, quỹ 30 lượt, giữ giờ, 5 slide và báo cáo nhóm) |
 
-Theo yêu cầu cập nhật ngày 14/12/2026, Codex hỗ trợ tập trung phần kỹ thuật của cả bốn vai trên máy hiện tại; không yêu cầu Dương, Hạ, Hùng chạy Agent hoặc thao tác máy khác. Phân vai học tập vẫn giữ nguyên. Bảng dưới là trách nhiệm theo vai, không xác nhận từng người đã trực tiếp chạy hoặc quan sát. Chưa thay đổi/nạp task CVAT. Không chia sẻ tài khoản CVAT; Hùng vẫn giữ sổ audit duy nhất sau khi có quan sát thật.
+Theo yêu cầu cập nhật ngày 14/12/2026, Codex hỗ trợ tập trung phần kỹ thuật của cả bốn vai trên máy hiện tại; không yêu cầu Dương, Hạ, Hùng chạy Agent hoặc thao tác máy khác. Phân vai học tập vẫn giữ nguyên. Bảng dưới là trách nhiệm theo vai, không xác nhận từng người đã trực tiếp chạy hoặc quan sát. Seq01 đã nạp tại task114/job103 và kiểm metadata/nhãn bằng DB chỉ đọc; chưa có ghi nhận quan sát T1. Không chia sẻ tài khoản CVAT; Hùng vẫn giữ sổ audit duy nhất sau khi có quan sát thật.
 
 | Sequence thực hành | Vai thành viên theo phân công, kỹ thuật Codex hỗ trợ tập trung |
 | --- | --- |
@@ -32,7 +32,7 @@ Mỗi người dùng CVAT local và tài khoản riêng. Holdout chưa phân má
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-Chưa thực hiện: đã giải nén và kiểm cấu trúc gói thực hành 01–04; CVAT local đã phản hồi nhưng server v2.83.0 thấp hơn yêu cầu ≥2.84.0 của đề. Chưa tạo task hoặc quan sát ảnh. Giữ các ô dưới đây để nhóm tự ghi sau khi quan sát; checkpoint `team` chưa hoàn tất.
+Chuẩn bị kỹ thuật đã xong: dữ liệu practice 01–04, CVAT2.85.0, task114/job103 với 20 frame/10 track/200 cuboid khớp nguồn. Mục quan sát thật bên dưới còn chờ người học, nên checkpoint `team` chưa hoàn tất. Mở [job103 tại frame0](http://localhost:8080/tasks/114/jobs/103?frame=0) và dùng [phiếu T1](ket-qua/t1_observation_form.html) để ghi nhận; không suy ra quan sát từ metadata hoặc số đo.
 
 - Xe đỗ track: ...
 - Xe chạy track: ...
@@ -53,6 +53,6 @@ Các tệp cá nhân hiện là mẫu, chưa có đóng góp hoặc câu trả l
 
 Đã dùng Codex để đọc hướng dẫn, chuẩn bị hồ sơ và kiểm tra kỹ thuật theo yêu cầu setup. Ngày 14/12/2026, người dùng xác nhận trong hội thoại: “Đã được coach cho phép” dùng AI trên mã nguồn và số liệu Day 27. Không đưa ảnh vào AI, không trả lời Exit ticket thay thành viên.
 
-Phiên tiếp tục đã chạy script gốc sinh bảng sức khỏe practice 01–04 và tóm tắt số liệu để nhóm xem; chưa chốt ngưỡng hoặc xác nhận cờ. Cách kiểm gợi ý: đối chiếu CSV với script gốc, kiểm hash nguồn, kiểm ZIP đóng gói và đối chiếu hướng dẫn. Nhóm vẫn phải kiểm lại trên CVAT. Xem [trạng thái T1](ket-qua/t1_status.md) và [hồ sơ setup](SETUP_DAY27.md).
+Phiên tiếp tục đã chạy script gốc sinh bảng sức khỏe practice 01–04 và tóm tắt số liệu để nhóm xem. Dương đã duyệt và áp dụng ngưỡng tại commit bc9bb04, chưa khóa hoặc xác nhận cờ. Cách kiểm gợi ý: đối chiếu CSV với script gốc, kiểm hash nguồn, kiểm ZIP đóng gói và đối chiếu hướng dẫn. Nhóm vẫn phải kiểm lại trên CVAT. Xem [trạng thái T1](ket-qua/t1_status.md) và [hồ sơ setup](SETUP_DAY27.md).
 
-Phiên tập trung tiếp theo đã chuẩn bị thêm phép đo practice, ngưỡng đề xuất chưa áp dụng, QC6 chờ kiểm và báo cáo nháp. Nguồn gốc công việc và trạng thái xác nhận xem [coordination.md](ket-qua/coordination.md). Chưa có thành viên xác nhận nội dung ngưỡng, quan sát CVAT hoặc quyết định QC; quyền AI là xác nhận của người dùng trong hội thoại, không phải chữ ký của thành viên.
+Phiên tập trung đã chuẩn bị thêm phép đo practice, ngưỡng được Dương duyệt, QC6 chờ kiểm và báo cáo nháp. Nguồn gốc công việc và trạng thái xác nhận xem [coordination.md](ket-qua/coordination.md). Quan sát CVAT và quyết định QC chưa có xác nhận; quyền AI là xác nhận của người dùng trong hội thoại, không phải chữ ký của thành viên.

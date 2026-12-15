@@ -2,6 +2,12 @@
 
 > **Seq01 đã nạp và kiểm số liệu:** task114/job103, 20 frame/60 ảnh camera/10 track/200 cuboid, đối chiếu nguồn đạt. Không chạy lại import. Mở http://localhost:8080/tasks/114/jobs/103?frame=0, tự quan sát và điền T1, rồi tiếp tục từ checkpoint team. [Biên nhận](seq01_import_verification.json).
 
+**Phiếu đã chuẩn bị để bạn làm:** phiên hiện tại chạy tại http://127.0.0.1:8277/; mở lại máy chủ bằng `.\.venv\Scripts\python.exe ket-qua/serve_t1_form.py` nếu cần. Bấm liên kết CVAT trong phiếu và làm theo hướng dẫn chọn ba camera. Điền ID xe đỗ/xe chạy và nhận xét riêng từng camera; bấm Lưu rồi báo Codex đã lưu. Bản HTTP lưu chữ vào `local/t1_human_observation.json`; nếu mở [file HTML trực tiếp](t1_observation_form.html), JSON tải xuống Downloads. Không gửi ảnh hoặc mật khẩu. Lệnh tự mở trình duyệt của agent bị công cụ chặn; chưa có bằng chứng các khung camera đã được bố trí hoặc người học đã quan sát.
+
+Gói practice được `scripts/build_cvat_task.py` gọi là synthetic kit. Quan sát hình xe mô phỏng cùng LiDAR/cuboid; không dùng ảnh PandaSet minh họa README hoặc dữ liệu ngoài để thay thế.
+
+Sau khi ghi nhận thật được đưa vào TEAM, dùng `.\.venv\Scripts\python.exe ket-qua/run_practice_after_t1.py`. Công cụ chạy setup/team/thresholds gốc trước, rồi mới chạy flags 01–04 và xuất t3_flag_counts.csv. Nếu T1 còn thiếu, kết quả hiện tại trong [practice_resume_status.json](practice_resume_status.json) ghi rõ dừng ở team. Công cụ không ghi đè flags đã có, không điền checked/correct, không mở ảnh, không tự tạo Git/tag hoặc chạy holdout.
+
 Cập nhật 15/12/2026: CVAT đã nâng có backup/restore-test lên **2.85.0**, check_setup đạt. Dương đã duyệt và áp dụng ngưỡng tại `bc9bb04`; không chép lại hoặc đổi ngưỡng. Chi tiết và giới hạn xác minh: [status_20261215.md](status_20261215.md). Codex chưa mở ảnh dữ liệu, chưa điền quan sát hoặc câu trả lời cá nhân.
 
 1. Đăng nhập `http://localhost:8080`, Ctrl+F5 để lấy UI mới; tự kiểm một job cũ vẫn mở được, không sửa nhãn. Seq01 đã nạp; mở đúng task114/job103, không chạy lại lệnh tạo task và không chọn task Day26/Build Phase. ZIP seq01 có sẵn tại `C:\My Future\d27-cvat\seq01.zip`; không upload trực tiếp labels.json qua UI.
