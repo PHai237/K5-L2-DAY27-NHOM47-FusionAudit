@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHOM47 · Kiểm 6 cờ seq03/04</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f2f5f8;color:#182b3b;margin:0}main{max-width:1050px;margin:auto;padding:24px}section,.view{background:#fff;border:1px solid #cbd5df;border-radius:10px;padding:18px;margin:16px 0}.view{background:#f8fafc}h1{font-size:27px}h2{font-size:21px}h3{font-size:17px}a{color:#075aa5}label{display:block;margin:12px 0 4px;font-weight:600}textarea,select{box-sizing:border-box;width:100%;padding:9px;font:inherit}textarea{min-height:85px}button{padding:11px 18px;background:#1262a8;color:white;border:0;border-radius:6px;font:inherit;cursor:pointer}.note{color:#485f72}.status{padding:12px;background:#e1edf6}input[type=checkbox]{margin-right:7px}pre{white-space:pre-wrap}
+</style>
+<main>
+<h1>NHOM47 · Phiếu kiểm 6 cờ seq03/04</h1>
+<p>Phụ trách: Hải/script, Dương/guideline, Hạ/QC, Hùng/nhật ký. Người thực sự xem tự chọn bí danh bên dưới. Phiếu chỉ nhận chữ; không có chỗ nhập mật khẩu, gửi ảnh hoặc sửa nhãn.</p>
+<p><strong>Hai phép so:</strong> ở LiDAR3D/Top/Side/Front, so hộp với cụm điểm. Ở ảnh camera nền đường/trời, so <strong>viền cuboid chiếu</strong> với <strong>khối màu có sẵn trong JPG</strong>. Ghi rõ loại khung đã xem; không dùng điểm mây để trả lời về hình chiếu.</p>
+<p class="note">Không cần làm lại T1 hoặc cờ size_drift đã xác nhận. Cam03/seq01 đang Hold vì mẫu hai track trùng trên ảnh trong khi proxy residual cao. Không cố nhìn cho ra kết quả script gợi ý.</p>
+<div id="tasks" class="status">Đang đọc biên nhận task local…</div>
+<label for="reviewer">Người trực tiếp quan sát</label>
+<select id="reviewer"><option value="">Chọn người thực sự xem</option><option value="P1">P1 · Hải</option><option value="P2">P2 · Dương</option><option value="P3">P3 · Hạ</option><option value="P4">P4 · Hùng</option></select>
+<div id="cases"></div>
+<section>
+<p><label style="font-weight:400"><input type="checkbox" id="confirmed">Tôi trực tiếp xem các mục đã chọn và các mô tả đó là ghi nhận của tôi. Các mục “chưa xem” không phải quan sát.</label></p>
+<button id="save" type="button">Lưu ghi nhận chữ trên máy</button>
+<button id="refresh" type="button">Cập nhật liên kết task</button>
+<p id="status" role="status">Chưa có ghi nhận nào được gửi từ phiếu này.</p>
+<p class="note">Có thể lưu từng phần. Phiếu không tự cập nhật audit, checked/correct hoặc quyết định QC. Khi lưu, bản gốc nằm trong local/qc_inputs và bản mới nhất ở local/remaining_qc_response.json. Không tự tạo lời nhận xét cho mục chưa xem.</p>
+</section>
+</main>
+<script>
+'use strict';
+let current=null;
+const label=document.createElement('span');
+function esc(v){label.textContent=String(v);return label.innerHTML;}
+function taskLink(view){
+ const task=current.tasks[view.seq];
+ if(!task)return '<strong>Chờ task được nạp và xác minh.</strong>';
+ const url=`http://localhost:8080/tasks/${task.task_id}/jobs/${task.job_ids[0]}?frame=${view.frame}`;
+ return `<a href="${url}" target="d27QC" rel="noopener">Mở job${task.job_ids[0]}, frame${view.frame}</a>`;
+}
+function render(){
+ const groups=current.views.reduce((all,v)=>{(all[v.flag_ids]??=[]).push(v);return all;},{});
+ document.getElementById('cases').innerHTML=Object.entries(groups).map(([key,views])=>{
+  const first=views[0];const info=current.instructions[first.rule];
+  return `<section><h2>${esc(first.seq)} · ${esc(first.rule)} · ${esc(key)}</h2><p>${esc(info)}</p>${views.map(v=>`<div class="view" data-id="${esc(v.plan_id)}"><h3>${esc(v.plan_id)} · track${v.track_id} · frame${v.frame} · camera dự kiến ${esc(v.cam)}</h3><p>${taskLink(v)}</p><label for="mode-${v.plan_id}">Bạn thực sự xem loại khung nào?</label><select id="mode-${v.plan_id}"><option value="unseen">Chưa xem</option><option value="camera">Chỉ ảnh camera ${esc(v.cam)}</option><option value="lidar">Chỉ LiDAR3D/Top/Side/Front</option><option value="both">Cả LiDAR và ảnh camera ${esc(v.cam)}</option></select><label for="finding-${v.plan_id}">Bạn thấy gì? Chưa rõ thì mô tả phần chưa rõ.</label><textarea id="finding-${v.plan_id}" placeholder="Ghi điều trực tiếp thấy; không cần đoán mã lỗi hay điền số pixel chưa đo."></textarea></div>`).join('')}</section>`;
+ }).join('');
+ document.getElementById('tasks').textContent=Object.entries(current.tasks).length
+  ?Object.entries(current.tasks).map(([seq,t])=>`${seq}: task${t.task_id}/job${t.job_ids[0]} đã có biên nhận kiểm metadata/cuboid`).join(' · ')
+  :'Seq03/04 chưa có biên nhận import. Hoàn tất đăng nhập tại cửa sổ PowerShell local đang mở; sau đó bấm cập nhật liên kết task.';
+}
+async function refresh(){
+ const values={};document.querySelectorAll('.view').forEach(el=>{const id=el.dataset.id;values[id]={mode:document.getElementById('mode-'+id).value,finding:document.getElementById('finding-'+id).value};});
+ const response=await fetch('/plan');if(!response.ok)throw new Error('plan');current=await response.json();render();
+ for(const [id,v] of Object.entries(values)){if(document.getElementById('mode-'+id)){document.getElementById('mode-'+id).value=v.mode;document.getElementById('finding-'+id).value=v.finding;}}
+}
+document.getElementById('refresh').onclick=()=>refresh().catch(()=>{document.getElementById('status').textContent='Chưa đọc được liên kết task; giữ nguyên nội dung đã nhập.';});
+document.getElementById('save').onclick=async()=>{
+ const status=document.getElementById('status');
+ const reviewer=document.getElementById('reviewer').value;
+ if(!reviewer||!document.getElementById('confirmed').checked){status.textContent='Chọn người thực sự xem và xác nhận ghi nhận trực tiếp trước khi lưu.';return;}
+ const observations=[];
+ for(const view of current.views){
+  const modality=document.getElementById('mode-'+view.plan_id).value;
+  if(modality==='unseen')continue;
+  const finding=document.getElementById('finding-'+view.plan_id).value.trim();
+  if(!finding){status.textContent=`${view.plan_id}: cần ghi nhận xét thật hoặc chuyển về chưa xem.`;return;}
+  if(!current.tasks[view.seq]){status.textContent=`${view.seq}: chưa có biên nhận task để đối chiếu; chưa lưu mục này.`;return;}
+  observations.push({plan_id:view.plan_id,modality,finding});
+ }
+ if(!observations.length){status.textContent='Chưa có mục nào được xem; không tạo nhật ký rỗng.';return;}
+ const payload={schema:'NHOM47-remaining-QC-v1',reviewer,direct_observation_confirmed:true,observations};
+ try{
+  const response=await fetch('/observations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!response.ok)throw new Error('save');const data=await response.json();
+  status.textContent=`Đã lưu ${data.observations}ghi nhận thực tế. Báo “đã lưu phiếu QC” trong chat để tổng hợp; chưa tự ghi vào audit hoặc chốt cờ.`;
+ }catch(error){status.textContent='Chưa lưu được. Giữ nội dung trên trang; kiểm máy chủ local hoặc báo lỗi.';}
+};
+refresh().catch(()=>{document.getElementById('tasks').textContent='Mở phiếu qua http://127.0.0.1:8278/ để đọc kế hoạch và lưu chữ local.';});
+</script>
+</html>

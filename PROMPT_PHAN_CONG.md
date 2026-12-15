@@ -1,70 +1,47 @@
-# Prompt phân công NHOM47 · Day 27
+# Việc còn lại theo phân công · NHOM47
 
-Lead: Phạm Văn Dương. Mỗi khối dưới đây là một tin nhắn dán nguyên cho một thành viên. Phân vai theo `TEAM.md`: P1 Hải (chạy lệnh), P2 Dương (guideline), P3 Hạ (QC), P4 Hùng (nhật ký + điều phối).
+> Cập nhật mới nhất 2026-12-15T17:44:50+07:00: Đã tiếp nhận bổ sung của Hải cho các cảnh cũ: không thấy đảo hướng track2, không đổi chỗ track4/6, viền chiếu cam05 của track1/8 trùng, và box track5 seq04 quá dài. Audit giữ21/30 lượt (seq01=8,seq03=10,seq04=3), tối đa3/track. Cả8cờ đã xem mẫu;3dấu hiệu đúng (size_drift, size_plausible, no_support),5cờ còn bất đồng/chưa chốt. Chưa xác nhận cờ sai. Ngưỡng và dữ liệu giữ nguyên; chưa lock, holdout, commit hoặc push.
 
-## Trạng thái chung lúc giao việc (14/12/2026)
+Các số liệu2đúng/6chờ ở mốc trước đã được thay bằng3đúng/5chờ; bốn câu hỏi đã có trả lời. Chi tiết ở ket-qua/t3_qc_clarification.json và check_report.md.
 
-- Máy Dương đã có dữ liệu practice 01–04 trong `data/` (hash khớp gói coach), 4 ZIP CVAT ở `../d27-cvat/`, `.venv` đủ phụ thuộc. `track_health_01..04.csv` chạy lại cho kết quả giống hệt bản đã commit.
-- **Chặn chính:** CVAT trên máy Dương và máy Hải đều là 2.83.0; đề cần ≥2.84.0 để chiếu cuboid lên ảnh. Chưa tạo task CVAT, chưa có quan sát T1.
-- Ngưỡng đang ở dạng đề xuất (`ket-qua/thresholds_proposed.yaml`), chưa ai duyệt. T3 chưa chạy. `audit_log.csv` chưa có dòng nào.
-- `day27_holdout_seq05.zip` nằm trong Downloads máy Dương, **chưa mở**. Chỉ mở sau tag `lock-d27` và khi coach cho phép.
-- Quy tắc chung: không đưa ảnh dữ liệu cho AI, không chụp màn hình CVAT vào repo, không ghi quan sát mình chưa tự nhìn, không trả lời phần cá nhân thay người khác.
 
----
+> Trạng thái hiện tại 2026-12-15T17:29:12+07:00: Đã ghi đủ 13 mục QC Hải/P1 lưu lúc 17:25:28 ngày15/12/2026, nguyên văn trong t3_remaining_qc_observations.json. Audit hiện21lượt bảo thủ: seq01=8,seq03=10,seq04=3; tối đa3/track, không vượt quỹ30/10/3. Cả8cờ đã xem mẫu:2cờ đúng (size_drift và dấu hiệu no_support),6cờ chưa đủ kết luận; chưa xác nhận cờ sai. Không đồng nhất no_support với ghost. Không mở thêm ảnh seq03 vì đã10/10; xem lại đúng cảnh cũ được miễn lượt lặp. Chưa lock/holdout/commit/push.
 
-## Prompt cho Phạm Hải · P1 Chạy lệnh
+Các đoạn bên dưới lưu các mốc chuẩn bị trước; số liệu hiện tại lấy từ check_report.md và validation_status.json.
 
-> Hải ơi, phần của bạn ở Day 27 lúc này:
->
-> 1. **Kiểm CVAT máy bạn.** Mở `http://localhost:8080/api/server/about` và gửi lại số `version`. Nếu vẫn 2.83.0 thì đừng tự nâng cấp khi chưa hỏi coach (dễ ảnh hưởng Day26/Build Phase).
-> 2. **Hỏi coach giúp nhóm:** "CVAT của nhóm là 2.83.0, đề cần ≥2.84.0. Nhóm được dùng 2.83.0, được cấp môi trường khác, hay được chạy `scripts/upgrade_cvat.sh`?" Gửi lại nguyên văn câu trả lời của coach.
-> 3. **Khi CVAT dùng được:** tạo task seq01 trên máy bạn (ZIP `seq01.zip` bạn đã có ở `C:\My Future\d27-cvat\`):
->    `python scripts/push_cvat_labels.py create --seq data/sequence_01 --zip "C:\My Future\d27-cvat\seq01.zip" --group NHOM47 --host http://localhost:8080 --user <tai-khoan>`
->    Mật khẩu nhập khi script hỏi, không ghi vào tệp.
-> 4. **T1 (bạn tự nhìn):** mở job `D27-NHOM47-seq01`, frame 0, xem cam01/cam03/cam05. Gửi lại 3 dòng: track ID một xe đỗ, track ID một xe chạy, và ba nhân chứng (điểm LiDAR, ảnh, cuboid) có đồng ý không, nếu không thì cái nào lệch. Lượt này không tính quỹ.
-> 5. Đừng sửa `thresholds.yaml`, đừng chạy `fusion_checks_l2.py`, đừng tạo tag; agent bên Dương chạy sau khi ngưỡng được duyệt.
->
-> Trả lời trong nhóm chat, ghi rõ cái nào bạn tự nhìn, cái nào là số từ script.
 
----
+> Trạng thái mới: seq03 đã nạp tại task115/job104 (10track/200cuboid); seq04 tại task116/job105 (11track/208cuboid hiển thị và1outside marker). Đã kiểm metadata và toàn bộ payload bằng API, không ghi nhận QC thay người xem. Phiếu kiểm6cờ còn lại: http://127.0.0.1:8278/ . Không cần nạp lại task hoặc nhập lại T1. Cam03/seq01 giữ Hold; metadata lưu trong task114 khớp nguồn, sai khác0.
 
-## Prompt cho Phạm Văn Dương · P2 Guideline (việc của chính lead)
 
-> Việc của mình (Dương):
->
-> 1. Đọc `ket-qua/thresholds_proposed.yaml` và `ket-qua/guideline.md`. Với từng key (6 key labkit bắt buộc có `# lý do:`, cộng `moving_speed_ms`: `calib_min_frames`, `moving_px`, `moving_speed_ms`, `size_cv`, `yaw_jump_deg`, `v_max_car_ms`, `no_support_frames`), chọn: **giữ** / **sửa thành X vì Y**.
-> 2. Không đổi `calib_deg: 0.5`.
-> 3. Ghi quyết định vào cột `member_confirmation` của `ket-qua/threshold_proposals.csv` (ví dụ `Duong duyet 14/12`), rồi báo agent để chép sang `ket-qua/thresholds.yaml` và chạy `--checkpoint thresholds`.
-> 4. Giữ `day27_holdout_seq05.zip` nguyên trong Downloads.
+## Hải · P1 · Script và Git
 
----
+- Seq01 đã nạp task114/job103:20frame/60ảnh camera/10track/200cuboid; không tạo trùng task.
+- T1 đã ghi nhận từ Hải: track1 cam01/05 trùng,cam03 chưa rõ; track7 cả3camera trùng,LiDAR lệch ở Top/Side. Phân nhóm đỗ/chạy dựa tốc độ nhãn và được ghi rõ nguồn.
+- Checkpoint team/thresholds đã đạt. Tái sử dụng8cờ đã có để kiểm thực tế; không ghi đè bằng cách chạy lại fusion_checks.
+- Sau xác nhận cờ, cập nhật checked/correct dựa trên audit thật và chạy checkpoint flags.
 
-## Prompt cho Nguyễn Nhật Hạ · P3 QC
+## Dương · P2 · Guideline và ngưỡng
 
-> Hạ ơi, phần QC của bạn:
->
-> 1. **Ngay bây giờ (không cần CVAT):** đọc `ket-qua/qc_evidence_status.csv` (8 nghi vấn E01–E08 có số đo) và `ket-qua/qc6.csv` (12 dòng đang `chua_kiem`/Hold). Góp ý: thứ tự ưu tiên xem E01–E08, và với mỗi nghi vấn thì mở camera/frame nào là đủ để kết luận. Gửi lại danh sách ưu tiên.
-> 2. Đọc tóm tắt số đo calib vs đồng bộ: seq01/cam03 frame 8–19 xe đỗ ~19 px, xe chạy 19–22 px (lệch như nhau → nghi calibration, `SNS`); seq03/cam05 frame 0–9 xe đỗ 1,5–3,5 px, xe chạy 8,8–15,5 px (xe chạy lệch hơn → nghi đồng bộ, `SNS`/`PRC`). Đây là số đo, **chưa** phải kết luận. Bạn đồng ý dùng cách so này cho `check_report.md` không?
-> 3. **Sau T3:** nhóm xem cờ trên CVAT; bạn chốt `qc6.csv` và `decision.md` theo đơn vị nhỏ nhất (camera từ frame F / một track / cả sequence). Mọi Hold/Rework cần `condition`. Chỉ đổi `chua_kiem` khi có người thật đã xem.
-> 4. Tự điền báo cáo cá nhân `report/team/2A202603325_NguyenNhatHa.md` và 3 câu Exit ticket (không nhờ AI trả lời).
+- Ngưỡng đã được duyệt tại bc9bb04, có lý do và xác nhận trong threshold_proposals.csv; không cần duyệt lại hoặc chép lại.
+- Đối chiếu trường hợp đúng/sai với guideline. Phân biệt residual quy đổi với góc calibration vật lý; tốc độ từ nhãn là proxy.
+- Giữ calib_deg=0.5; chưa thay ngưỡng hoặc khóa khi chưa hoàn tất T1–T3.
 
----
+## Hạ · P3 · QC
 
-## Prompt cho Lê Trần Phi Hùng · P4 Nhật ký + Điều phối
+- Dùng review_plan.csv để chuẩn bị kiểm8cờ hiện có; đây là kế hoạch, chưa phải nhật ký quan sát.
+- Với mỗi luật, kiểm≥3cờ hoặc tất cả nếu ít hơn. Ghi đúng/sai và căn cứ; chưa kết luận thì tiếp tục Hold.
+- Chỉ xác nhận LBL/MDL/SNS/PRC khi có bằng chứng; không coi seq02 sạch vì0cờ, hoặc0điểm là bằng chứng chắc chắn box ma.
+- Thu hẹp quyết định theo camera/track/đoạn nhỏ nhất có bằng chứng trong qc6.csv và decision.md.
 
-> Hùng ơi, bạn giữ sổ audit duy nhất và giờ:
->
-> 1. **Quỹ ảnh:** tối đa 30 lượt cả nhóm, 10 lượt/sequence, 3 lượt/track. Mỗi lượt mở ảnh (seq, frame, camera mới) = một dòng `ket-qua/audit_log.csv`: `seq,frame,track_id,cam,reviewer,reason,finding`, `reviewer` dùng bí danh P1–P4. Chỉ ghi khi người xem báo lại; không ghi trước.
-> 2. **Mẫu tin nhắn để thành viên báo lượt xem:** `seq03 | frame 6 | track 2 | cam05 | P3 | lý do: yaw 180° frame 6 | thấy: ...`.
-> 3. **Giờ:** phút 15 xong T1, phút 40 xong ngưỡng, phút 80 khóa (`--checkpoint flags` qua rồi mới tag `lock-d27`, tag do lead tạo khi nhóm đồng ý), phút 135 khóa bài.
-> 4. **Slide:** dựa `ket-qua/present_outline.md`, làm `present.pdf` cuối 5 slide, mỗi kết luận một con số trỏ về tệp trong `ket-qua/`. Không dán ảnh dữ liệu hay ảnh CVAT. `present_draft.pdf` chỉ là nháp.
-> 5. Tự điền báo cáo cá nhân `report/team/2A202603353_LeTranPhiHung.md` và 3 câu Exit ticket.
+## Hùng · P4 · Nhật ký và điều phối
 
----
+- Giữ audit_log.csv duy nhất: quỹ30toàn nhóm,10/sequence,3/track; mỗi lượt có track_id,reason,finding,reviewer.
+- Ghi kết quả thực tế được báo lại; không điền sẵn finding hoặc reviewer cho lượt chưa thực hiện.
+- Hoàn thiện bảng precision đúng/đã xem sau QC. Chốt5slide cuối từ present_outline.md khi đủ bằng chứng, xuất present.pdf.
+- Đối chiếu submission_inventory.csv; theo dõi báo cáo cá nhân/Exit ticket và việc tự nộp LMS của từng người.
 
-## Prompt cho agent (máy Dương) sau khi có xác nhận
+## Thứ tự tiếp tục
 
-> Tiếp tục Day 27 NHOM47 trên máy Dương. Đọc `PROMPT_PHAN_CONG.md`, `HANDOFF_DUONG.md`, `ket-qua/technical_activity.csv`. Dùng `.venv\Scripts\python.exe`, dữ liệu ở `data/`, ZIP ở `../d27-cvat/`.
-> Đầu vào con người đã có: [dán: phiên bản CVAT/quyết định coach, quan sát T1 của Hải, duyệt ngưỡng của Dương, danh sách lượt xem].
-> Việc: (1) nếu Dương đã duyệt, chép ngưỡng sang `ket-qua/thresholds.yaml`, chạy `labkit --checkpoint thresholds`; (2) khi T1 đã ghi và thresholds qua, chạy `fusion_checks_l2.py` cho 01–04 ra `ket-qua/flags_0N.csv` và đề xuất danh sách cờ cần xem trong quỹ 30/10/3; (3) khi có lượt xem thật, điền `checked/correct`, precision `đúng/đã xem` vào `check_report.md`; (4) chạy `--checkpoint flags`.
-> Không mở `day27_holdout_seq05.zip`, không tạo tag, không commit/push, không ghi lên CVAT nếu chưa được cho phép trong phiên. Không đưa ảnh vào AI, không bịa quan sát.
+T1 thật → checkpoint team → checkpoint thresholds → kiểm cờ/audit → checkpoint flags → xem xét điều kiện khóa → holdout một lần khi đủ quyền → QC/báo cáo/PDF cuối → checkpoint submit → nộp LMS.
+
+Hiện dừng ở xác nhận cờ/audit T3; checker flags mới đạt cấu trúc. Không tạo tag, commit/push hoặc mở holdout trong phiên chuẩn bị này. Không thay hệ thống hay dữ liệu Day26/Build Phase. [Checklist và lệnh](ket-qua/manual_checklist.md).

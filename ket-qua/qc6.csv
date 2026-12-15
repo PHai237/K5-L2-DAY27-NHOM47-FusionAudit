@@ -1,13 +1,13 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
-sequence_01,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_01,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_01,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_02,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_02,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_02,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_03,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_03,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_03,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_04,cam01,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_04,cam03,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
-sequence_04,cam05,,chua_kiem,,,,Hold,"Chưa quan sát CVAT; hoàn tất T1, duyệt ngưỡng T2, kiểm cờ T3 và ghi bằng chứng thật trước khi mở lại"
+sequence_01,cam01,,chua_kiem,,,,Hold,"T1 đã có mẫu frame0; chưa kiểm toàn camera. Track3/10–19 có đề nghị Rework LBL riêng, không quy thành lỗi camera."
+sequence_01,cam03,,chua_kiem,,,,Hold,Track2/8 frame8 báo trùng nhưng residual proxy cao; giải quyết bất đồng lớp chiếu/proxy trước khi xác nhận calibration.
+sequence_01,cam05,,chua_kiem,,,,Hold,T1 có mẫu frame0; chưa kiểm toàn camera. Không suy Release từ vài track.
+sequence_02,cam01,,chua_kiem,,,,Hold,Chưa có quan sát camera này trong QC hiện tại; kiểm bằng chứng trước Release hoặc quy nguyên nhân.
+sequence_02,cam03,,chua_kiem,,,,Hold,Chưa có quan sát camera này trong QC hiện tại; kiểm bằng chứng trước Release hoặc quy nguyên nhân.
+sequence_02,cam05,,chua_kiem,,,,Hold,Chưa có quan sát camera này trong QC hiện tại; kiểm bằng chứng trước Release hoặc quy nguyên nhân.
+sequence_03,cam01,,chua_kiem,,,,Hold,Hải không thấy đảo đầu–đuôi track2 ở5→6; nhãn có yaw180độ. Đối chiếu hướng nhãn/đối xứng trước kết luận; không mở thêm ảnh seq03.
+sequence_03,cam03,,chua_kiem,,,,Hold,Chưa có quan sát camera này trong QC hiện tại; kiểm bằng chứng trước Release hoặc quy nguyên nhân.
+sequence_03,cam05,,chua_kiem,,,,Hold,"Mẫu viền track1/8 trùng0/10 còn bất đồng proxy sync. Track4/6 có đứt quãng tọa độ nhãn xác nhận bằng số liệu tại11→12; đề nghị Rework riêng track, không gán lỗi cả camera. Chưa Release toàn camera."
+sequence_04,cam01,,chua_kiem,,,,Hold,"Track90 frame4/11 có box không có điểm mây; no_support đúng ở mẫu, chưa xác nhận ghost/FOV/che khuất hoặc LBL/MDL."
+sequence_04,cam03,,chua_kiem,,,,Hold,Chưa có quan sát camera này trong QC hiện tại; kiểm bằng chứng trước Release hoặc quy nguyên nhân.
+sequence_04,cam05,,chua_kiem,,,,Hold,"Hải xác nhận track5 quá dài tại0; đề nghị Rework nhãn riêng track5/0–19 (LBL), khoảng từ metadata. Camera vẫn Hold vì chưa kiểm toàn camera/phê duyệt nhóm."

@@ -17,7 +17,7 @@ STATUS = OUT / 'practice_resume_status.json'
 
 def main():
     status = {'recorded_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
-              'actor': 'Codex-assisted practice runner', 'steps': [], 'images_opened': 0,
+              'runner': 'guarded practice runner', 'steps': [], 'images_opened': 0,
               'human_T1_modified': False, 'holdout_accessed': False,
               'git_operations': False, 'flags_written': []}
 

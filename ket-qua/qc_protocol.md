@@ -1,32 +1,20 @@
-# Quy trình QC · vai Hạ · bản Codex hỗ trợ
+# Quy trình QC · Hạ phụ trách
 
-Hạ/nhóm chưa xác nhận kết luận. `qc6.csv` chuẩn bị 12 camera×sequence practice: `chua_kiem`, Hold, có điều kiện mở lại. Đây là trạng thái quản lý chờ kiểm, không xác nhận camera hỏng, không coi T5 hoàn tất. Không thêm sequence 05. Số confirmed/false để trống vì chưa chạy T3 hoặc xác nhận bằng mắt; không điền 0 giả.
+Đã kiểm 41 track/808 bản ghi practice. Cả 8 cờ đã được xem mẫu: 5 cờ xác nhận đúng và 3 cờ giữ Hold (calibration, sync, yaw). Audit giữ 21/30 lượt: seq01=8, seq03=10, seq04=3; tối đa 3/track. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ nhãn và phép đối chiếu chéo; không ghi thành quan sát đổi ID của Hải. Chưa có cờ sai chắc chắn, chưa khóa hoặc chạy holdout.
 
-## Mã nguyên nhân theo đề
+QC6 có 12 dòng camera×sequence practice, vẫn `chua_kiem/Hold` ở phạm vi toàn camera với điều kiện mở lại riêng. Đây là mức độ bao phủ kiểm tra, không khẳng định mọi camera hỏng. Cờ ở cấp track không được nhân vào cả ba camera; vì vậy số cờ và nguyên nhân camera còn trống khi chưa được xác nhận.
 
-| Mã | Dùng khi đã có bằng chứng | Chưa đủ để suy ra mã |
+| Mã | Dùng khi có bằng chứng | Giới hạn |
 | --- | --- | --- |
-| LBL | Nhãn cuboid/ID sai vị trí, kích thước, hướng hoặc vật; ghost chấp nhận LBL/MDL | CV/yaw/vận tốc lớn chỉ là gợi ý |
-| MDL | Box ma tiền gán mô hình hoặc trường hợp ghost đề chấp nhận MDL | Không quy mọi lệch hình chiếu thành detector sai; detection 2D trong kit là mô phỏng |
-| SNS | Calibration lệch; sync cũng chấp nhận SNS | Cần so xe đỗ/chạy, ảnh và điểm để tách lỗi nhãn khỏi sensor |
-| PRC | Sync do xử lý/quy trình; thiếu calibration, nối track qua khoảng mất dữ liệu hoặc quy trình có bằng chứng | Chưa quan sát không tự chứng minh dữ liệu có lỗi PRC |
+| LBL | Kích thước, hướng, ID hoặc nhãn cuboid sai; ghost cũng chấp nhận LBL | Không xác nhận hướng vật từ cuboid đối xứng hoặc riêng số yaw lớn |
+| MDL | Box ma tiền gán nhãn; rubric chấp nhận LBL/MDL cho ghost | Thiếu điểm chưa tự chứng minh ghost hoặc mô hình là nguồn lỗi |
+| SNS | Calibration hoặc đồng bộ có bằng chứng | Cần tách phép chiếu ảnh, độ ôm điểm và proxy residual |
+| PRC | Lỗi đồng bộ/quy trình có bằng chứng | Không gán chỉ vì dữ liệu chưa được kiểm |
 
-Calibration thường SNS; sync SNS/PRC; ghost LBL/MDL; lỗi cuboid/ID khác LBL theo RUBRIC. Không có gold và không suy bản sạch từ nguồn khác.
+Release chỉ khi đủ bằng chứng cho đúng đơn vị. Hold khi chưa rõ hoặc chưa kiểm đủ, có điều kiện cụ thể. Rework khi lỗi được xác nhận, giới hạn đúng camera/track/đoạn và có điều kiện kiểm lại. Các đề nghị Rework hiện tại chưa có phê duyệt nhóm hoặc thay đổi nhãn.
 
-## Release / Hold / Rework
+Năm cờ được xác nhận gồm hai lỗi kích thước theo quan sát Hải và số nhãn, thiếu điểm track90 tại mẫu4/11 và metadata, hai đứt quãng quỹ đạo theo ID ở bước11→12 từ đối chiếu tọa độ. IDswap là suy luận số liệu, không phải lời Hải đã nhìn thấy đổi chỗ. Nhận xét âm tính/trùng của Hải được giữ nguyên.
 
-- Release: số đo trong ngưỡng đã duyệt, mẫu kiểm thực tế không thấy lỗi và đủ bằng chứng đúng đơn vị. Không Release chỉ vì file cờ rỗng.
-- Hold: dấu hiệu chưa rõ hoặc chưa kiểm; ghi rõ cần kiểm gì. `chua_kiem` để root cause trống. Hold hiện tại chỉ thể hiện thiếu xác nhận.
-- Rework: lỗi đã xác nhận, chỉ đúng camera/track/đoạn nhỏ nhất, có mã gốc và điều kiện kiểm lại. Không chọn từ bất thường số học đơn lẻ.
+Ba cờ calibration/sync/yaw giữ Hold. Không đổi ngưỡng để ép khớp, không tạo cờ sai cho slide. Đã xem tất cả cờ của mỗi luật vì số cờ dưới3; chưa công bố precision hoàn chỉnh hoặc recall. Precision riêng implied_speed2/2; ba loại đã chốt còn lại mỗi loại1/1.
 
-Không nhân lỗi một track thành lỗi cả ba camera; lỗi cam03 từ một frame không đồng nghĩa cả sequence hỏng. QC6 là bảng camera×sequence, chi tiết phạm vi ghi decision/evidence.
-
-## Kết quả tự động và phần bắt buộc quan sát
-
-`qc_evidence_status.csv` có 8 mục đo thật, tất cả manual pending. `practice_camera_frame.csv` có 240 dòng, `practice_track_evidence.csv` có 41 dòng; chưa phải cờ confirmed.
-
-Sau T1 và nhóm duyệt T2, chạy T3. Với mỗi luật xem ≥3 cờ hoặc tất cả nếu ít hơn trong quỹ 30/10/3. Chỉ điền checked/correct sau quan sát thật; Hùng giữ sổ duy nhất. Precision ghi đúng/đã xem; chưa xem thì ghi chưa đo, không 0% hoặc 0/0.
-
-Mỗi cờ confirmed phải trỏ audit thật; mỗi kết luận trỏ cờ/số liệu; root cause khớp bằng chứng; mọi Hold/Rework có điều kiện. Chưa kiểm giữ `chua_kiem`; số cờ để trống. Giữ riêng đề xuất threshold và file áp dụng.
-
-Header QC6 giữ đúng template. Kiểm cấu trúc riêng bằng `check_qc6` của labkit không phải qua submit. T1 còn thiếu quan sát, T2 chưa duyệt, T3 chưa chạy, T4 bị khóa; báo cáo cá nhân và PDF cuối chưa hoàn tất.
+Phụ trách nhật ký là Hùng; người trực tiếp cung cấp quan sát hiện có là Hải/P1. Không thêm lượt do câu trả lời bổ sung; 6 LiDAR-only để cam trống,2camera-only và13cảhai. T1/frame0 miễn quỹ ghi riêng. Không tự điền câu trả lời cá nhân, ghi phê duyệt của Hạ/cả nhóm, mở holdout hoặc tạo tag/commit/push.

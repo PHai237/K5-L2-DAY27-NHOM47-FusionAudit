@@ -1,0 +1,131 @@
+{
+  "recorded_at": "2026-12-15T16:32:30+07:00",
+  "source": "actual_human_text_in_chat",
+  "reviewer": "P1",
+  "reviewer_name": "Phạm Hải",
+  "sequence": "sequence_01",
+  "task_id": 114,
+  "job_id": 103,
+  "raw_report": "track 2 frame 7 sang 8 thì frame 7 đang điểm mây bị lòi ra trên top, sang frame 8 thì lại vô box rồi, track 8 thì top side frame 7 đang lòi điểm mây, sang frame 8 thì side vẫn còn chút và top cũng đang đi vô box, không bị lòi ra quá nhiều nữa, track 3 thì frame 9 top front đang lòi ra nhiều, frame 10 tự dưng chui vô hết, nhưng vô hết là do box bị to quá cỡ, tức là frame 9 đang ôm sát mà frame 10 lại nhảy length cao quá",
+  "modality_confirmation": "Chỉ xem LiDAR Top/Side/Front",
+  "camera_images_reported_viewed": false,
+  "observations": [
+    {
+      "frame": 7,
+      "track_id": 2,
+      "view": "Top",
+      "finding": "Frame7: điểm mây lòi trên Top theo Hải."
+    },
+    {
+      "frame": 8,
+      "track_id": 2,
+      "view": "Top",
+      "finding": "Frame8: Hải thấy các điểm đã vào box ở Top; chưa có đo số điểm ngoài biên."
+    },
+    {
+      "frame": 7,
+      "track_id": 8,
+      "view": "Top/Side",
+      "finding": "Frame7: điểm mây lòi ở Top và Side theo Hải."
+    },
+    {
+      "frame": 8,
+      "track_id": 8,
+      "view": "Top/Side",
+      "finding": "Frame8: Side còn lòi chút, Top đi vào box và lòi ít hơn theo Hải."
+    },
+    {
+      "frame": 9,
+      "track_id": 3,
+      "view": "Top/Front",
+      "finding": "Frame9: điểm mây lòi nhiều ở Top/Front; Hải nhận xét box đang ôm sát."
+    },
+    {
+      "frame": 10,
+      "track_id": 3,
+      "view": "Top/Front",
+      "finding": "Frame10: Hải thấy điểm lọt vào do box quá lớn, length tăng đột ngột so frame9."
+    }
+  ],
+  "numeric_label_checks": [
+    {
+      "track_id": 2,
+      "frame_from": 7,
+      "frame_to": 8,
+      "dimensions_before": {
+        "l": 4.29055327433172,
+        "w": 1.8317230805825786,
+        "h": 1.5887713677176556
+      },
+      "dimensions_after": {
+        "l": 4.29055327433172,
+        "w": 1.8317230805825786,
+        "h": 1.5887713677176556
+      },
+      "relative_change": {
+        "l": 0.0,
+        "w": 0.0,
+        "h": 0.0
+      }
+    },
+    {
+      "track_id": 8,
+      "frame_from": 7,
+      "frame_to": 8,
+      "dimensions_before": {
+        "l": 4.237432913454224,
+        "w": 1.8186019633592252,
+        "h": 1.4874859564126004
+      },
+      "dimensions_after": {
+        "l": 4.237432913454224,
+        "w": 1.8186019633592252,
+        "h": 1.4874859564126004
+      },
+      "relative_change": {
+        "l": 0.0,
+        "w": 0.0,
+        "h": 0.0
+      }
+    },
+    {
+      "track_id": 3,
+      "frame_from": 9,
+      "frame_to": 10,
+      "dimensions_before": {
+        "l": 4.351686808834631,
+        "w": 1.9244540391527305,
+        "h": 1.5375406550525186
+      },
+      "dimensions_after": {
+        "l": 5.439608511043289,
+        "w": 1.9244540391527305,
+        "h": 1.5375406550525186
+      },
+      "relative_change": {
+        "l": 0.25,
+        "w": 0.0,
+        "h": 0.0
+      }
+    }
+  ],
+  "track3_dims_constant_after_step_frames": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "inference": {
+    "size_drift": "confirmed_true_at_frame10_using_human_LiDAR_observation_and_original_label_dimensions",
+    "size_drift_flag_interval": "10-19 from original labels/checker; human observed9/10 only",
+    "calib_step": "pending_camera_projection_review; LiDAR observations alone do not confirm it",
+    "root_cause_for_size_drift": "LBL per original rubric; no claim about who originally created the label"
+  },
+  "conservative_budget_policy": "All6actual LiDAR track-frame reviews entered in audit; cam empty because no camera image was reported viewed; counted conservatively against30/10/3."
+}

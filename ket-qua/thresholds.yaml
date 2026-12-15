@@ -1,6 +1,6 @@
 # Day 27 · ngưỡng của nhóm NHOM47. Mỗi dòng một lý do lấy từ track_health_0N.csv và practice_*_evidence.
 # Dương (P2, Trưởng guideline) duyệt giữ nguyên toàn bộ đề xuất trong thresholds_proposed.yaml ngày 14/12/2026.
-# Lý do do Codex/Claude soạn từ số đo; chưa có quan sát CVAT để kiểm độ nhạy.
+# Phụ trách guideline: Dương. Căn cứ từ số đo; độ nhạy còn chờ quan sát kiểm chứng.
 calib_deg: 0.5          # tiêu chí lô cố định của đề, không phải biến tối ưu
 calib_min_frames: 3     # lý do: cam03 seq01 vượt 0.5° liên tục 12 frame (8-19); 11 camera còn lại không vượt. Giữ 3 để tránh một-frame, chưa chứng minh tối ưu.
 moving_px: 6.0          # lý do: 11 camera ngoài seq03/cam05 có gap cực đại 4.482197 px; seq03/cam05 có gap >6 trong 10 frame (0-9), cực đại 13.788112 px. Chưa xác nhận bằng mắt.

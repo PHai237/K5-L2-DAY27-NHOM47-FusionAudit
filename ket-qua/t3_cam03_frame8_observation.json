@@ -1,0 +1,64 @@
+{
+  "recorded_at": "2026-12-15T16:42:23+07:00",
+  "source": "actual_human_text_in_chat",
+  "reviewer": "P1",
+  "reviewer_name": "Phạm Hải",
+  "task_id": 114,
+  "job_id": 103,
+  "seq": "sequence_01",
+  "frame": 8,
+  "cam": "cam03",
+  "raw_report": "cả 2 track cam 3 frame 8 trùng hết nhé",
+  "observations": [
+    {
+      "track_id": 2,
+      "finding": "trùng"
+    },
+    {
+      "track_id": 8,
+      "finding": "trùng"
+    }
+  ],
+  "numeric_residuals_against_simulated_detections": [
+    {
+      "frame": 7,
+      "cam": "cam03",
+      "track_id": 2,
+      "px": 0.7938528221128336,
+      "moving": false
+    },
+    {
+      "frame": 7,
+      "cam": "cam03",
+      "track_id": 8,
+      "px": 3.837003409246802,
+      "moving": true
+    },
+    {
+      "frame": 8,
+      "cam": "cam03",
+      "track_id": 2,
+      "px": 15.786599691258028,
+      "moving": false
+    },
+    {
+      "frame": 8,
+      "cam": "cam03",
+      "track_id": 8,
+      "px": 18.302155325121007,
+      "moving": true
+    }
+  ],
+  "numeric_residual_is_not_human_pixel_measurement": true,
+  "frame8_zip_sidecar_matches_source": true,
+  "sampled_flag_review": {
+    "rule": "calib_step",
+    "checked": "yes",
+    "correct": "",
+    "scope": "human sampled frame8 only, tracks2/8 aligned; not a verdict for the entire8-19 interval",
+    "reason_unresolved": "Image alignment report does not corroborate elevated simulated-detection residual; calibration/UI overlay and proxy interpretation not independently resolved"
+  },
+  "threshold_changed": false,
+  "original_logic_changed": false,
+  "root_cause_confirmed": false
+}

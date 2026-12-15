@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-12-15T17:50:47+07:00",
+  "source": "original_practice_JSON_and_original_geometry_functions",
+  "input_sha256": {
+    "ket-qua\\thresholds.yaml": "ada78680cf2fd811286013995d2d5b8b1c1979c4884b88d3267f1eec6988e23a",
+    "data\\sequence_01\\labels.json": "76ee13ec786a760636135e8383c3806d910544bf28ea73ea466a73a79039bf33",
+    "data\\sequence_01\\calib_log.json": "c33d448e2673c381aaf7913925aba394a6e2bfda7e1500fcaa7c9bbd1b627996",
+    "data\\sequence_01\\detections_2d.json": "ef9f4cbdddfc8f1d72172fc90d8440f4c1034b80e0726327fcf856fd10b413d9",
+    "data\\sequence_03\\labels.json": "945e34f158a726cb9b7bc92c512d7055b56f27e776ba48fa08a4e55fa2cb3737",
+    "data\\sequence_03\\calib_log.json": "57bd4f492dd580974fdd4bcabef507314d6b643928d9f1eb2d12dd6ef7820d17",
+    "data\\sequence_03\\detections_2d.json": "14bd621bcc764f4ad2bc859a1daf8f5f87129fc87898b3da8d498ef14965e24a",
+    "data\\sequence_04\\labels.json": "b7d150d7eaf4f4b0fa6f709744f501fd14211762c1d0b384274275c26d310a7d",
+    "data\\sequence_04\\calib_log.json": "57bd4f492dd580974fdd4bcabef507314d6b643928d9f1eb2d12dd6ef7820d17",
+    "data\\sequence_04\\detections_2d.json": "173f4d051bb29dace7428a5580029f261b2c895da15da946da526caf9b7964d9",
+    "ket-qua\\track_health_01.csv": "1b3aba38491fa3315dd820fb4cd9f60a3f405b7c403fa7268c213800b2ceddf3",
+    "ket-qua\\flags_01.csv": "fc7125b2e52e80bd30d147fb39c324bb8262ff5c5a8145505da388efa333203f",
+    "ket-qua\\track_health_02.csv": "c775162368e888e854eed7ebbb22312961486692fa080578a363cf9466e80162",
+    "ket-qua\\flags_02.csv": "850e7e2083271b0eae65179d1399bd57a44866015320e0456cc7c93e762a67ce",
+    "ket-qua\\track_health_03.csv": "d7c7232bd87d4756376049214c9b09be38b7770792b14b57239adfc85921fa96",
+    "ket-qua\\flags_03.csv": "4cee7013ea14e840388f91619fa75f0a8110e0f81f74d2c03c5a9b9bd82d7611",
+    "ket-qua\\track_health_04.csv": "eb6daf7fd48252c0253a9f477314b7125e399704f2c1656481218ebbb1ce8e7c",
+    "ket-qua\\flags_04.csv": "e74aa971d799fd8ba1334d435d3f2552bfc9afbcc5b54cd17c52861b9bfd9a68",
+    "ket-qua\\audit_log.csv": "71dca0778bd5e9307bca5c1938e59b71e7eab6a00d58a53ec8ee38fd887c7f4f",
+    "ket-qua\\qc6.csv": "4447332e54676a1c26ae3a38650ca650677c58bf4796659096b81ad2a7d311d0"
+  },
+  "numeric_rows": 30,
+  "cases": {
+    "yaw_symmetry": 2,
+    "label_continuity": 10,
+    "projection_proxy": 16,
+    "confirmed_length": 2
+  },
+  "source_code_changed": false,
+  "flags_changed": false,
+  "thresholds_changed": false,
+  "images_requested": 0,
+  "point_cloud_files_read": 0,
+  "holdout_accessed": false,
+  "CVAT_or_Docker_changes": false,
+  "limitations": [
+    "A pi yaw change preserves an unmarked cuboid corner set; appearance alone can hide heading changes.",
+    "Cross association is a pairwise hypothesis, not gold identity or a human observation.",
+    "Residuals compare projected labels with simulated JSON detections, not pixels measured from images.",
+    "Negative sample findings are preserved; no correct=yes/no or root cause is inferred here."
+  ]
+}

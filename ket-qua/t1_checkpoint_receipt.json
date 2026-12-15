@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-12-15T16:21:47+07:00",
+  "setup": {
+    "exit_code": 0,
+    "output": "Sẵn sàng."
+  },
+  "checkpoints": {
+    "team": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc team. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "thresholds": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc thresholds. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "flags": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc flags. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "submit": {
+      "exit_code": 1,
+      "output": "✗ thiếu hoặc trống flags_holdout.csv\n✗ thiếu hoặc trống present.pdf\n✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+    }
+  },
+  "T1_observation_recorded": true,
+  "T1_limitations": [
+    "Track1/cam03 remains unclear by human report",
+    "Motion not established by still-frame observation",
+    "Magnitude/cause of LiDAR discrepancy not established"
+  ],
+  "T2_thresholds_approved_and_structure_pass": true,
+  "T3_structure_pass_only": true,
+  "T3_human_flag_review_complete": false,
+  "existing_flag_counts": {
+    "01": 2,
+    "02": 0,
+    "03": 4,
+    "04": 2
+  },
+  "T3_flag_results_overwritten": false,
+  "flags_checked_or_correct_changed": false,
+  "audit_counted_rows_added": 0,
+  "QC6_changed": false,
+  "holdout_accessed": false,
+  "lock_created": false,
+  "git_commit_or_push": false,
+  "parsed_team_mssvs": [
+    "2A202604047",
+    "2A202603332",
+    "2A202603325",
+    "2A202603353"
+  ]
+}

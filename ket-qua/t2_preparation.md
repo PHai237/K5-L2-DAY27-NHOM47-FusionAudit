@@ -2,7 +2,7 @@
 
 Snapshot phân tích từ health CSV. Phép đo bổ sung từ nhãn/PCD và residual camera×frame ở `practice_*.csv`, lý do proposal riêng ở [guideline.md](guideline.md). Các mục “cần đo thêm” bên dưới nêu giới hạn của bảng health, không phủ nhận phép đo bổ sung; vẫn chưa có ngưỡng được nhóm xác nhận.
 
-Ngày 14/12/2026. Hải chạy script; Dương giữ guideline; Hạ QC; Hùng giữ nhật ký kiêm điều phối. AI trên mã/số liệu đã được người dùng xác nhận coach cho phép trong hội thoại trước. Không đưa ảnh vào AI, không ghi quan sát thay nhóm.
+Ngày 14/12/2026. Hải chạy script; Dương giữ guideline; Hạ QC; Hùng giữ nhật ký kiêm điều phối. Căn cứ là số đo practice; xác nhận quan sát được ghi riêng.
 
 ## Kiểm chứng tổng số
 
@@ -51,7 +51,7 @@ Tiêu chí ghi chú mô tả: size_cv khác 0; yaw jump khác 0; chiều dài tr
 | 02 / 8 | residual trung vị 4.6 px | Lớn nhất seq02, không kết luận seq02 sạch hoặc lỗi |
 | 03 / 10 | residual trung vị 6.6 px | Lớn nhất seq03; chưa tách camera/đồng bộ/calibration |
 
-## Bằng chứng phục vụ lựa chọn threshold, chưa chọn giá trị
+## Bằng chứng ban đầu phục vụ lựa chọn threshold
 
 | Ngưỡng / cấu hình | Bằng chứng hiện có | Nhóm cần cân nhắc hoặc đo thêm |
 | --- | --- | --- |
@@ -75,6 +75,6 @@ Không có cờ được xác nhận nên chưa tính precision/recall, chưa g�
 .\.venv\Scripts\python.exe local/prepare_t2_tables.py
 ```
 
-Biên nhận `local/t2_tables_receipt.json` lưu kiểm đếm và SHA-256. Bốn health CSV đầu vào, thresholds, audit và QC giữ nguyên byte trước/sau phép tổng hợp. Chưa sinh `flags_01..04.csv`.
+Biên nhận `local/t2_tables_receipt.json` lưu kiểm đếm và SHA-256. Bốn health CSV đầu vào, thresholds, audit và QC giữ nguyên byte trước/sau phép tổng hợp. Phép tổng hợp này không sinh cờ; kết quả bộ kiểm hiện có8cờ ở flags_01..04.csv.
 
-T1 vẫn dừng ở quan sát thực tế, CVAT hiện API báo 2.83.0, thấp hơn yêu cầu đề ≥2.84.0. [Hướng dẫn import T1](cvat_import_T1.md) ghi đường dẫn có thật và thao tác con người. Không đánh dấu qua T1/T2, không chạy holdout hoặc tạo tag.
+CVAT hiện2.85.0, task114/job103 đã nạp. T1 đã được Hải ghi nhận cho track1/7; cam03 của track1 còn chưa rõ. Ngưỡng đã được Dương duyệt tại bc9bb04; các bảng dưới là căn cứ tại thời điểm chuẩn bị, số đo bổ sung ở guideline.md và practice_track_evidence.csv. [Hướng dẫn import T1](cvat_import_T1.md) ghi đường dẫn có thật và thao tác con người. T1 đã có ghi nhận người xem và team/thresholds đã đạt; các số đo riêng không thay bằng chứng quan sát. Holdout/tag còn chờ đúng điều kiện.

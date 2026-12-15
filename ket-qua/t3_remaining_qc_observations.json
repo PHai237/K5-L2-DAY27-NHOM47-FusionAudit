@@ -1,0 +1,200 @@
+{
+  "schema": "NHOM47-remaining-QC-v1",
+  "source": "human_local_text_form",
+  "reviewer": "P1",
+  "direct_observation_confirmed": true,
+  "recorded_at": "2026-12-15T17:25:28+07:00",
+  "observations": [
+    {
+      "plan_id": "V07",
+      "seq": "sequence_03",
+      "frame": 0,
+      "track_id": "1",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "track 1 đuôi xe có nhiều điểm vẫn đang nằm ngoài box của xe, cam 5 bắt được",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V08",
+      "seq": "sequence_03",
+      "frame": 10,
+      "track_id": "1",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "track 1 không ôm sát điểm mây ở đuôi xe, cam 5 bắt được xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V09",
+      "seq": "sequence_03",
+      "frame": 0,
+      "track_id": "8",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "bên trái xe của track 8 không ôm sát điểm mây, cam 5 có thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V10",
+      "seq": "sequence_03",
+      "frame": 10,
+      "track_id": "8",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "front xe chưa ôm hết điểm mây, cam 5 vẫn thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V11",
+      "seq": "sequence_03",
+      "frame": 5,
+      "track_id": "2",
+      "planned_cam": "cam01",
+      "actual_cam": "cam01",
+      "modality": "both",
+      "finding": "bên phải xe track 2 chưa ôm sát điểm mây, cam 1 có thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V12",
+      "seq": "sequence_03",
+      "frame": 6,
+      "track_id": "2",
+      "planned_cam": "cam01",
+      "actual_cam": "cam01",
+      "modality": "both",
+      "finding": "bên phải và nóc xe track 2 chưa ôm hết điểm may, cam 1 có thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V13",
+      "seq": "sequence_03",
+      "frame": 11,
+      "track_id": "4",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "đầu xe và bên phải xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V14",
+      "seq": "sequence_03",
+      "frame": 12,
+      "track_id": "4",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "đầu xe và bên trái xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V15",
+      "seq": "sequence_03",
+      "frame": 11,
+      "track_id": "6",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "đầu xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V16",
+      "seq": "sequence_03",
+      "frame": 12,
+      "track_id": "6",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "nóc xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe",
+      "task_id": 115,
+      "job_ids": [
+        104
+      ]
+    },
+    {
+      "plan_id": "V17",
+      "seq": "sequence_04",
+      "frame": 0,
+      "track_id": "5",
+      "planned_cam": "cam05",
+      "actual_cam": "cam05",
+      "modality": "both",
+      "finding": "đầu và nóc xe chưa ôm sát điểm mây, cam 5 có thấy xe",
+      "task_id": 116,
+      "job_ids": [
+        105
+      ]
+    },
+    {
+      "plan_id": "V18",
+      "seq": "sequence_04",
+      "frame": 4,
+      "track_id": "90",
+      "planned_cam": "cam01",
+      "actual_cam": "cam01",
+      "modality": "both",
+      "finding": "thấy box nhưng không có điểm mây nào, trên cam 1 có thấy box",
+      "task_id": 116,
+      "job_ids": [
+        105
+      ]
+    },
+    {
+      "plan_id": "V19",
+      "seq": "sequence_04",
+      "frame": 11,
+      "track_id": "90",
+      "planned_cam": "cam01",
+      "actual_cam": "cam01",
+      "modality": "both",
+      "finding": "thấy box nhưng không có điểm mây nào, trên cam 1 có thấy box",
+      "task_id": 116,
+      "job_ids": [
+        105
+      ]
+    }
+  ],
+  "automatically_applied_to_audit_or_flags": false,
+  "recorded_in_repository_at": "2026-12-15T17:29:12+07:00",
+  "source_receipt": "20261215-172528-f6ba0777.json",
+  "source_sha256": "0fc81c9e65e261b30b423d7b4dbbb51853c5c06bff90dbc958d376d5c82f6e6e",
+  "processing": "Recorded after user requested review; original finding strings preserved verbatim.",
+  "audit_rows_added": 13,
+  "no_support_correctness_scope": "Absence of supporting LiDAR points confirmed at frames4 and11; not a ghost or root-cause verdict for the whole interval.",
+  "other_five_flags": "Samples actually reviewed; reported box fit/visibility does not resolve projected alignment, yaw/ID change or excessive length.",
+  "new_images_requested_by_processing": 0
+}

@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-15T16:48:56+07:00",
+  "evidence_source": "Existing task114 related-file metadata; PostgreSQL transaction READ ONLY, rolled back",
+  "task_id": 114,
+  "job_id": 103,
+  "frame": 8,
+  "cam": "cam03",
+  "metadata_path": "000008/cam03.jpg",
+  "max_extrinsic_difference": 0.0,
+  "max_intrinsic_difference": 0.0,
+  "stored_calibration_matches_original_sidecar": true,
+  "database_writes": 0,
+  "images_read": 0,
+  "conclusion": "Rules out mismatched stored calibration for this image; does not verify active UI projection visibility or change human alignment report.",
+  "calibration_flag_correctness": "unresolved_Hold",
+  "source_logic_changed": false,
+  "holdout_accessed": false
+}

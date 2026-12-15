@@ -7,20 +7,31 @@
 body{font:16px/1.55 system-ui,sans-serif;background:#f3f5f8;color:#182536;margin:0}main{max-width:1000px;margin:24px auto;padding:0 20px 40px}section{background:white;border:1px solid #d8dfe8;border-radius:12px;padding:22px;margin:18px 0}h1,h2{line-height:1.25}h1{font-size:28px}h2{font-size:21px;margin-top:0}a{color:#0758b9}button,.button{display:inline-block;border:0;border-radius:7px;padding:11px 16px;background:#095bb7;color:white;font:inherit;text-decoration:none;cursor:pointer}label{display:block;font-weight:600;margin-top:16px}input[type=text],textarea,select{box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #a7b4c4;border-radius:6px;margin-top:5px}textarea{min-height:100px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}.note{color:#4b586a;font-size:14px}.status{padding:10px;background:#eaf1fa}pre{white-space:pre-wrap;word-break:break-word}button.secondary{background:#47576a;margin-left:8px}li{margin:8px 0}@media(max-width:650px){.row{grid-template-columns:1fr}}
 </style>
 <main>
-<h1>NHOM47 · Bạn quan sát, Codex tổng hợp báo cáo</h1>
-<p><strong>T1: sequence 01 · task 114 · job 103 · frame 0.</strong> Task đã có 10 track/200 cuboid, không cần import lại.</p>
+<h1>NHOM47 · Phiếu ghi nhận T1</h1>
+<p><strong>T1 đã ghi nhận từ Hải qua nội dung chữ trong phiên.</strong> Sequence01 · task114/job103 · frame0. Không cần nhập lại phiếu hoặc import task. Kết quả hiện tại lưu trong TEAM.md và ket-qua/t1_observation.json.</p><p class="note">Track1: cam01 trùng,cam03 chưa rõ,cam05 trùng. Track7: LiDAR lệch ở Top/Side; cả3camera trùng. Hai nhóm tốc độ lấy từ nhãn, không phải quan sát chuyển động từ ảnh tĩnh. Các cờ T3 vẫn chưa được xác nhận.</p>
 <p class="note">Đây là gói practice mô phỏng (synthetic kit), không phải cảnh xe quay ngoài đường. Vẫn so điểm LiDAR, cuboid và hình xe trong ảnh mô phỏng. Ảnh PandaSet có xe thật trong README là minh họa riêng.</p>
+<p class="note">Ghi chú từ phép đo: track1/frame0 nằm ngoài trường nhìn cam03, nên không tìm thấy xe đó ở camera này là hợp lý. Các khối màu không có chi tiết đầu–đuôi; nếu chưa xác định hướng thì ghi chưa rõ. Xem phân tích số liệu ở <code>ket-qua/practice_review.md</code>.</p>
+<p class="note"><strong>Một frame tĩnh không đủ xác định xe đang đỗ hay chạy.</strong> Tốc độ trung vị suy từ chuỗi nhãn seq01: track1–6 khoảng0,36–0,58m/s; track7–10 khoảng6,77–13,36m/s. Đây chỉ là gợi ý từ số liệu, không phải xác nhận chuyển động bằng mắt. Chưa xác định được thì ghi rõ ở phần chữ bên dưới, không đoán ID hoặc tự mở thêm frame ngoài kế hoạch ngân sách.</p>
+<p class="note"><strong>Ghi nhận đã nhận từ Hải:</strong> tại frame0 có điểm mây nằm ngoài cuboid ở nóc và các cạnh xe; mô tả cả10xe chưa được hộp bao hết điểm. Đã có nhận xét riêng từng camera cho track1/7 như trên; chưa đo mức vượt hoặc xác nhận nguyên nhân lỗi. Nội dung này đã ghi riêng trong <code>ket-qua/t1_partial_observation.md</code>, không tự điền thành nhận xét camera.</p>
 <a class="button" href="http://localhost:8080/tasks/114/jobs/103?frame=0" target="cvatD27" rel="noopener">Mở CVAT tại frame 0</a>
 <section>
 <h2>Chuẩn bị khung xem trong CVAT</h2>
+<p><strong>T1 có hai phép so khác nhau, cần cả LiDAR và ảnh camera:</strong></p>
+<ol>
+<li><strong>Ở khung LiDAR 3D và các góc Front/Side/Top:</strong> so cuboid với cụm điểm của đối tượng. Xem nóc/cạnh/đáy có bị cắt hoặc hộp quá rộng không. Đây là nơi kiểm nhận xét điểm nằm ngoài hộp của bạn.</li>
+<li><strong>Ở ảnh cam01/cam03/cam05:</strong> so viền cuboid do CVAT chiếu lên với khối màu mô phỏng đã có trong JPG. Đây chỉ là kiểm vị trí hình chiếu trên ảnh, không phải kiểm độ ôm điểm hay chiều sâu3D. Không tìm điểm LiDAR trong ảnh này.</li>
+</ol>
+<p class="note">Căn cứ: <code>ngay-27/lab-27.md</code>, mục T1; <code>README.md</code>, phần “Hộp trên ảnh đến từ đâu”. Khi cuboid khớp LiDAR mà viền chiếu lệch đối tượng trên ảnh, cần kiểm calibration/đồng bộ; không vội kéo cuboid cho vừa ảnh.</p>
+<p><strong>Phân biệt khung:</strong> các góc Front/Side/Top chỉ có điểm và hộp là góc nhìn LiDAR, không phải ảnh cam01/cam03/cam05. Ảnh context camera cần được thêm bằng nút bên dưới và chọn đúng tên JPG. Ảnh practice có nền đường/trời với khối màu mô phỏng, không có xe thật chi tiết. Không cần tìm điểm mây LiDAR trong ảnh camera; đối chiếu đường viền hộp chiếu với khối màu trên ảnh.</p>
+<p><strong>Nếu chỉ thấy các khối màu:</strong> khối màu có sẵn trong JPG chính là vật mô phỏng. Trong <strong>Appearance</strong>, có thể tạm đặt <strong>Opacity</strong> và <strong>Selected opacity</strong> về0 để bỏ lớp tô của nhãn, giữ viền để đối chiếu; bật <strong>Outlined borders</strong> để dễ phân biệt viền. Chỉ đổi hiển thị, không kéo/sửa hộp. Nếu vẫn không phân biệt được viền chiếu với khối nền, ghi chưa rõ; không kết luận khớp chỉ vì thấy một khối màu.</p>
 <ol>
 <li>Đăng nhập nếu CVAT yêu cầu. Kiểm ô frame hiển thị <strong>0</strong>; nếu UI cũ, Ctrl+F5.</li>
 <li>Giữ khung LiDAR 3D. Nếu chưa có khung camera, bấm dấu <strong>+</strong> có tooltip <strong>Add context image</strong> trong vùng bố trí canvas. Có thể bấm thêm để có ba khung.</li>
 <li>Trong từng khung camera, bấm <strong>bánh răng</strong> ở đầu khung, chọn lần lượt <strong>cam01.jpg, cam03.jpg, cam05.jpg</strong>. Nếu dùng một khung, đổi camera bằng bánh răng để xem lần lượt; không cần mở thêm job.</li>
-<li>Chọn cuboid của một xe đỗ và một xe chạy. Trong bảng thuộc tính của đối tượng, đọc giá trị <strong>track_id</strong>. Không mặc định số thứ tự đối tượng trên UI là track_id nguồn.</li>
-<li>So ba thứ: <strong>điểm LiDAR có nằm trong cuboid không</strong>; <strong>hình chiếu cuboid có ôm thân xe trên ảnh không</strong>; xe đỗ và xe chạy có lệch giống nhau không. Chỉ quan sát, không kéo/sửa cuboid hoặc calibration.</li>
+<li>Chọn cuboid cần đối chiếu và đọc thuộc tính <strong>track_id</strong>. Nếu chưa có căn cứ phân loại đỗ/chạy, ghi chưa rõ; frame0 tĩnh không đủ xác nhận chuyển động. Không mặc định số thứ tự đối tượng trên UI là track_id nguồn.</li>
+<li>Ghi riêng hai kết quả: <strong>cuboid so với cụm điểm ở LiDAR</strong> và <strong>viền cuboid chiếu so với khối màu trên ảnh camera</strong>. Chưa phân biệt được viền chiếu thì ghi chưa rõ, không gọi các điểm ngoài hộp là lỗi camera. Chỉ quan sát, không kéo/sửa cuboid hoặc calibration.</li>
 </ol>
-<p class="note">Các tên nút đã đối chiếu source CVAT v2.85.0. Công cụ agent không điều khiển được bố trí khung của trình duyệt đang đăng nhập; bạn cần chọn ba camera trong CVAT. Agent không xem ảnh.</p>
+<p class="note">Các tên nút đã đối chiếu source CVAT v2.85.0. Chọn ba camera trong CVAT theo hướng dẫn trên. </p>
 </section>
 <section>
 <h2>Điền điều bạn thực sự thấy</h2>
@@ -32,21 +43,21 @@ body{font:16px/1.55 system-ui,sans-serif;background:#f3f5f8;color:#182536;margin
 <div><label for="parked">Xe đỗ: track_id</label><input id="parked" type="text" autocomplete="off" placeholder="Đọc thuộc tính track_id trong CVAT"></div>
 <div><label for="moving">Xe chạy: track_id</label><input id="moving" type="text" autocomplete="off" placeholder="Đọc thuộc tính track_id trong CVAT"></div>
 </div>
-<label for="cam01">cam01: ảnh, điểm LiDAR và cuboid khớp/lệch/chưa rõ?</label>
-<textarea id="cam01" placeholder="Ghi điều bạn thấy cho xe đỗ và xe chạy; nếu lệch, mô tả lệch sang đâu và nguồn nào chưa khớp."></textarea>
-<label for="cam03">cam03: ảnh, điểm LiDAR và cuboid khớp/lệch/chưa rõ?</label>
-<textarea id="cam03" placeholder="Mô tả quan sát thật; không cần đặt mã lỗi LBL/MDL/SNS/PRC lúc này."></textarea>
-<label for="cam05">cam05: ảnh, điểm LiDAR và cuboid khớp/lệch/chưa rõ?</label>
-<textarea id="cam05" placeholder="Không đo được thì không điền số pixel; không nhìn rõ thì ghi chưa rõ."></textarea>
+<label for="cam01">cam01: viền cuboid chiếu so với khối màu trong ảnh?</label>
+<textarea id="cam01" placeholder="Ghi track_id và viền chiếu trùng khối màu, lệch sang đâu, hoặc chưa rõ vì không thấy viền chiếu. Không ghi điểm mây ở ô này."></textarea>
+<label for="cam03">cam03: viền cuboid chiếu so với khối màu trong ảnh?</label>
+<textarea id="cam03" placeholder="Ghi điều thực sự thấy. Nếu đối tượng ngoài trường nhìn thì ghi ngoài trường nhìn; không mặc định không thấy là lỗi."></textarea>
+<label for="cam05">cam05: viền cuboid chiếu so với khối màu trong ảnh?</label>
+<textarea id="cam05" placeholder="Ghi trùng/lệch/chưa rõ hình chiếu. Không đo được thì không điền pixel; không dùng nhận xét điểm mây ngoài hộp thay cho so ảnh."></textarea>
 <label style="font-weight:400"><input id="observed" type="checkbox"> Tôi trực tiếp quan sát frame 0 và nội dung trên là ghi nhận của tôi.</label>
-<p><button type="button" id="save">Lưu ghi nhận JSON trên máy</button><button type="button" id="copy" class="secondary">Tạo nội dung để gửi Codex</button></p>
+<p><button type="button" id="save">Lưu ghi nhận JSON trên máy</button><button type="button" id="copy" class="secondary">Tạo nội dung ghi nhận</button></p>
 <p id="message" class="status" aria-live="polite">Chưa lưu hoặc xác nhận quan sát nào.</p>
 <pre id="output"></pre>
 </form>
 <p class="note">Trang này không gửi dữ liệu ra Internet, không đọc ảnh, không ghi vào TEAM và không tự tạo nhận xét. Khi bạn bấm Lưu ở địa chỉ 127.0.0.1, nội dung chữ được gửi đến máy chủ trên chính máy bạn và lưu trong local của repo. Khi mở file trực tiếp, trình duyệt tải JSON xuống máy. Không nhập mật khẩu CVAT vào phiếu này.</p>
 </section>
 <section><h2>Sau khi ghi xong</h2>
-<ol><li>Bấm <strong>Lưu ghi nhận JSON trên máy</strong> rồi nhắn Codex “đã lưu phiếu T1”. Khi mở qua địa chỉ 127.0.0.1, phiếu lưu trực tiếp vào thư mục local của repo. Nếu mở file HTML trực tiếp, giữ tên <code>D27_NHOM47_T1_OBSERVATION.json</code> trong Downloads. Hoặc dùng nội dung chữ được tạo bên trên để gửi trong chat.</li><li>Codex sẽ đọc đúng phiếu này, đưa ghi nhận của bạn vào TEAM, chạy checkpoint team/thresholds và các bước kỹ thuật T3 được phép.</li><li>Chưa mở các sequence/frame khác lúc này. Sau khi có flags, nhóm chọn ảnh xác nhận trong quỹ 30/10/3. Lượt làm quen frame 0 seq01 này được miễn quỹ theo sổ lệnh gốc.</li></ol>
+<ol><li>Bấm <strong>Lưu ghi nhận JSON trên máy</strong> rồi báo người tổng hợp “đã lưu phiếu T1”. Khi mở qua địa chỉ 127.0.0.1, phiếu lưu trực tiếp vào thư mục local của repo. Nếu mở file HTML trực tiếp, giữ tên <code>D27_NHOM47_T1_OBSERVATION.json</code> trong Downloads. Hoặc dùng nội dung chữ được tạo bên trên để gửi trong chat.</li><li>Người tổng hợp đọc phiếu này, đưa ghi nhận của bạn vào TEAM, chạy checkpoint team/thresholds và các bước kỹ thuật T3 được phép.</li><li>Chưa mở các sequence/frame khác lúc này. Sau khi có flags, nhóm chọn ảnh xác nhận trong quỹ 30/10/3. Lượt làm quen frame 0 seq01 này được miễn quỹ theo sổ lệnh gốc.</li></ol>
 </section>
 </main>
 <script>
@@ -57,7 +68,7 @@ function collect(){
  return {schema:'NHOM47-T1-v1',recorded_at:new Date().toISOString(),source:'human_entered_local_form',task_id:114,job_id:103,frame:0,...values,direct_observation_confirmed:document.getElementById('observed').checked};
 }
 function describe(v){return `Người xem: ${v.reviewer || '(chưa chọn)'}; seq01, frame 0\nXe đỗ track: ${v.parked || '(chưa ghi)'}\nXe chạy track: ${v.moving || '(chưa ghi)'}\ncam01: ${v.cam01 || '(chưa ghi)'}\ncam03: ${v.cam03 || '(chưa ghi)'}\ncam05: ${v.cam05 || '(chưa ghi)'}\nTrực tiếp quan sát: ${v.direct_observation_confirmed ? 'đã xác nhận bởi người nhập' : 'chưa xác nhận'}`;}
-document.getElementById('copy').onclick=()=>{const v=collect();document.getElementById('output').textContent=describe(v);document.getElementById('message').textContent='Chọn phần chữ bên dưới, Ctrl+C rồi gửi Codex; không gửi ảnh.';};
+document.getElementById('copy').onclick=()=>{const v=collect();document.getElementById('output').textContent=describe(v);document.getElementById('message').textContent='Chọn phần chữ bên dưới, Ctrl+C rồi gửi người tổng hợp; không gửi ảnh.';};
 document.getElementById('save').onclick=async()=>{
  const v=collect();
  if(!ids.every(id=>v[id])||!v.direct_observation_confirmed){document.getElementById('message').textContent='Hãy điền đủ các ô và xác nhận trực tiếp quan sát. Chưa rõ thì ghi chưa rõ; đừng đoán.';return;}
@@ -67,13 +78,13 @@ document.getElementById('save').onclick=async()=>{
    const response=await fetch('/observation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
    if(!response.ok)throw new Error('save failed');
    document.getElementById('output').textContent=describe(v);
-   document.getElementById('message').textContent='Đã lưu phiếu vào local/t1_human_observation.json trên máy. Nhắn Codex “đã lưu phiếu T1”.';return;
-  }catch(error){document.getElementById('message').textContent='Chưa lưu được. Giữ nguyên các ô, dùng nút tạo nội dung để gửi Codex hoặc thử lại khi máy chủ local đang chạy.';return;}
+   document.getElementById('message').textContent='Đã lưu phiếu vào local/t1_human_observation.json trên máy. Báo người tổng hợp “đã lưu phiếu T1”.';return;
+  }catch(error){document.getElementById('message').textContent='Chưa lưu được. Giữ nguyên các ô, dùng nút tạo nội dung để gửi người tổng hợp hoặc thử lại khi máy chủ local đang chạy.';return;}
  }
  const blob=new Blob([JSON.stringify(v,null,2)+'\n'],{type:'application/json;charset=utf-8'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='D27_NHOM47_T1_OBSERVATION.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  document.getElementById('output').textContent=describe(v);
- document.getElementById('message').textContent='Đã yêu cầu trình duyệt lưu JSON. Kiểm Downloads rồi nhắn Codex “đã lưu phiếu T1”.';
+ document.getElementById('message').textContent='Đã yêu cầu trình duyệt lưu JSON. Kiểm Downloads rồi báo người tổng hợp “đã lưu phiếu T1”.';
 };
 </script>
 </html>

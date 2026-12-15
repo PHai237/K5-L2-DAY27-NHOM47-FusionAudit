@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-15T16:52:04+07:00",
+  "task_id": 116,
+  "task_name": "D27-NHOM47-seq04",
+  "job_ids": [
+    105
+  ],
+  "task_url": "http://localhost:8080/tasks/116",
+  "job_urls": [
+    "http://localhost:8080/tasks/116/jobs/105"
+  ],
+  "frames": 20,
+  "related_camera_files": 60,
+  "tracks": 11,
+  "tracked_shapes": 209,
+  "visible_cuboids": 208,
+  "source_labels_sha256": "b7d150d7eaf4f4b0fa6f709744f501fd14211762c1d0b384274275c26d310a7d",
+  "zip_sha256": "ab774c2665e2b0e69c8e529ef8cd701608f18bebc67f6c80b94b5fab69f7cc87",
+  "verification": "PASS: API metadata and complete original cuboid payload",
+  "images_requested_by_verifier": 0,
+  "source_labels_changed": false,
+  "original_logic_changed": false,
+  "human_QC": "pending",
+  "holdout_accessed": false
+}

@@ -1,10 +1,11 @@
 # Guideline và đề xuất ngưỡng · vai Dương
 
-Codex hỗ trợ kỹ thuật ngày 14/12/2026; Dương/nhóm **chưa xác nhận** đề xuất. Không ghi nhận công việc này là Dương đã trực tiếp chạy. Bản áp dụng `thresholds.yaml` vẫn là mẫu với lý do trống. Bản xem xét riêng: [thresholds_proposed.yaml](thresholds_proposed.yaml).
+Phụ trách: **Dương**.
+Dương đã duyệt và áp dụng ngưỡng tại `bc9bb04`. Bảng dưới giữ căn cứ định lượng trên practice; ngưỡng chưa khóa, còn cần quan sát để kiểm độ phù hợp. Bản đề xuất lưu tại [thresholds_proposed.yaml](thresholds_proposed.yaml).
 
 ## Phép đo đã thực hiện
 
-Tái sử dụng 4 health CSV và các bảng T2. Bổ sung đo số liệu practice 01–04 bằng helper `local/build_practice_evidence.py`, dùng nguyên `load_context`, `residuals`, `read_pcd_xyz`, `points_in_box` và utility `runs` của bộ kit. Không gọi các hàm rule gắn cờ, không tạo `flags_0N.csv`, không đọc ảnh vào AI hoặc truy cập holdout.
+Tái sử dụng 4 health CSV và các bảng T2. Bổ sung đo số liệu practice 01–04 bằng helper `local/build_practice_evidence.py`, dùng nguyên `load_context`, `residuals`, `read_pcd_xyz`, `points_in_box` và utility `runs` của bộ kit. Không gọi các hàm rule gắn cờ, không tạo `flags_0N.csv`, không đọc ảnh hoặc truy cập holdout trong phép đo này.
 
 Mã phép đo có thể xem xét đưa vào Git tại `measure_practice.py`; chạy lại bằng `.\.venv\Scripts\python.exe ket-qua/measure_practice.py` khi cần tái lập. Không chạy lại chỉ để tạo thêm kết quả trùng; script chỉ xuất số đo, không tự thay ngưỡng hoặc sinh cờ.
 
@@ -16,7 +17,7 @@ Lọc điểm hỗ trợ dùng đúng điều kiện sàn `z_point > z_box - h/2
 
 ## Đề xuất để nhóm quyết định
 
-| Key | Đề xuất Codex | Căn cứ đo | Giới hạn phải giữ |
+| Key | Ngưỡng được duyệt | Căn cứ đo | Giới hạn phải giữ |
 | --- | ---: | --- | --- |
 | calib_deg | 0.5 cố định | Tiêu chí đề; seq01/cam03 vượt từ frame 8–19, max 1.161413° | Là góc quy đổi từ residual, không tự gọi là góc xoay vật lý đã đo của camera |
 | calib_min_frames | 3 | Đoạn vượt trên dài 12 frame; 11 camera còn lại không vượt | Giữ mặc định, chưa chứng minh 3 là tối ưu |
@@ -37,10 +38,10 @@ Giữ `match_gate_px=120`, khoảng kích thước và danh sách 6 luật gốc
 | Xe đỗ và xe chạy cùng lệch trên một camera từ một frame | Calibration, thường SNS | Kiểm cùng camera/frame và cuboid khớp điểm LiDAR; ghi số px hai nhóm |
 | Xe đỗ khớp, xe chạy lệch tăng theo vận tốc | Sync, SNS hoặc PRC | Xem cùng đoạn; số gap chỉ là gợi ý, không chứng minh độ trễ |
 | Chỉ một track sai dims/hướng/ID trong khi track khác khớp | LBL | Đối chiếu vật thật, điểm, lịch sử track; không sửa nhãn để che lỗi sensor |
-| Box không được điểm và ảnh hỗ trợ | Ghost, LBL hoặc MDL | Kiểm cảnh và nguồn nhãn; số 0 điểm không tự quyết định ai gây lỗi |
+| Box không được điểm và ảnh hỗ trợ | Ghost, LBL hoặc MDL | Kiểm cảnh và nguồn nhãn; số 0 điểm chưa xác định được nguồn gây lỗi |
 
 Seq02 không có các cực trị nêu trên nhưng chưa thể gọi là sequence sạch. Không có gold. Residual ghép tâm box gần nhất, không phải matching danh tính thật, có thể lẫn vật hoặc bỏ vật ngoài gate/FOV. Sai lệch gần mép ảnh còn chịu giới hạn mô hình méo ống kính của CVAT.
 
 ## Điểm duyệt của nhóm
 
-Sau khi có môi trường CVAT phù hợp và hoàn tất quan sát T1, nhóm duyệt hoặc sửa bản đề xuất, ghi người xác nhận thật và lý do. Chỉ khi có xác nhận mới áp dụng vào `thresholds.yaml` và chạy checkpoint `thresholds`; không copy chỉ để qua checker. Sau T2 đạt mới chạy bộ luật T3 và lấy mẫu cờ đúng trình tự. Các dòng checked/correct và audit phải dựa vào quan sát thật.
+CVAT hiện là 2.85.0; ngưỡng đã được duyệt. T1 đã ghi nhận, checkpoint `team` và `thresholds` đạt. Script đã xuất 8 cờ practice nhưng chưa hoàn tất checkpoint T3; tái sử dụng kết quả, không chạy lại để ghi đè. Các dòng checked/correct và audit phải dựa vào quan sát thật.

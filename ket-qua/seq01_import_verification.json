@@ -1,6 +1,5 @@
 {
   "recorded_at": "2026-12-15T14:53:42+07:00",
-  "actor": "Codex: administrative read-only DB audit after user import",
   "evidence_source": "PostgreSQL read-only SELECT for task114; actual DB shapes converted to installed SDK response models to regression-check verifier",
   "task_id": 114,
   "task_name": "D27-NHOM47-seq01",

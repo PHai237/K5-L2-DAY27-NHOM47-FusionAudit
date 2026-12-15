@@ -1,0 +1,92 @@
+{
+  "recorded_at": "2026-12-15T17:44:50+07:00",
+  "source": "actual_human_chat_reply_to_four_specific_questions",
+  "reviewer": "P1",
+  "reviewer_name": "Phạm Hải",
+  "raw_report": "(1) không có\n(2) không đổi\n(3) viền chiếu trùng\n(4) box quá dài thật, quá dài rồi",
+  "observations": [
+    {
+      "question": 1,
+      "seq": "sequence_03",
+      "track_ids": [
+        2
+      ],
+      "frames": [
+        5,
+        6
+      ],
+      "plan_ids": [
+        "V11",
+        "V12"
+      ],
+      "raw_answer": "không có",
+      "meaning": "Không thấy đảo đầu–đuôi hộp trong cặp frame được hỏi.",
+      "interpretation": "negative_sample_evidence; numeric_yaw_jump_unresolved"
+    },
+    {
+      "question": 2,
+      "seq": "sequence_03",
+      "track_ids": [
+        4,
+        6
+      ],
+      "frames": [
+        11,
+        12
+      ],
+      "plan_ids": [
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "raw_answer": "không đổi",
+      "meaning": "Không thấy đổi chỗ/đổi cụm điểm giữa hai track trong cặp frame được hỏi.",
+      "interpretation": "ID_swap_not_observed; does_not_disprove_label_based_speed"
+    },
+    {
+      "question": 3,
+      "seq": "sequence_03",
+      "track_ids": [
+        1,
+        8
+      ],
+      "frames": [
+        0,
+        10
+      ],
+      "cam": "cam05",
+      "plan_ids": [
+        "V07",
+        "V08",
+        "V09",
+        "V10"
+      ],
+      "raw_answer": "viền chiếu trùng",
+      "meaning": "Viền chiếu trùng khối màu trong các mẫu được hỏi.",
+      "interpretation": "alignment_report_preserved; frame0_inside_flag_interval_frame10_outside; proxy_discrepancy_Hold"
+    },
+    {
+      "question": 4,
+      "seq": "sequence_04",
+      "track_ids": [
+        5
+      ],
+      "frames": [
+        0
+      ],
+      "plan_ids": [
+        "V17"
+      ],
+      "raw_answer": "box quá dài thật, quá dài rồi",
+      "meaning": "Hộp quá dài so cụm điểm tại frame0.",
+      "interpretation": "size_plausible_confirmed_at_sample; LBL_per_rubric; interval0_19_from_labels"
+    }
+  ],
+  "audit_rows_added": 0,
+  "new_images_or_views_reported": false,
+  "budget_policy": "Supplement existing views only; no new viewing event or timestamp invented.",
+  "original_form_preserved": true,
+  "threshold_changed": false,
+  "original_logic_changed": false
+}

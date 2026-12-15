@@ -1,0 +1,54 @@
+{
+  "recorded_at": "2026-12-15T15:19:00+07:00",
+  "human_observation_complete": false,
+  "official_checkpoint_checks": {
+    "team": {
+      "exit_code": 1,
+      "output": "✗ TEAM.md: vẫn còn placeholder mẫu (<Level>, <TenNhom>, '...'; hãy điền đủ thông tin nhóm, bảng thành viên và mục T1)\n"
+    },
+    "thresholds": {
+      "exit_code": 1,
+      "output": "✗ TEAM.md: vẫn còn placeholder mẫu (<Level>, <TenNhom>, '...'; hãy điền đủ thông tin nhóm, bảng thành viên và mục T1)\n"
+    },
+    "flags": {
+      "exit_code": 1,
+      "output": "✗ TEAM.md: vẫn còn placeholder mẫu (<Level>, <TenNhom>, '...'; hãy điền đủ thông tin nhóm, bảng thành viên và mục T1)\n"
+    }
+  },
+  "flags_per_sequence": {
+    "01": 2,
+    "02": 0,
+    "03": 4,
+    "04": 2
+  },
+  "flags_total": 8,
+  "checked_flags": 0,
+  "confirmed_flags": null,
+  "source_code_changed": false,
+  "holdout_accessed": false,
+  "lock_tag_created": false,
+  "flags_sha256_worktree": {
+    "01": "7b3a40e4f8976398ebfc9fe1866235ddb80959c8deaadaf270bdd1f0547e2bb5",
+    "02": "850e7e2083271b0eae65179d1399bd57a44866015320e0456cc7c93e762a67ce",
+    "03": "6475f992410ba6443823c8143c64732f5212fcb911db3bb0175cc9d856a899af",
+    "04": "3e38d13aa61e1a4098d904af044c6573c9455baa6cbf084eb07338f87c62f4d3"
+  },
+  "flags_sha256_normalized_LF": {
+    "01": "9833a6e4553bada606f8246b13901f31ca11c91502049abe8c6bb083dbcb2dd7",
+    "02": "a56af9e3d7e388d7d9b792bad58a2efab9aaa117fc2df5a6b8acb1863546b5a8",
+    "03": "3fc1f2f3b026a605b0cbe2a053915ad8d8d6cc74671b5b3be192386063aed889",
+    "04": "a561b98e94042cad3e4575aea061bc2175dde50d4e0a750519816be4ec556986"
+  },
+  "inspection_frames": [
+    "sequence_01/frame0/cam01",
+    "sequence_01/frame0/cam03",
+    "sequence_01/frame0/cam05"
+  ],
+  "responsibilities": {
+    "scripts": "Hải",
+    "thresholds": "Dương",
+    "QC": "Hạ",
+    "report": "Hùng"
+  },
+  "thresholds_sha256_at_run": "e5d186d96ceea2940c36bd35cef6b81af99b3b5d2b10c33dddb3c7c8acf608ba"
+}

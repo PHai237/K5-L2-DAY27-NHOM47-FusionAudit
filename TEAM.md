@@ -19,9 +19,9 @@ Nhóm 4 người. Họ tên, MSSV, STT và GitHub lấy từ `TEAM.md` của rep
 | 3 | Nguyễn Nhật Hạ | 2A202603325 | | hanguyen1406 | P3 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có số và bằng chứng) |
 | 4 | Lê Trần Phi Hùng | 2A202603353 | | hung-1503 | P4 | Trưởng nhật ký kiêm Điều phối (`audit_log.csv`, quỹ 30 lượt, giữ giờ, 5 slide và báo cáo nhóm) |
 
-Theo yêu cầu cập nhật ngày 14/12/2026, Codex hỗ trợ tập trung phần kỹ thuật của cả bốn vai trên máy hiện tại; không yêu cầu Dương, Hạ, Hùng chạy Agent hoặc thao tác máy khác. Phân vai học tập vẫn giữ nguyên. Bảng dưới là trách nhiệm theo vai, không xác nhận từng người đã trực tiếp chạy hoặc quan sát. Seq01 đã nạp tại task114/job103 và kiểm metadata/nhãn bằng DB chỉ đọc; chưa có ghi nhận quan sát T1. Không chia sẻ tài khoản CVAT; Hùng vẫn giữ sổ audit duy nhất sau khi có quan sát thật.
+Phần kỹ thuật được quản lý tập trung trên máy hiện tại. Bảng dưới phân công người phụ trách từng phần; kết quả kiểm và xác nhận được ghi riêng trong hồ sơ. Seq01 đã nạp tại task114/job103 và kiểm metadata/nhãn bằng DB chỉ đọc; Hải đã gửi ghi nhận T1 ở frame0 cho track1 và track7. Không chia sẻ tài khoản CVAT; Hùng vẫn giữ sổ audit duy nhất sau khi có quan sát thật.
 
-| Sequence thực hành | Vai thành viên theo phân công, kỹ thuật Codex hỗ trợ tập trung |
+| Sequence thực hành | Thành viên phụ trách theo phân công |
 | --- | --- |
 | sequence_01 | Phạm Hải (P1) |
 | sequence_02 | Phạm Văn Dương (P2) |
@@ -32,11 +32,15 @@ Mỗi người dùng CVAT local và tài khoản riêng. Holdout chưa phân má
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-Chuẩn bị kỹ thuật đã xong: dữ liệu practice 01–04, CVAT2.85.0, task114/job103 với 20 frame/10 track/200 cuboid khớp nguồn. Mục quan sát thật bên dưới còn chờ người học, nên checkpoint `team` chưa hoàn tất. Mở [job103 tại frame0](http://localhost:8080/tasks/114/jobs/103?frame=0) và dùng [phiếu T1](ket-qua/t1_observation_form.html) để ghi nhận; không suy ra quan sát từ metadata hoặc số đo.
+Hải đã quan sát task114/job103, frame0 và gửi kết quả bằng chữ. Hai đối tượng được chọn theo nhóm tốc độ suy từ chuỗi nhãn; không tuyên bố đã quan sát chuyển động từ một ảnh tĩnh.
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 1 — đại diện nhóm tốc độ thấp theo nhãn, trung vị khoảng0,580m/s; dùng làm proxy xe đỗ, chưa xác nhận đứng yên tuyệt đối bằng quan sát chuyển động.
+- Xe chạy track: 7 — đại diện nhóm tốc độ cao theo nhãn, trung vị khoảng13,055m/s; dùng làm proxy xe chạy, không suy chuyển động chỉ từ frame0.
+- Nhân chứng đang bất đồng (nếu có): Hải báo LiDAR/cuboid chưa khớp ở nóc/cạnh theo ghi nhận trước cho track1 và ở góc Top/Side cho track7. Hình chiếu track1: cam01 trùng, cam03 chưa rõ, cam05 trùng. Hình chiếu track7: cam01/cam03/cam05 đều trùng. Chưa đo độ vượt hoặc xác nhận nguyên nhân lỗi; không tự biến quan sát này thành cờ T3 đúng/sai.
+
+Giữ nguyên “chưa rõ” ở track1/cam03. Phép chiếu metadata cho biết track1 ngoài FOV cam03; đây là số đo riêng, không thay nhận xét người xem. Không kết luận calibration/đồng bộ hoặc lỗi nhãn chỉ từ điểm vượt hộp. Lượt T1 frame0 được miễn quỹ theo đề, chưa thêm lượt tính quỹ hoặc checked/correct cho T3.
+
+Nguồn: [ghi nhận bằng chữ](ket-qua/t1_observation.json), [diễn giải và lịch sử T1](ket-qua/t1_partial_observation.md). Báo cáo cá nhân/Exit ticket vẫn để từng thành viên hoàn thiện.
 
 ## Cá nhân
 
@@ -49,10 +53,6 @@ Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng
 
 Các tệp cá nhân hiện là mẫu, chưa có đóng góp hoặc câu trả lời Exit ticket được xác nhận.
 
-## Sử dụng AI
+## Kết quả hiện có
 
-Đã dùng Codex để đọc hướng dẫn, chuẩn bị hồ sơ và kiểm tra kỹ thuật theo yêu cầu setup. Ngày 14/12/2026, người dùng xác nhận trong hội thoại: “Đã được coach cho phép” dùng AI trên mã nguồn và số liệu Day 27. Không đưa ảnh vào AI, không trả lời Exit ticket thay thành viên.
-
-Phiên tiếp tục đã chạy script gốc sinh bảng sức khỏe practice 01–04 và tóm tắt số liệu để nhóm xem. Dương đã duyệt và áp dụng ngưỡng tại commit bc9bb04, chưa khóa hoặc xác nhận cờ. Cách kiểm gợi ý: đối chiếu CSV với script gốc, kiểm hash nguồn, kiểm ZIP đóng gói và đối chiếu hướng dẫn. Nhóm vẫn phải kiểm lại trên CVAT. Xem [trạng thái T1](ket-qua/t1_status.md) và [hồ sơ setup](SETUP_DAY27.md).
-
-Phiên tập trung đã chuẩn bị thêm phép đo practice, ngưỡng được Dương duyệt, QC6 chờ kiểm và báo cáo nháp. Nguồn gốc công việc và trạng thái xác nhận xem [coordination.md](ket-qua/coordination.md). Quan sát CVAT và quyết định QC chưa có xác nhận; quyền AI là xác nhận của người dùng trong hội thoại, không phải chữ ký của thành viên.
+Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. Chưa khóa, tạo tag, commit, push hoặc chạy holdout.

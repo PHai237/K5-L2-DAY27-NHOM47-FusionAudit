@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-12-15T17:29:12+07:00",
+  "source_receipt_sha256": "0fc81c9e65e261b30b423d7b4dbbb51853c5c06bff90dbc958d376d5c82f6e6e",
+  "audit_rows_added": 13,
+  "audit_total": 21,
+  "all_findings_preserved_verbatim": true,
+  "checkpoints": {
+    "team": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc team. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "thresholds": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc thresholds. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "flags": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc flags. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "submit": {
+      "exit_code": 1,
+      "output": "✗ thiếu hoặc trống flags_holdout.csv\n✗ thiếu hoặc trống present.pdf\n✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+    }
+  },
+  "checked_flags": 8,
+  "confirmed_true": 2,
+  "no_support_scope": "symptom confirmed; ghost/root cause not confirmed",
+  "unresolved_flags": 6,
+  "by_sequence": {
+    "sequence_01": 8,
+    "sequence_03": 10,
+    "sequence_04": 3
+  },
+  "max_per_track": 3,
+  "threshold_changed": false,
+  "original_logic_changed": false,
+  "images_sent_or_read": false,
+  "holdout_accessed": false,
+  "tag_commit_push": false
+}

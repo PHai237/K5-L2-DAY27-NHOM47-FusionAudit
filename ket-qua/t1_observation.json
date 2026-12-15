@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-15T16:19:20+07:00",
+  "source": "human_text_report_in_chat",
+  "reviewer": "P1",
+  "reviewer_name": "Phạm Hải",
+  "task_id": 114,
+  "job_id": 103,
+  "sequence": "sequence_01",
+  "frame": 0,
+  "track_selection_basis": "1 and7 selected using label-derived low/high speed groups, not motion observed from a still frame",
+  "track_1": {
+    "label_median_speed_ms": 0.580121,
+    "lidar": "Prior report: points outside cuboid at roof/right side; no magnitude or root cause confirmed",
+    "cam01": "trùng",
+    "cam03": "chưa rõ",
+    "cam05": "trùng"
+  },
+  "track_7": {
+    "label_median_speed_ms": 13.054714,
+    "lidar": "lệch điểm mây ở top và side",
+    "cam01": "trùng",
+    "cam03": "trùng",
+    "cam05": "trùng"
+  },
+  "raw_latest_report": "track 1\ncam01: trùng\ncam03: chưa rõ\ncam05: trùng\n\ntrack 7:\nlidar lệch điểm mây ở top và side\ncam01: trùng\ncam03: trùng\ncam05: trùng",
+  "camera_pixel_offsets_measured": false,
+  "root_cause_confirmed": false,
+  "T3_flags_confirmed_by_this_record": 0,
+  "budget_exemption": "T1 sequence01/frame0 familiarization, per original lab",
+  "unresolved": [
+    "Track1/cam03 remains unclear by human report",
+    "Motion not established by still-frame observation",
+    "Magnitude/cause of LiDAR discrepancy not established"
+  ]
+}

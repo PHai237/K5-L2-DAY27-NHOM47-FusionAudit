@@ -1,0 +1,152 @@
+{
+  "recorded_at": "2026-12-15T19:45:04+07:00",
+  "responsible": "Hải",
+  "scope": "practice numeric data and repository validation only",
+  "overall_lab_complete": false,
+  "CVAT_version": "2.85.0",
+  "python_version": "3.14.7",
+  "dependencies": {
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "setup": {
+    "exit_code": 0,
+    "output": "Sẵn sàng."
+  },
+  "source_tracks_by_sequence": {
+    "01": 10,
+    "02": 10,
+    "03": 10,
+    "04": 11
+  },
+  "source_instances_by_sequence": {
+    "01": 200,
+    "02": 200,
+    "03": 200,
+    "04": 208
+  },
+  "flags_by_sequence": {
+    "01": 2,
+    "02": 0,
+    "03": 4,
+    "04": 2
+  },
+  "confirmed_flags": 5,
+  "audit_rows": 21,
+  "QC6_pending_Hold_rows": 12,
+  "structure_checks": {
+    "thresholds": [],
+    "flags": [],
+    "audit": [],
+    "QC6": []
+  },
+  "official_checkpoints": {
+    "team": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc team. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "thresholds": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc thresholds. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "flags": {
+      "exit_code": 0,
+      "output": "Đủ cấu trúc hồ sơ ở mốc flags. Coach chấm nội dung, labkit chỉ soát hồ sơ."
+    },
+    "submit": {
+      "exit_code": 1,
+      "output": "✗ thiếu hoặc trống flags_holdout.csv\n✗ report/team/2A202603325_NguyenNhatHa.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603332_PhamVanDuong.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202603353_LeTranPhiHung.md: vẫn còn placeholder mẫu chưa điền\n✗ report/team/2A202604047_PhamHai.md: vẫn còn placeholder mẫu chưa điền"
+    }
+  },
+  "original_test": {
+    "exit_code": 1,
+    "output": "Traceback (most recent call last):\n  File \"C:\\My Future\\K5-L2-DAY27-NHOM47-FusionAudit\\tests\\test_labkit.py\", line 151, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\My Future\\K5-L2-DAY27-NHOM47-FusionAudit\\tests\\test_labkit.py\", line 82, in main\n    assert any(\"TEAM.md\" in p for p in check_submission(out, \"team\", root=root))\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+  },
+  "test_limitation": "Personalized TEAM no longer contains Nguyen Van An; negative fixture replacement does not create a missing-name case.",
+  "review_plan": {
+    "actual_audit_rows": 21,
+    "LiDAR_only_reviews": 6,
+    "camera_only_reviews": 2,
+    "both_modality_reviews": 13,
+    "camera_track_frame_reviews": 15,
+    "planned_views_remaining": 0,
+    "total_conservative_actual_and_planned": 21,
+    "actual_by_sequence": {
+      "sequence_01": 8,
+      "sequence_03": 10,
+      "sequence_04": 3
+    },
+    "remaining_by_sequence": {},
+    "max_per_track_actual": 3,
+    "max_per_track_actual_and_planned": 3
+  },
+  "group_documents_scanned": 68,
+  "unwanted_attribution_matches": 0,
+  "original_requirements_scripts_tests_unchanged": true,
+  "protected_numeric_results_unchanged": true,
+  "human_T1_form_saved": false,
+  "holdout_accessed": false,
+  "tags_commits_pushes_created": false,
+  "remaining": [
+    "Group accepts3Hold and Rework proposals;explicit permission for reviewed commit/push/taglock",
+    "Valid remote lock before authorized one-time holdout",
+    "Actual holdout and later evidence added to current PDF",
+    "Four personal reports/Exit tickets and individual LMS submission"
+  ],
+  "previous_validation_recorded_at": "2026-12-15T15:47:28+07:00",
+  "T1_observation_recorded": true,
+  "T1_observation_source": "t1_observation.json: human report in chat",
+  "T1_limitations": [
+    "Track1/cam03 remains unclear by human report",
+    "Motion not established by still-frame observation",
+    "Magnitude/cause of LiDAR discrepancy not established"
+  ],
+  "T3_structure_pass_only": true,
+  "parsed_team_mssvs": [
+    "2A202604047",
+    "2A202603332",
+    "2A202603325",
+    "2A202603353"
+  ],
+  "checked_flags": 8,
+  "correct_flags": 5,
+  "audit_camera_column_policy": "6LiDAR-only cam empty;2camera-only;13both; original human findings unchanged",
+  "camera_images_T3_reported_viewed": 15,
+  "flag_decisions_updated_from_actual_human_report": true,
+  "false_flags_confirmed": 0,
+  "sampled_but_unresolved_flags": 3,
+  "unreviewed_flags": 0,
+  "calibration_sample_Hold": true,
+  "verified_CVAT_tasks": {
+    "D27-NHOM47-seq03": {
+      "task_id": 115,
+      "job_ids": [
+        104
+      ],
+      "tracks": 10,
+      "visible_cuboids": 200,
+      "tracked_shapes": 200
+    },
+    "D27-NHOM47-seq04": {
+      "task_id": 116,
+      "job_ids": [
+        105
+      ],
+      "tracks": 11,
+      "visible_cuboids": 208,
+      "tracked_shapes": 209
+    }
+  },
+  "cam03_backend_calibration": "PASS_exact_match_metadata_only; Hold still unresolved",
+  "remaining_QC_form_url": "http://127.0.0.1:8278/",
+  "remaining_QC_form_human_response_received": true,
+  "images_read_by_import_verifiers": 0,
+  "new_review_decisions_created_from_import": false,
+  "no_support_confirmed_scope": "lack of supporting points at sampled frames4/11; ghost/root cause unresolved",
+  "qc_four_clarifications_received": true,
+  "present_pdf_exists": true,
+  "present_pdf_status": "5pages_current_practice_status_holdout_and_false_flag_explicitly_unavailable",
+  "personal_reports_unchanged": true,
+  "numeric_reconciliation_rows": 30,
+  "speed_confirmation_basis": "numeric_label_discontinuity_and_cross_association_not_human_observed_swap"
+}

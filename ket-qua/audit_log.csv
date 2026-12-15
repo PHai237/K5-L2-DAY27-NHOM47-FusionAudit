@@ -1,1 +1,22 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,2,,P1,calib_step_supplement: LiDAR Top only; no camera image reported,Frame7: điểm mây lòi trên Top theo Hải.
+sequence_01,8,2,,P1,calib_step_supplement: LiDAR Top only; no camera image reported,Frame8: Hải thấy các điểm đã vào box ở Top; chưa có đo số điểm ngoài biên.
+sequence_01,7,8,,P1,calib_step_supplement: LiDAR Top/Side only; no camera image reported,Frame7: điểm mây lòi ở Top và Side theo Hải.
+sequence_01,8,8,,P1,calib_step_supplement: LiDAR Top/Side only; no camera image reported,"Frame8: Side còn lòi chút, Top đi vào box và lòi ít hơn theo Hải."
+sequence_01,9,3,,P1,size_drift: LiDAR Top/Front only; no camera image reported,Frame9: điểm mây lòi nhiều ở Top/Front; Hải nhận xét box đang ôm sát.
+sequence_01,10,3,,P1,size_drift: LiDAR Top/Front only; no camera image reported,"Frame10: Hải thấy điểm lọt vào do box quá lớn, length tăng đột ngột so frame9."
+sequence_01,8,2,cam03,P1,calib_step: inspect actual projected cuboid against synthetic object in camera image,Hải báo track2 cam03/frame8 trùng khối mô phỏng; chưa đo pixel hoặc kết luận toàn đoạn8–19.
+sequence_01,8,8,cam03,P1,calib_step: inspect actual projected cuboid against synthetic object in camera image,Hải báo track8 cam03/frame8 trùng khối mô phỏng; chưa đo pixel hoặc kết luận toàn đoạn8–19.
+sequence_03,0,1,cam05,P1,moving_only: xem cả LiDAR và ảnh cam05; phiếu V07 lưu 2026-12-15T17:25:28+07:00,"track 1 đuôi xe có nhiều điểm vẫn đang nằm ngoài box của xe, cam 5 bắt được"
+sequence_03,10,1,cam05,P1,moving_only: xem cả LiDAR và ảnh cam05; phiếu V08 lưu 2026-12-15T17:25:28+07:00,"track 1 không ôm sát điểm mây ở đuôi xe, cam 5 bắt được xe"
+sequence_03,0,8,cam05,P1,moving_only: xem cả LiDAR và ảnh cam05; phiếu V09 lưu 2026-12-15T17:25:28+07:00,"bên trái xe của track 8 không ôm sát điểm mây, cam 5 có thấy xe"
+sequence_03,10,8,cam05,P1,moving_only: xem cả LiDAR và ảnh cam05; phiếu V10 lưu 2026-12-15T17:25:28+07:00,"front xe chưa ôm hết điểm mây, cam 5 vẫn thấy xe"
+sequence_03,5,2,cam01,P1,yaw_flip: xem cả LiDAR và ảnh cam01; phiếu V11 lưu 2026-12-15T17:25:28+07:00,"bên phải xe track 2 chưa ôm sát điểm mây, cam 1 có thấy xe"
+sequence_03,6,2,cam01,P1,yaw_flip: xem cả LiDAR và ảnh cam01; phiếu V12 lưu 2026-12-15T17:25:28+07:00,"bên phải và nóc xe track 2 chưa ôm hết điểm may, cam 1 có thấy xe"
+sequence_03,11,4,cam05,P1,implied_speed: xem cả LiDAR và ảnh cam05; phiếu V13 lưu 2026-12-15T17:25:28+07:00,"đầu xe và bên phải xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe"
+sequence_03,12,4,cam05,P1,implied_speed: xem cả LiDAR và ảnh cam05; phiếu V14 lưu 2026-12-15T17:25:28+07:00,"đầu xe và bên trái xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe"
+sequence_03,11,6,cam05,P1,implied_speed: xem cả LiDAR và ảnh cam05; phiếu V15 lưu 2026-12-15T17:25:28+07:00,"đầu xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe"
+sequence_03,12,6,cam05,P1,implied_speed: xem cả LiDAR và ảnh cam05; phiếu V16 lưu 2026-12-15T17:25:28+07:00,"nóc xe chưa ôm sát điểm mây, cam 5 có nhìn thấy xe"
+sequence_04,0,5,cam05,P1,size_plausible: xem cả LiDAR và ảnh cam05; phiếu V17 lưu 2026-12-15T17:25:28+07:00,"đầu và nóc xe chưa ôm sát điểm mây, cam 5 có thấy xe"
+sequence_04,4,90,cam01,P1,no_support: xem cả LiDAR và ảnh cam01; phiếu V18 lưu 2026-12-15T17:25:28+07:00,"thấy box nhưng không có điểm mây nào, trên cam 1 có thấy box"
+sequence_04,11,90,cam01,P1,no_support: xem cả LiDAR và ảnh cam01; phiếu V19 lưu 2026-12-15T17:25:28+07:00,"thấy box nhưng không có điểm mây nào, trên cam 1 có thấy box"

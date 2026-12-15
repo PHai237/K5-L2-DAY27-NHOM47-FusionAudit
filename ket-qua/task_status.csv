@@ -1,7 +1,7 @@
-checkpoint,status,evidence,human_confirmation,technical_assistance
-T1,manual_observation_pending,CVAT2.85.0 setup PASS; seq01 task114/job103:20frames/60calibrated camera files/10tracks/200shapes match source via read-only DB; real TEAM observation pending,human_observation_pending,Codex
-T2,approved_applied,"health 41/808 verified; Duong approved proposal unchanged, applied to thresholds.yaml",threshold_approved_by_Duong_P2,Codex+Claude
-T3,not_run,no flags files; no checked/correct; audit has header only,after_T1_T2,Codex
-T4,locked_not_accessed,no lock tag; no actual holdout access in this run,after_valid_lock_and_coach_permission,Codex
-T5,draft_pending,12 QC6 pending Hold; group report/draft PDF; missing final present.pdf and personal answers,human_QC_pending,Codex
-T6,pending,no final presentation or individual LMS submission evidence,human_submission_pending,Codex
+checkpoint,status,evidence,human_confirmation
+T1,observation_recorded_structure_pass,Hai reports track1 cam01/05 aligned cam03 unclear; track7 all cameras aligned LiDAR Top/Side mismatch; low/high speed selection from labels; team exit0,Hai_P1_actual_text_report_with_stated_limitations
+T2,approved_applied_structure_pass,health41tracks/808instances; Duong approved thresholds; thresholds exit0,threshold_approved_by_Duong_P2
+T3,8sampled_5true_3Hold_prelock_review_ready,21audit unchanged;30numeric reconciliation rows;2speed flags confirmed label discontinuity;calibration/sync/yaw Hold;no false flag invented,Hải actual observations preserved;new speed confirmation numeric;group acceptance pending
+T4,locked_not_accessed,no lock tag; no actual holdout access in this run,after_valid_lock_and_coach_permission
+T5,draft_pending,12 QC6 pending Hold; group report/draft PDF; missing final present.pdf and personal answers,human_QC_pending
+T6,pending,no final presentation or individual LMS submission evidence,human_submission_pending

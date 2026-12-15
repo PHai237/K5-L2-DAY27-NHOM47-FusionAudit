@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-15T19:58:08+07:00",
+  "source": "explicit_user_reply_in_this_conversation",
+  "raw_answer": "Cho phép commit/push/tag khóa T3, rồi xử lý holdout một lần sau khi xác minh khóa remote",
+  "scope": "Reviewed practice T1-T3 commit, push branch/tag, verify remote; then one-time holdout.",
+  "individual_answers_authorized": false,
+  "group_QC_approval_fabricated": false,
+  "prelock_HEAD": "dde5f4593ad971e8929fba4b100971010e37de8c",
+  "prelock_inventory_sha256": "41bea0f6b405a5d65c50d8535f26bbc419e0250a0099417c48a53b5ae14b2c89",
+  "thresholds_sha256": "ada78680cf2fd811286013995d2d5b8b1c1979c4884b88d3267f1eec6988e23a",
+  "holdout_accessed_at_authorization": false
+}

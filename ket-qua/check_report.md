@@ -1,20 +1,48 @@
-# Bảng đúng/sai của bộ kiểm tra · Day 27
+# Bảng đúng/sai của bộ kiểm tra · Day27
 
-Codex hỗ trợ chuẩn bị; T1 chưa có quan sát, ngưỡng T2 đã được Dương duyệt và áp dụng tại bc9bb04 nhưng checkpoint còn chờ T1. Chưa chạy T3, chưa có cờ/quan sát để điền các ô số dưới đây. Không dùng 0/0 hoặc 0% làm precision. Các bằng chứng tự động mới ở `practice_track_evidence.csv`, `practice_camera_frame.csv` và `qc_evidence_status.csv`, không thay việc xác nhận cờ.
+Phụ trách: Hải/script, Dương/ngưỡng, Hạ/QC, Hùng/nhật ký. Quan sát trực tiếp hiện có do Hải (P1) cung cấp.
 
-| Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
-| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | | | | | | | |
-| moving_only | | | | | | | |
-| size_plausible | | | | | | | |
-| size_drift | | | | | | | |
-| implied_speed | | | | | | | |
-| no_support | | | | | | | |
+Đã tiếp nhận bổ sung của Hải cho các cảnh cũ: không thấy đảo hướng track2, không đổi chỗ track4/6, viền chiếu cam05 của track1/8 trùng, và box track5 seq04 quá dài. Audit giữ21/30 lượt (seq01=8,seq03=10,seq04=3), tối đa3/track. Cả8cờ đã xem mẫu;5 cờ đúng (size_drift, size_plausible, no_support và 2 implied_speed),3cờ còn bất đồng/chưa chốt. Chưa xác nhận cờ sai. Ngưỡng và dữ liệu giữ nguyên; chưa lock, holdout, commit hoặc push.
 
-Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó:
+| Loại cờ | Tổng | Đã xem mẫu | Đúng | Sai | Chưa chốt |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| calib_step | 1 | 1 | 0 | 0 | 1 |
+| moving_only | 1 | 1 | 0 | 0 | 1 |
+| size_plausible | 1 | 1 | 1 | 0 | 0 |
+| size_drift | 1 | 1 | 1 | 0 | 0 |
+| yaw_flip | 1 | 1 | 0 | 0 | 1 |
+| implied_speed | 2 | 2 | 2 | 0 | 0 |
+| no_support | 1 | 1 | 1 | 0 | 0 |
 
-Chưa xác nhận sequence sạch; không tự gọi seq02 sạch vì ít cực trị. Ngưỡng đề xuất đã được Dương duyệt và áp dụng vào thresholds.yaml tại bc9bb04; chưa khóa. Chưa có điều chỉnh sau quan sát nào.
+Precision đúng/đã xem của riêng size_drift, size_plausible và no_support mỗi loại1/1. no_support chỉ xác nhận thiếu điểm, chưa xác nhận ghost. Toàn bộ có5cờ đúng/8cờ đã xem mẫu và3chưa chốt; implied_speed đúng/đã xem2/2 ở phạm vi đứt quãng tọa độ nhãn. Chưa công bố precision hoàn chỉnh hoặc coi3mục chưa chốt là sai. Không có gold để tính recall. Mỗi luật đã được xem tất cả cờ nếu ít hơn3.
 
-Phân biệt đồng bộ và calibration: chưa quan sát thật. Phép đo proxy (theo nhãn, speed median >1 m/s) cho thấy seq01/cam03 frame8–19: median xe đỗ từng frame trong 17.043332–19.490258 px, xe chạy trong 18.251472–22.168072 px. Seq03/cam05 frame0–9: xe đỗ 1.502161–3.518894 px, xe chạy 8.807597–15.497541 px. Đây là min–max của median theo frame, không phải một cặp số ở cùng frame; cần đọc từng dòng `practice_camera_frame.csv` và xác minh bằng mắt trước khi gán SNS/PRC.
+## Cờ được xác nhận
 
-Không tính recall: chưa có mẫu số lỗi do nhóm xác nhận; nhánh A đang được chuẩn bị. Không có gold.
+- Seq01/track3: Hải thấy box quá dài từ frame10 soframe9; nhãn length4,351687→5,439609m (+25%), w/h không đổi. size_drift checked=yes/correct=yes; LBL theo rubric. Đề nghị Rework nhãn track3/10–19. Người xem chỉ kiểm9/10, khoảng10–19 từ metadata.
+- Seq04/track5: Hải bổ sung “box quá dài thật, quá dài rồi” tại frame0. Nhãn length9,50m ở0–19. size_plausible checked=yes/correct=yes; LBL theo rubric. Đề nghị Rework nhãn track5/0–19; chưa coi cả20frame đều đã quan sát hoặc nhóm đã duyệt.
+- Seq04/track90: Hải thấy hộp không có điểm mây ởframe4/11; số liệu0điểm sau lọc sàn tại8frame4–11. no_support checked=yes/correct=yes xác nhận thiếu hỗ trợ. Camera được báo thấybox; chưa xác nhận vật độc lập/FOV/che khuất/ghost hoặc LBL/MDL.
+
+- implied_speed seq03/track4 và6: Hải trả lời không đổi chỗ/đổi cụm điểm ở11→12, giữ nguyên lời này. Đối chiếu chéo mới: cùng ID dịch8,44m/0,1s (84,458270/84,443851m/s), sang IDkia chỉ0,099048/0,061242m. Xác nhận2cờ đứt quãng quỹ đạo nhãn bằng số liệu, LBL theo rubric; IDswap là suy luận, không phải quan sát người xem. correct=yes, không sửa nhãn hoặc logic. Chi tiết practice_reconciliation.md.
+
+## Ba cờ còn bất đồng/chưa chốt
+
+- calib_step seq01/cam03: Hải báo track2/8 frame8 trùng; proxy15,787/18,302px tới detection2D mô phỏng. Đây không phải pixel đo bằng mắt. ZIP và metadata lưu khớp nguồn (sai khác0); chưa giải quyết bất đồng hình chiếu/proxy hoặc toàn đoạn8–19. Giữ Hold.
+- moving_only seq03/cam05: Hải bổ sung viền chiếu track1/8 trùng ởframe0/10. Frame0 thuộc khoảng cờ0–9; frame10 là đối chứng ngoài khoảng. Mẫu trùng không chứng minh toàn đoạn sạch. Gap proxy >6px tại10frame0–9, max13,788112px chưa được quan sát xác nhận. Giữ Hold; không gán SNS/PRC hoặc correct=no cho cả đoạn.
+- yaw_flip seq03/track2: Hải trả lời không thấy đảo đầu–đuôi ở5→6. Nhãn vẫn đo được bước180độ tại6; cuboid đối xứng có thể che thay đổi hướng. Ghi nguyên văn bằng chứng âm tính, chưa quy thành cờ sai chắc chắn hoặc lỗi LBL đã xác nhận. Giữ Hold.
+
+
+Không yêu cầu người xem thay câu trả lời cho khớp script. Đã đủ trả lời bốn câu bổ sung; nếu không thể giải quyết bất đồng bằng mã/số liệu, lưu Hold và nêu khi nhóm/coach đối chiếu. Không tự gửi thông tin cho coach.
+
+## Ngân sách và checkpoint
+
+Audit21dòng gồm6LiDAR-only (cam trống),2camera-only và13cảLiDAR/camera. Có15lượt ảnh camera theo track-frame được báo xem;6lượt LiDAR-only tính bảo thủ vào quỹ. T1/frame0 miễn quỹ ghi riêng. Seq01=8/10,seq03=10/10,seq04=3/10; tối đa3/track. Bổ sung bằng chữ cho cảnh cũ không thêm dòng audit hoặc giả lượt xem mới.
+
+team/thresholds/flags đạt cấu trúc; hồ sơ T3 đã ghi nhận các mẫu và giới hạn, chưa khóa. Ngưỡng Dương duyệt tại bc9bb04 giữ nguyên; seq02 không có cờ chưa chứng minh sạch. Quyết định nhóm và việc khóa theo đề chưa hoàn tất. Holdout chưa đọc/chạy. Submit còn thiếu holdout và 4 báo cáo cá nhân/Exit ticket. present.pdf có 5 slide trạng thái hiện tại, ghi rõ chưa có kết quả holdout hoặc cờ sai được xác nhận; nội dung cần cập nhật khi có bằng chứng mới.
+
+Nguồn: audit_log.csv; t3_seq01_lidar_observations.json; t3_cam03_frame8_observation.json; t3_remaining_qc_observations.json (phiếu gốc); t3_qc_clarification.json (bổ sung nguyên văn); qc_evidence_status.csv.
+
+## Đối chiếu bổ sung trước khóa
+
+Đã rà đủ practice 01–04 (41 track/808 bản ghi), ghi nguyên văn quan sát và giữ 21/30 lượt audit. Có 5 cờ được xác nhận: size_drift, size_plausible, no_support và 2 implied_speed; 3 cờ calibration/sync/yaw giữ Hold. Hai cờ vận tốc được xác nhận bằng đứt quãng tọa độ theo ID nhãn, không đổi nhận xét của Hải thành đã nhìn thấy đổi ID. Chưa khóa, tạo tag, commit, push hoặc chạy holdout.
+
+Căn cứ mới: practice_reconciliation.md và practice_reconciliation.csv (30dòng). Các JSON phiếu/đối thoại ban đầu được giữ nguyên, không thêm lượt hoặc tạo quan sát mới. Hai cờimplied_speed chuyển sang xác nhận do phép đo liên tục ID bổ sung;3cờ còn Hold có giới hạn rõ ràng. Chưa có quyết định nhóm hoặc quyền tạo lock mới.

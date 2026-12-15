@@ -1,25 +1,38 @@
-# Prompt bàn giao cho Agent của Dương · NHOM47 Day 27
+# Bàn giao cho Dương · NHOM47 · 15/12/2026
 
-> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. **Seq01 đã nạp tại task 114/job 103**, kiểm metadata và 200 cuboid qua DB chỉ đọc đạt; T1 còn chờ quan sát thật. [Biên nhận hiện tại](ket-qua/status_20261215.md); [checklist/lệnh hiện tại](ket-qua/manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
+> Cập nhật mới nhất 2026-12-15T17:44:50+07:00: Đã tiếp nhận bổ sung của Hải cho các cảnh cũ: không thấy đảo hướng track2, không đổi chỗ track4/6, viền chiếu cam05 của track1/8 trùng, và box track5 seq04 quá dài. Audit giữ21/30 lượt (seq01=8,seq03=10,seq04=3), tối đa3/track. Cả8cờ đã xem mẫu;3dấu hiệu đúng (size_drift, size_plausible, no_support),5cờ còn bất đồng/chưa chốt. Chưa xác nhận cờ sai. Ngưỡng và dữ liệu giữ nguyên; chưa lock, holdout, commit hoặc push.
 
-Dán phần dưới cho agent chạy trong repo `PHai237/K5-L2-DAY27-NHOM47-FusionAudit`:
+Các số liệu2đúng/6chờ ở mốc trước đã được thay bằng3đúng/5chờ; bốn câu hỏi đã có trả lời. Chi tiết ở ket-qua/t3_qc_clarification.json và check_report.md.
 
----
 
-Bạn tiếp quản toàn bộ phần kỹ thuật được phép của Lab Day 27 cho NHOM47 trên repo hiện tại. Hãy trực tiếp làm việc cho cả bốn vai Hải–Script, Dương–Guideline, Hạ–QC, Hùng–Audit/Điều phối trên một máy; không yêu cầu ba thành viên khác chạy Agent, không chỉ lập kế hoạch hoặc đưa hướng dẫn. Coach đã cho phép AI trên mã nguồn và số liệu. Đây là hỗ trợ của agent, không phải bằng chứng từng thành viên đã trực tiếp thực hiện.
+> Trạng thái hiện tại 2026-12-15T17:29:12+07:00: Đã ghi đủ 13 mục QC Hải/P1 lưu lúc 17:25:28 ngày15/12/2026, nguyên văn trong t3_remaining_qc_observations.json. Audit hiện21lượt bảo thủ: seq01=8,seq03=10,seq04=3; tối đa3/track, không vượt quỹ30/10/3. Cả8cờ đã xem mẫu:2cờ đúng (size_drift và dấu hiệu no_support),6cờ chưa đủ kết luận; chưa xác nhận cờ sai. Không đồng nhất no_support với ghost. Không mở thêm ảnh seq03 vì đã10/10; xem lại đúng cảnh cũ được miễn lượt lặp. Chưa lock/holdout/commit/push.
 
-Đầu tiên kiểm tra Git và cập nhật `origin/main` an toàn; giữ WIP và commit của người khác, không force push. Đọc README, RULES, RUBRIC, CHECKPOINTS, SUBMISSION, toàn bộ tài liệu Day27; sau đó đọc TEAM, PHAN-CONG, SETUP và `ket-qua/coordination.md`, `task_status.csv`, `submission_inventory.csv`, `guideline.md`, `qc_protocol.md`, `manual_checklist.md`, cùng các kết quả hiện có. Các tài liệu setup/T1 cũ là snapshot; ưu tiên chỉ đạo mới và trạng thái hiện tại, không lấy file nháp làm bằng chứng đã hoàn tất.
+Các đoạn bên dưới lưu các mốc chuẩn bị trước; số liệu hiện tại lấy từ check_report.md và validation_status.json.
 
-Đã có số đo thật practice01–04: 41 track/808 bản ghi, 240 camera×frame, proposal threshold riêng, QC6 12 dòng chua_kiem/Hold và PDF 5 slide nháp. Tái sử dụng, không chạy lại vô ích. `thresholds_proposed.yaml` chưa được nhóm duyệt; `thresholds.yaml` vẫn là mẫu, audit chưa có dòng ảnh, T1 chưa có quan sát thật, T3 chưa chạy, chưa có lock/holdout. CVAT trên máy Hải lần cuối báo2.83.0, dưới yêu cầu ≥2.84.0; hãy kiểm trạng thái máy bạn bằng thao tác chỉ đọc, không suy máy bạn giống máy Hải.
 
-Dataset, venv và ZIP không nằm trên Git. Nếu máy thiếu dữ liệu, tìm đúng gói practice do coach phát ở vị trí được người dùng cung cấp, kiểm cấu trúc và tính toàn vẹn trước; không tải nguồn khác hoặc tìm bản sạch. Bốn ZIP đã chuẩn bị trên máy Hải tại `C:\My Future\d27-cvat\seq01.zip` tới `seq04.zip`; các đường dẫn này không tự có trên máy Dương. Hash/cấu trúc nằm trong `ket-qua/cvat_packages.csv`. Chỉ tái tạo ZIP thiếu bằng script gốc từ practice thật, ghi ra ngoài repo.
+> Trạng thái mới: seq03 đã nạp tại task115/job104 (10track/200cuboid); seq04 tại task116/job105 (11track/208cuboid hiển thị và1outside marker). Đã kiểm metadata và toàn bộ payload bằng API, không ghi nhận QC thay người xem. Phiếu kiểm6cờ còn lại: http://127.0.0.1:8278/ . Không cần nạp lại task hoặc nhập lại T1. Cam03/seq01 giữ Hold; metadata lưu trong task114 khớp nguồn, sai khác0.
 
-Tiếp tục tối đa các công việc độc lập được phép: rà số liệu/đề xuất, hỗ trợ guideline và QC, quản lý audit/budget, báo cáo/slide, kiểm hồ sơ. Nếu T1/T2 còn chặn thì làm phần độc lập khác, không giả checkpoint đã qua. Sau khi có quan sát T1 thật và nhóm xác nhận ngưỡng, kiểm gate rồi mới chạy fusion checks T3, tổng hợp cờ; chỉ điền checked/correct, precision, root cause và quyết định theo bằng chứng thật. Tập hợp mọi thao tác người cần làm thành một checklist ngắn.
 
-Ràng buộc bắt buộc: không nâng cấp, thay đổi hoặc restart CVAT/Docker/WSL; không động Day26/Build Phase. Không sửa logic gốc/test để ép pass. Không đưa ảnh dữ liệu vào AI. Không bịa quan sát, audit, tác giả, chữ ký hoặc việc thành viên đã làm; không trả lời câu đánh giá cá nhân thay thành viên. Không tự ghi task/nhãn CVAT khi chưa có quyền rõ ràng. Không đọc/giải nén/chạy holdout trước khi T1–T3 và lock hợp lệ, có quyền coach; không tự tạo tag lock-d27. Lần push bàn giao này đã được Hải cho phép riêng; các lần commit/push/tag tiếp theo cần quyền trong phiên của bạn, không coi bàn giao là quyền công bố không giới hạn.
+Phân công: Hải/script và Git; Dương/guideline và ngưỡng; Hạ/QC; Hùng/nhật ký, báo cáo và slide. Bảng trách nhiệm ở [PHAN-CONG.md](PHAN-CONG.md).
 
-Cuối phiên báo ngắn: đã trực tiếp làm gì theo bốn vai, file thay đổi, kết quả kiểm thật, gate đang dừng, việc người cần xác nhận và lệnh tiếp theo. Luôn phân biệt đề xuất/nháp, số liệu đo được và phần con người xác nhận. Không tuyên bố hoàn tất lab chỉ vì checker hoặc Git đã đạt.
+## Kết quả bàn giao
 
----
+- Practice01–04:41track/808bản ghi,4health CSV,41dòng track chi tiết,240dòng camera×frame.
+- Ngưỡng đã được Dương duyệt và áp dụng tại bc9bb04; calib_deg=0.5, chưa khóa.
+- Script gốc xuất8cờ:01=2,02=0,03=4,04=2. size_drift track3 đã checked=yes/correct=yes,precision riêng1/1;7cờ còn chờ.
+- CVAT2.85.0; seq01 tại task114/job103 có20frame/10track/200cuboid khớp nguồn theo biên nhận. Hải đã ghi nhận T1 cho track1/7; track1/cam03 giữ chưa rõ.
+- QC6:12dòng chua_kiem/Hold. Audit8lượt được ghi bảo thủ:6LiDAR cam trống và2ảnh cam03/frame8. Hải báo track2/8 trùng; calib_step đã xem mẫu nhưng chưa chốt đúng/sai vì khác proxy. Có báo cáo nhóm và5slide nháp; báo cáo cá nhân/Exit ticket còn chờ.
 
-Commit đồng bộ trước bàn giao đã được giữ trong lịch sử: `36d5550` của Dương. Phân vai/bí danh đã được đối chiếu lại theo chỉ đạo rõ ràng của Hải trong hội thoại: P1 Hải/script, P2 Dương/guideline, P3 Hạ/QC, P4 Hùng/audit và điều phối. Các câu trả lời cá nhân của commit Dương được giữ nguyên; chỉ cập nhật metadata vai.
+## Đầu vào và đường dẫn
+
+Venv: .venv/Scripts/python.exe. Dữ liệu practice tại data/sequence_01 tới sequence_04. ZIP tại C:/My Future/d27-cvat/seq01.zip tới seq04.zip; hash trong ket-qua/cvat_packages.csv. Dữ liệu/venv/ZIP không đi cùng Git khi clone máy khác.
+
+Không nạp lại seq01. Không chạy lại các phép đo hoặc fusion checks chỉ để tạo kết quả trùng. Dùng [review_plan.csv](ket-qua/review_plan.csv) khi đến bước kiểm cờ; ghi nhật ký thực tế riêng.
+
+## Việc tiếp tục
+
+T1 đã được ghi nhận, checkpoint team/thresholds đạt. Tiếp tục kiểm8cờ và audit; checker flags đạt cấu trúc chưa thay xác nhận đúng/sai. Hạ xác nhận đúng/sai và nguyên nhân; Hùng tổng hợp precision, QC và slide cuối. Chưa có tag lock-d27 hoặc kết quả holdout. Holdout chỉ sau đủ điều kiện khóa và quyền coach; không đọc trước.
+
+Từng thành viên tự hoàn thiện báo cáo cá nhân và LMS. Chưa commit/push mới; giữ WIP của mọi người. Không thay CVAT/Docker/WSL, Day26/Build Phase hoặc logic/test gốc.
+
+[Checklist/lệnh](ket-qua/manual_checklist.md) · [Trạng thái](ket-qua/status_20261215.md) · [Hồ sơ nộp](SUBMISSION.md)

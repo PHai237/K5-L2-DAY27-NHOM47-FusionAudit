@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-15T19:45:04+07:00",
+  "path": "ket-qua/present.pdf",
+  "pages": 5,
+  "content_status": "current_practice_status_not_completed_lab",
+  "holdout_slide": "explicitly_no_result_yet",
+  "true_flags": 5,
+  "unresolved_flags": 3,
+  "confirmed_false_flags": 0,
+  "dataset_images": 0,
+  "limitation": "Slide2 has no confirmed false flag; slide4 has no holdout result. Must update only when actual evidence exists.",
+  "group_approval_received": false
+}
