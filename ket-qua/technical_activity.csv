@@ -19,3 +19,8 @@ recorded_at_gmt7,event,role_owner,actor,evidence,status,member_confirmation
 2026-12-14T16:26:24+07:00,health_reproduced,Hải,Claude (máy Dương),labkit --health 01..04 trên máy Dương cho track_health_0N.csv giống hệt bản đã commit (git diff rỗng),done,
 2026-12-14T16:26:24+07:00,check_setup,Hải,Claude (máy Dương),"check_setup --data data --cvat-url: chỉ còn lỗi CVAT 2.83.0 <2.84; không tạo task, không ghi CVAT",blocked,
 2026-12-14T16:35:50+07:00,thresholds_applied,Dương,Claude (máy Dương),"Dương xác nhận trong hội thoại: giữ nguyên toàn bộ đề xuất; giá trị thresholds.yaml trùng thresholds_proposed.yaml, calib_deg 0.5",approved_by_member,Dương (P2)
+2026-12-14T16:31:42+07:00,hai_assigned_version_check,Hải,Codex (Hai machine),"PROMPT_PHAN_CONG.md P1: GET /api/server/about HTTP200, version2.83.0; no CVAT writes/import; coach response and real T1 observation pending",blocked_waiting_coach,
+2026-12-15T14:42:11+07:00,sync_threshold_approval,Hải/Hùng,Codex,Fast-forward to bc9bb04; preserved prior local activity row and Hai reply; Duong approval already recorded in committed proposals,done,
+2026-12-15T14:42:11+07:00,cvat_backup_restore_test,Hải/Hùng,Codex,7 stopped-volume archives SHA256/tar/gzip CRC PASS; logical DB restored in isolated temporary PostgreSQL; 14 table hashes match,PASS,
+2026-12-15T14:42:11+07:00,cvat_upgrade_285,Hải/Hùng,Codex,User authorized after Build Phase report; app/UI/workers2.85.0; infra images unchanged; API2.85.0/UI200; 96tasks/96jobs/21015shapes/45tracks/611trackedshapes/4users and14table hashes match; no image observation,PASS,
+2026-12-15T14:42:11+07:00,checkpoint_recheck,Hải/Hùng,Codex,setup exit0; team and thresholds exit1 only TEAM T1 placeholder; no fusion checks/import/holdout/tag/commit/push,manual_T1_pending,

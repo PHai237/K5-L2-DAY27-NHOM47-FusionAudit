@@ -1,5 +1,7 @@
 # Setup NHOM47 · VinUni AI20K K5 Level 2
 
+> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. T1 còn chờ import và quan sát thật. [Biên nhận hiện tại](ket-qua/status_20261215.md); [checklist/lệnh hiện tại](ket-qua/manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
+
 Ngày kiểm: 14/12/2026 (GMT+7). Đây là hồ sơ chuẩn bị, chưa phải bài kiểm định hoàn tất.
 
 **Cập nhật mới nhất:** Codex đã được người dùng giao kỹ thuật tập trung cả bốn vai; có proposal ngưỡng riêng, QC6 chờ kiểm, bốn ZIP và 5 slide nháp. Không áp dụng proposal hoặc thay đổi CVAT. [coordination.md](ket-qua/coordination.md), [manual_checklist.md](ket-qua/manual_checklist.md) và inventory là trạng thái hiện tại; các ghi chú setup ban đầu bên dưới giữ để truy vết.

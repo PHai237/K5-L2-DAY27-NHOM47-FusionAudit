@@ -1,5 +1,5 @@
 checkpoint,status,evidence,human_confirmation,technical_assistance
-T1,manual_blocked,"CVAT2.83.0 <2.84; 4 ZIP prepared, TEAM observation missing",human_observation_pending,Codex
+T1,manual_observation_pending,CVAT2.85.0 upgrade and setup PASS; 4 ZIP prepared; task import and real TEAM observation pending,human_observation_pending,Codex
 T2,approved_applied,"health 41/808 verified; Duong approved proposal unchanged, applied to thresholds.yaml",threshold_approved_by_Duong_P2,Codex+Claude
 T3,not_run,no flags files; no checked/correct; audit has header only,after_T1_T2,Codex
 T4,locked_not_accessed,no lock tag; no actual holdout access in this run,after_valid_lock_and_coach_permission,Codex

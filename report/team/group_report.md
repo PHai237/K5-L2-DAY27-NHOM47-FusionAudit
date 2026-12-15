@@ -13,7 +13,7 @@ Bản nháp kỹ thuật do Codex hỗ trợ theo chỉ đạo người dùng; c
 
 Đã đối chiếu 41 track/808 bản ghi cuboid practice: seq01 10/200, seq02 10/200, seq03 10/200, seq04 11/208. Bốn health CSV gốc giữ nguyên; bảng chi tiết và phân bố nằm trong `ket-qua/t2_*.csv`. Có 41 dòng đo track và 240 dòng camera×frame trong `practice_*_evidence.csv`/`practice_camera_frame.csv`.
 
-- Ngưỡng áp dụng `ket-qua/thresholds.yaml` vẫn là template, chưa chốt. Có bản riêng `ket-qua/thresholds_proposed.yaml` và `threshold_proposals.csv` cho Dương/nhóm duyệt, chưa phải ngưỡng khóa.
+- Dương (P2) đã duyệt giữ nguyên đề xuất và áp dụng vào `ket-qua/thresholds.yaml` tại commit `bc9bb04`; xác nhận nằm trong `threshold_proposals.csv`. Chưa phải ngưỡng khóa; checkpoint thresholds còn chờ quan sát T1.
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
 - Audit hiện có 0 dòng lượt được ghi / quỹ 30; Codex không mở ảnh. Chưa xác nhận có thao tác ngoài phiên hay không. Mọi lượt xác nhận cờ thực tế phải được ghi sau, giới hạn 10/sequence và 3/track.
 
@@ -36,4 +36,4 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 
 Chưa làm phần cộng điểm; không có số trước/sau được xác nhận. Bốn báo cáo cá nhân vẫn là mẫu do từng thành viên tự hoàn thiện. Phân vai giữ nguyên; Codex hỗ trợ tập trung phần kỹ thuật của cả bốn vai trên một máy theo yêu cầu mới. Không gán việc Codex làm thành việc thành viên đã trực tiếp thực hiện.
 
-Hiện dừng T1: CVAT API phản hồi 2.83.0 dưới yêu cầu ≥2.84.0; không nâng cấp hay đổi hệ thống. Đã chuẩn bị cả 4 ZIP practice tại `C:/My Future/d27-cvat/seq01..04.zip`, chưa upload. Checklist thủ công gộp và lệnh tiếp theo: `ket-qua/manual_checklist.md`. Bản 5 slide `present_draft.pdf` là nháp, chưa thay `present.pdf` cuối.
+Cập nhật 15/12/2026: Codex nâng CVAT lên 2.85.0 theo quyền người dùng sau backup/restore-test; check_setup đạt, fingerprint 14 bảng và số lượng nhãn cũ khớp. Chưa kiểm UI bằng mắt. Hiện vẫn dừng T1 vì cần import và quan sát thật; xem `ket-qua/status_20261215.md`. Đã chuẩn bị cả 4 ZIP practice tại `C:/My Future/d27-cvat/seq01..04.zip`, chưa upload. Checklist thủ công gộp và lệnh tiếp theo: `ket-qua/manual_checklist.md`. Bản 5 slide `present_draft.pdf` là nháp, chưa thay `present.pdf` cuối.

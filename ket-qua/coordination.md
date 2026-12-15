@@ -1,5 +1,7 @@
 # Điều phối kỹ thuật tập trung · vai Hùng · Codex hỗ trợ
 
+> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. T1 còn chờ import và quan sát thật. [Biên nhận hiện tại](status_20261215.md); [checklist/lệnh hiện tại](manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
+
 Phân vai vẫn Hải/script, Dương/guideline, Hạ/QC, Hùng/nhật ký và điều phối. Theo yêu cầu người dùng ngày 14/12/2026, Codex thực hiện kỹ thuật độc lập cho cả bốn vai trên máy hiện tại. Không gán các đầu ra do Codex tạo thành đóng góp trực tiếp đã được thành viên xác nhận. Chưa có chữ ký hoặc xác nhận nội dung của Dương/Hạ/Hùng/Hải ngoài chỉ đạo của người dùng trong hội thoại.
 
 ## Đầu ra theo vai

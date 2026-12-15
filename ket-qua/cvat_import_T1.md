@@ -1,5 +1,7 @@
 # Thao tác import CVAT cho T1 · NHOM47
 
+> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. T1 còn chờ import và quan sát thật. [Biên nhận hiện tại](status_20261215.md); [checklist/lệnh hiện tại](manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
+
 Đối chiếu `ngay-27/lab-27.md` mục T1, `CHECKPOINTS.md`, `scripts/build_cvat_task.py` và `scripts/push_cvat_labels.py`. Đây là hướng dẫn chuẩn bị, chưa tạo task hoặc nạp annotation trên CVAT trong phiên này.
 
 ## Điều kiện và tệp đã có
