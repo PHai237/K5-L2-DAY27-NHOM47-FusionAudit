@@ -7,6 +7,16 @@ Cập nhật 15/12/2026: CVAT đã nâng có backup/restore-test lên **2.85.0**
 3. Sau team/thresholds đạt mới chạy T3. Xác nhận ≥3 cờ/luật hoặc tất cả nếu ít hơn. Ghi audit thật với track_id/reason/finding/reviewer P1–P4; quỹ 30 toàn nhóm, 10/sequence, 3/track. Sau đó cập nhật checked/correct, precision đúng/đã xem, QC và điều kiện Hold/Rework.
 4. Nhóm duyệt T1–T3 trước quyền khóa/công bố riêng. Holdout chỉ sau lock hợp lệ và coach cho phép, đúng một lần. Từng người tự hoàn thiện báo cáo/Exit ticket và LMS; nhóm chốt 5 slide cuối. Không cần ba Agent riêng.
 
+## Import bằng công cụ đăng nhập local
+
+Codex đã mở cửa sổ PowerShell trong phiên ngày 15/12 để nhập tài khoản trực tiếp trên máy. Chưa có biên nhận import thành công tại lúc ghi mục này. Nếu cửa sổ đã đóng, mở lại bằng:
+
+```powershell
+powershell -NoProfile -File .\ket-qua\import_seq01_local.ps1
+```
+
+`import_seq01_local.ps1` kiểm môi trường và SHA-256 ZIP, gọi đúng `scripts/push_cvat_labels.py create` gốc cho seq01, rồi gọi `verify_seq01_import.py` chỉ đọc metadata/nhãn qua API. Mật khẩu nhập ẩn, chỉ tồn tại trong môi trường tiến trình lúc chạy và được dọn ở finally; không ghi ra tệp hoặc Git. Không lấy ảnh, tự điền TEAM, chạy flags, holdout hoặc thao tác Git. Sau khi xác minh thực sự đạt, biên nhận thật nằm ở `local/cvat_seq01_import.json` (bị ignore). Công cụ mới đã qua kiểm cú pháp PowerShell/Python và payload seq01 với SDK; chưa coi đó là import đã thành công.
+
 ## Lệnh theo thứ tự, dừng ở từng gate
 
 ```powershell
