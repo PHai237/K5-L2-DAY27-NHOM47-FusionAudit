@@ -6,7 +6,7 @@
 
 - Họ tên: Nguyễn Nhật Hạ
 - MSSV: 2A202603325
-- Email: Chưa cung cấp.
+- Email: hgnguyen47347714@gmail.com
 - Bí danh và vai trò: P3 · Trưởng QC, phụ trách QC6, nguyên nhân và điều kiện bàn giao.
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể

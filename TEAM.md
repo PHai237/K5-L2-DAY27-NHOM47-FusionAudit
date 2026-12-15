@@ -16,7 +16,7 @@ Nhóm 4 người. Họ tên, MSSV, STT và GitHub lấy từ `TEAM.md` của rep
 | --: | ------ | ---- | ----- | ------ | ------- | ------- |
 | 1 | Phạm Hải | 2A202604047 | | PHai237 | P1 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 | 2 | Phạm Văn Dương | 2A202603332 | | pvd2201 | P2 | Trưởng guideline (chốt `thresholds.yaml`, lý do từ phân bố cả 4 sequence) |
-| 3 | Nguyễn Nhật Hạ | 2A202603325 | | hanguyen1406 | P3 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có số và bằng chứng) |
+| 3 | Nguyễn Nhật Hạ | 2A202603325 | hgnguyen47347714@gmail.com | hanguyen1406 | P3 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có số và bằng chứng) |
 | 4 | Lê Trần Phi Hùng | 2A202603353 | | hung-1503 | P4 | Trưởng nhật ký kiêm Điều phối (`audit_log.csv`, quỹ 30 lượt, giữ giờ, 5 slide và báo cáo nhóm) |
 
 Phần kỹ thuật được quản lý tập trung trên máy hiện tại. Bảng dưới phân công người phụ trách từng phần; kết quả kiểm và xác nhận được ghi riêng trong hồ sơ. Seq01 đã nạp tại task114/job103 và kiểm metadata/nhãn bằng DB chỉ đọc; Hải đã gửi ghi nhận T1 ở frame0 cho track1 và track7. Không chia sẻ tài khoản CVAT; Hùng vẫn giữ sổ audit duy nhất sau khi có quan sát thật.
