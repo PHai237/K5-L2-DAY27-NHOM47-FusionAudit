@@ -1,5 +1,5 @@
 seq,zip_path,bytes,sha256,frames,entries,crc,images_pcd,calibration,cvat_uploaded
-sequence_01,C:\My Future\d27-cvat\seq01.zip,3098037,db59a27c32d15d1563de834fbf4757e008d2c7c3a6792a5432a87af29086d3a3,20,140,OK,byte_identical,original_sidecar_verified,not_performed_by_Codex
+sequence_01,C:\My Future\d27-cvat\seq01.zip,3098037,db59a27c32d15d1563de834fbf4757e008d2c7c3a6792a5432a87af29086d3a3,20,140,OK,byte_identical,original_sidecar_verified,task114_job103_verified_readonly_DB;human_T1_pending
 sequence_02,C:\My Future\d27-cvat\seq02.zip,3105108,bc80d700267a8e3e9da8449bc5436a5ac2bce81d4ccc838a63cfa7774e3a214c,20,140,OK,byte_identical,original_sidecar_verified,not_performed_by_Codex
 sequence_03,C:\My Future\d27-cvat\seq03.zip,3160862,6d9e65adc56dd044be39b6b79424543981e06484f4ceb4f0f5af3a9ebddecc84,20,140,OK,byte_identical,original_sidecar_verified,not_performed_by_Codex
 sequence_04,C:\My Future\d27-cvat\seq04.zip,3123156,ab774c2665e2b0e69c8e529ef8cd701608f18bebc67f6c80b94b5fab69f7cc87,20,140,OK,byte_identical,original_sidecar_verified,not_performed_by_Codex

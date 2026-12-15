@@ -1,6 +1,6 @@
 # Phản hồi phần giao Hải · phiên máy Hải
 
-> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. T1 còn chờ import và quan sát thật. [Biên nhận hiện tại](status_20261215.md); [checklist/lệnh hiện tại](manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
+> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. **Seq01 đã nạp tại task 114/job 103**, kiểm metadata và 200 cuboid qua DB chỉ đọc đạt; T1 còn chờ quan sát thật. [Biên nhận hiện tại](status_20261215.md); [checklist/lệnh hiện tại](manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
 
 Nguồn giao việc: `PROMPT_PHAN_CONG.md`, commit `cd83b96` của máy Dương. Đã cập nhật local `main` bằng fast-forward từ `658deba` tới `cd83b96`, giữ các thay đổi của Dương về lý do ngưỡng và nhật ký kỹ thuật.
 

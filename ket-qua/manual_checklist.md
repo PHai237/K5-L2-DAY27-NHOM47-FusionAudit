@@ -1,15 +1,17 @@
 # Checklist thao tác con người · NHOM47
 
+> **Seq01 đã nạp và kiểm số liệu:** task114/job103, 20 frame/60 ảnh camera/10 track/200 cuboid, đối chiếu nguồn đạt. Không chạy lại import. Mở http://localhost:8080/tasks/114/jobs/103?frame=0, tự quan sát và điền T1, rồi tiếp tục từ checkpoint team. [Biên nhận](seq01_import_verification.json).
+
 Cập nhật 15/12/2026: CVAT đã nâng có backup/restore-test lên **2.85.0**, check_setup đạt. Dương đã duyệt và áp dụng ngưỡng tại `bc9bb04`; không chép lại hoặc đổi ngưỡng. Chi tiết và giới hạn xác minh: [status_20261215.md](status_20261215.md). Codex chưa mở ảnh dữ liệu, chưa điền quan sát hoặc câu trả lời cá nhân.
 
-1. Đăng nhập `http://localhost:8080`, Ctrl+F5 để lấy UI mới; tự kiểm một job cũ vẫn mở được, không sửa nhãn. Dùng tài khoản riêng để chạy lệnh nạp **task Day27 mới** bên dưới, không chọn task Day26/Build Phase. ZIP seq01 có sẵn tại `C:\My Future\d27-cvat\seq01.zip`; không upload trực tiếp labels.json qua UI.
+1. Đăng nhập `http://localhost:8080`, Ctrl+F5 để lấy UI mới; tự kiểm một job cũ vẫn mở được, không sửa nhãn. Seq01 đã nạp; mở đúng task114/job103, không chạy lại lệnh tạo task và không chọn task Day26/Build Phase. ZIP seq01 có sẵn tại `C:\My Future\d27-cvat\seq01.zip`; không upload trực tiếp labels.json qua UI.
 2. Mở `D27-NHOM47-seq01`, frame0, cam01/cam03/cam05; tự ghi track xe đỗ, track xe chạy và ảnh/điểm LiDAR/cuboid có đồng ý không vào TEAM. Lượt khởi động này miễn quỹ theo sổ lệnh; không tự suy từ bảng số.
 3. Sau team/thresholds đạt mới chạy T3. Xác nhận ≥3 cờ/luật hoặc tất cả nếu ít hơn. Ghi audit thật với track_id/reason/finding/reviewer P1–P4; quỹ 30 toàn nhóm, 10/sequence, 3/track. Sau đó cập nhật checked/correct, precision đúng/đã xem, QC và điều kiện Hold/Rework.
 4. Nhóm duyệt T1–T3 trước quyền khóa/công bố riêng. Holdout chỉ sau lock hợp lệ và coach cho phép, đúng một lần. Từng người tự hoàn thiện báo cáo/Exit ticket và LMS; nhóm chốt 5 slide cuối. Không cần ba Agent riêng.
 
 ## Import bằng công cụ đăng nhập local
 
-Codex đã mở cửa sổ PowerShell trong phiên ngày 15/12 để nhập tài khoản trực tiếp trên máy. Chưa có biên nhận import thành công tại lúc ghi mục này. Nếu cửa sổ đã đóng, mở lại bằng:
+Codex đã mở cửa sổ PowerShell trong phiên ngày 15/12 để nhập tài khoản trực tiếp trên máy. Đoạn công cụ dưới được giữ để tham khảo; seq01 hiện đã nạp và có biên nhận DB ở trên. Không cần chạy lại. Chỉ dùng khi có yêu cầu kiểm lại riêng:
 
 ```powershell
 powershell -NoProfile -File .\ket-qua\import_seq01_local.ps1

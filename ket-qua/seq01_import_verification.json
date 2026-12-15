@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-12-15T14:53:42+07:00",
+  "actor": "Codex: administrative read-only DB audit after user import",
+  "evidence_source": "PostgreSQL read-only SELECT for task114; actual DB shapes converted to installed SDK response models to regression-check verifier",
+  "task_id": 114,
+  "task_name": "D27-NHOM47-seq01",
+  "job_ids": [
+    103
+  ],
+  "task_url": "http://localhost:8080/tasks/114",
+  "frames": 20,
+  "related_camera_files": 60,
+  "camera_names": [
+    "cam01",
+    "cam03",
+    "cam05"
+  ],
+  "frames_with_three_calibrated_cameras": 20,
+  "tracks": 10,
+  "tracked_shapes": 200,
+  "all_200_shapes_match_original_conversion": true,
+  "max_absolute_coordinate_difference": 0.0,
+  "source_labels_sha256": "76ee13ec786a760636135e8383c3806d910544bf28ea73ea466a73a79039bf33",
+  "regression_rejected_fields": [
+    "frame",
+    "type",
+    "outside",
+    "points"
+  ],
+  "verification": "PASS: DB metadata and complete annotation payload",
+  "authenticated_API_verifier_rerun": false,
+  "human_T1_observation": "pending",
+  "images_opened": 0,
+  "database_writes": 0,
+  "tasks_created_by_this_audit": 0
+}

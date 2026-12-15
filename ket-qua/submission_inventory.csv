@@ -15,7 +15,7 @@ ket-qua/flags_holdout.csv,T4,no,,not_allowed_yet,no
 ket-qua/qc6.csv,T5,yes,2131,12_pending_hold_rows,no
 ket-qua/decision.md,T5,yes,2708,pending_not_final,no
 ket-qua/present.pdf,T5,no,,final_missing_draft_separate,no
-report/team/group_report.md,T5,yes,4312,Codex_draft_member_unconfirmed,no
+report/team/group_report.md,T5,yes,4460,Codex_draft_member_unconfirmed,no
 report/team/2A202603325_NguyenNhatHa.md,T5,yes,1271,personal_answers_pending_untouched,no
 report/team/2A202603332_PhamVanDuong.md,T5,yes,1254,personal_answers_pending_untouched,no
 report/team/2A202603353_LeTranPhiHung.md,T5,yes,1267,personal_answers_pending_untouched,no

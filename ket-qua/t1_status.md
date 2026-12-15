@@ -1,6 +1,6 @@
 # Trạng thái T1 và số liệu chuẩn bị · NHOM47
 
-> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. T1 còn chờ import và quan sát thật. [Biên nhận hiện tại](status_20261215.md); [checklist/lệnh hiện tại](manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
+> **Trạng thái 15/12/2026:** CVAT 2.85.0 đã nâng với backup/restore-test, check_setup đạt; Dương đã duyệt/applied ngưỡng tại bc9bb04. **Seq01 đã nạp tại task 114/job 103**, kiểm metadata và 200 cuboid qua DB chỉ đọc đạt; T1 còn chờ quan sát thật. [Biên nhận hiện tại](status_20261215.md); [checklist/lệnh hiện tại](manual_checklist.md). Nội dung bên dưới giữ như snapshot lịch sử; các câu chưa nâng/chưa duyệt mô tả phiên trước.
 
 Snapshot của phiên T1 trước. Phiên kỹ thuật tập trung đã bổ sung số đo, đề xuất, QC6 chờ kiểm và bốn ZIP; trạng thái mới ở [coordination.md](coordination.md). Các ghi chú template/QC chỉ header trong snapshot này không mô tả hồ sơ mới nhất.
 
